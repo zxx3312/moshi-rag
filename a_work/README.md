@@ -13,6 +13,8 @@ python3 a_work/run_demo.py                      # two hand-made traces with plac
 
 | File | Role |
 |---|---|
+| `build_reviewed_sft.py` | Build reviewed SFT gold, document-arrival traces and judge targets without accessing reserved data |
+| `sft_decomposed_v1/training_v1/README.md` | New gold, traces, all supervision snapshots and train/dev messages with provenance |
 | [SFT review batches](sft_decomposed_v1/review_batches/README.md) | Reviewed SFT units, batch index, and data rules |
 | `annotate_sft_review.py` | Reapply reviewed SFT Markdown annotations without changing raw decompositions |
 | `sft_decomposed_v1/comparison_human.md`, `sft_decomposed_v1/human_comparison_review.json` | AI-assisted comparison of 300 SFT questions; retain reasonable generated units and remap supervision |

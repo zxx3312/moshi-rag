@@ -1,0 +1,121 @@
+{
+  "version": "sft-decomposed-reviewed-v1",
+  "seed": 42,
+  "orders": 3,
+  "max_per_question": 10,
+  "max_unchanged": 2,
+  "few_shot_examples": false,
+  "splits": {
+    "train": {
+      "questions": 243,
+      "traces": 729,
+      "snapshots": 7290,
+      "sft_examples": 1938
+    },
+    "dev": {
+      "questions": 57,
+      "traces": 171,
+      "snapshots": 1689,
+      "sft_examples": 481
+    }
+  },
+  "target_labels": {
+    "SUPPORTED": 3766,
+    "UNRESOLVED": 2734
+  },
+  "oracle_checks": 8979,
+  "oracle_disagreements": 0,
+  "null_answer_units": [
+    {
+      "sample_id": "2wikimultihopqa_700d51200baf11ebab90acde48001122",
+      "unit_id": "u1"
+    },
+    {
+      "sample_id": "2wikimultihopqa_920f21380bda11eba7f7acde48001122",
+      "unit_id": "u2"
+    },
+    {
+      "sample_id": "hotpotqa_5a7329c65542992359bc3256",
+      "unit_id": "u2"
+    },
+    {
+      "sample_id": "hotpotqa_5a74797655429929fddd843f",
+      "unit_id": "u2"
+    },
+    {
+      "sample_id": "hotpotqa_5a7565475542992d0ec05f84",
+      "unit_id": "u1"
+    },
+    {
+      "sample_id": "hotpotqa_5a8ad70d5542992d82986f94",
+      "unit_id": "u2"
+    }
+  ],
+  "full_context_incomplete_questions": [
+    {
+      "sample_id": "2wikimultihopqa_700d51200baf11ebab90acde48001122",
+      "split": "train",
+      "units": [
+        "u2"
+      ]
+    },
+    {
+      "sample_id": "2wikimultihopqa_920f21380bda11eba7f7acde48001122",
+      "split": "train",
+      "units": [
+        "u2"
+      ]
+    },
+    {
+      "sample_id": "hotpotqa_5a8ad70d5542992d82986f94",
+      "split": "train",
+      "units": [
+        "u2"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "/u/tianyu30/project/moshi-rag-b/b_work/step4/prepared/samples_sft_candidates.jsonl": "8de8f8f23513ecc5e9ed6482425e5f7a6c85b67ebd72b33d7ff35ae47f09c083",
+    "/u/tianyu30/project/moshi-rag-b/b_work/step4/build_sft.py": "5dd7e61946371dacd388d5eb91700b2bc24e9ffda6b08850490fb81247bf999f",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/build_reviewed_sft.py": "042fa0c8accbcb518e467c9886a62e68d7970d44376f6ce2fc321187ed7c8514",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/turntaking/judge.py": "2fcb60c88cf9661499f780b20a9aaf5a5760811eb512d75789aa07585b4153f4",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/turntaking/schema.py": "707439b4ff2cd0f9182e42cefab2048a4d8796b1e1bb0e2054e5d470ad22ddba",
+    "/u/tianyu30/project/moshi-rag-b/b_work/step3/build_traces.py": "bcee26991268def882aafabacf2a6b8697a920cd760f04738efb6693c797f48f",
+    "/u/tianyu30/project/moshi-rag-b/b_work/step3/build_gold.py": "9b1d010884f25f685f2fbb7cd9ca937d7afb262a551476df081da594708e3aed",
+    "/u/tianyu30/project/moshi-rag-b/b_work/step2/prepare_step2.py": "f926ea0a0de6bcb8803f4b21f7a690096f123611ad6c60bc83f38c2bbe899082",
+    "/u/tianyu30/project/moshi-rag-b/b_work/step4/sft/sft_train.jsonl": "e8ea558117c8ff87ce1f59f3f59b734e75b44e14bbca6c5b97dfcdcdf4d46994",
+    "/u/tianyu30/project/moshi-rag-b/b_work/step4/sft/sft_dev.jsonl": "57a04193841add510ad7835705e6c52d0661491f7dd189e84ba0dc52e0cadb27",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_01/batch_01.json": "f13ea47b41b7fc53765019f2f2e42e597a4d50187f8214a02eead246e9aa0563",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_02/batch_02.json": "795de7c10df5c4fc707693719ae619dd8885da0fa8281cf2445531bb7b3c6859",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_03/batch_03.json": "357db06ac4004d6ed6d8a466a679ed57320a7bdb4e63630a8c2a753edddcadc2",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_04/batch_04.json": "2af4f08051da465d94f610849ce6fb4a88872a3c2075a5e32867ae1a5ed0f97e",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_05/batch_05.json": "5307334074a034fe52824fb4d5d1e8b9c349813281b7ece5504bf12a6fa686ae",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_06/batch_06.json": "489a41988cfa5eb26462d626ac34e5a73b82118df46de2a2b239201fcb82b071",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_07/batch_07.json": "541f16e5be0205c48ebf78a85a7b2fdf7973b34a0308ab69378d521896bdae98",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_08/batch_08.json": "13251739fca914bc6286259f72ffffea854549b90e39ed67b4f43556c07699a5",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_09/batch_09.json": "7fa31d14967a9653a0d4a4aab89eee8fd4c4a332413dfad5a911b41f05d8f89b",
+    "/u/tianyu30/project/moshi-rag-a-tokenizer/a_work/sft_decomposed_v1/review_batches/batch_10/batch_10.json": "5bf55f286e33c594fade51250d2e25e5efd1e747714fcb0eda32650001a26972"
+  },
+  "a_commit": "f6a6a3554e908545b135d7ea90dfb43a34b817b9",
+  "b_commit": "ea390574eadd301354d5de46f0d28d328cca5bad",
+  "reserved_data_accessed": false,
+  "model_training_run": false,
+  "artifact_sha256": {
+    "gold_sft.jsonl": "150d64dc9ef31c21cc4eef4a03f6ada86df6bb9836bec1c3e55cbf6b7cb67197",
+    "sft_dev.jsonl": "a9f0ba17511e66175a6db3c14d4ff3be29cba36a5b01dd08c2b1f49857cea2b1",
+    "sft_train.jsonl": "700cf6214fbcda02cdfc26504aee0605d03c749895e38a9f7c6c4dc34a5e7e1b",
+    "supervision_dev.jsonl": "ff53fd94334a29d4c5e7b3647764f31ffb507a0d427311947fea1623264222b3",
+    "supervision_train.jsonl": "ac531901f530cba8970e41021b41e0bc67a4f9bd6e858d6db605c1a1c37a7e80",
+    "traces_dev.jsonl": "8a7f08c4d3ef022a2a25a3e214716166703ef279bdf5912e5608683194a9d190",
+    "traces_train.jsonl": "c462ca1e330fd4be5cca7a9163f65f8869fd4cfd7bc1f3d217cc359cb56f5e7f"
+  },
+  "verification": {
+    "snapshots_checked": 8979,
+    "sft_examples_checked": 2419,
+    "source_files_unchanged": true,
+    "future_citations": 0,
+    "split_overlap": 0,
+    "full_context_example_per_question": true,
+    "null_answer_always_unresolved": true
+  }
+}

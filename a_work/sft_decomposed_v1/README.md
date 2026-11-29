@@ -67,3 +67,7 @@ Check the wrapper's export path before running it. It does not rebuild reviewed 
   and UNRESOLVED, as required by their accepted Notes.
 - Check downstream dependencies when a required fact has no support.
 - New per-evidence SFT and model training are not complete for these annotations.
+
+## 审核后训练数据
+
+[training_v1/README.md](training_v1/README.md)：300 题新版 gold、900 条模拟 trace、8979 个监督快照及 1938 train / 481 dev SFT 样本。原问题划分 243/57 不变，输入来自已审核 batch，原始模型导出不变。

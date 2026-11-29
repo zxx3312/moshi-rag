@@ -280,3 +280,7 @@ B evaluator 未改动，之前固定 B commit 的 31 项通过记录仍保留。
 在 b-trainset-a-tokenizer 本地未提交工作区按用户授权完成 150 题单元调整、答案及支持集合补齐，保留 batch 6–8 原人工 Note，按其规则补写 batch 9–10 的 60 条 Note。7 题存在问题语义/证据或答案口径待确认，见 a_work/sft_decomposed_v1/review_batches/annotation_report_batch06_10.md。原始模型输出、原 gold、全部 context 与修改前快照均保留；B 文件和原始 train/dev 导出不变。150 题内容保留、依赖 DAG、证据引用、Note 覆盖检查通过，退出码 0。未重建逐时刻 SFT、未训练、未读取预留集、未 commit/push；新增标签为辅助标注，尚未人工验收。
 
 2026-11-28：用户确认 batch 6–10 审核通过，按七题最新 Note 完成 v3 修订。6-15 取消预设支持、答案 null/UNRESOLVED；7-17 改为两个必要答案。保留其余五题的已确认解释及特殊推理依据。清理当前 Markdown/JSON 待审核状态，历史快照保留。未 commit/push，未重建 SFT。
+
+## 审核后 SFT 构建（2026-11-29）
+
+按用户授权完成独立构建：`a_work/build_reviewed_sft.py` → `a_work/sft_decomposed_v1/training_v1/`。汇总 300 题/784 单元，保持原 243 train / 57 dev；seed 42，每题 3 种文档到达顺序，共 900 trace、8979 监督快照，抽取 1938 train / 481 dev 样本。当前 A Judge 与 B 标签构建函数交叉检查 8979 次，零分歧；独立文件验证通过，退出码 0。6 个 null 答案单元保持 UNRESOLVED，3 道题全 context 仍不完整，清单在 manifest。无 CONTRADICTED 标注，不伪造此类目标。运行无 GPU、未训练，未读取预留评测数据，未改 B 文件、未 commit/push。源码及数据 SHA256、父提交版本在 manifest；运行包含未提交构建脚本。下一步为训练输入长度检查与用户授权后的训练。
