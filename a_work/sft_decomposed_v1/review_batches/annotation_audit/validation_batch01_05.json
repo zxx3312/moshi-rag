@@ -1,0 +1,280 @@
+{
+  "passed": true,
+  "scope": "Human-reviewed SFT unit annotations for Batches 1-5",
+  "annotation_version": "rule-aligned-v1",
+  "status": "reviewed",
+  "human_approved": true,
+  "question_count": 150,
+  "unit_count": 412,
+  "splits": {
+    "train": 150
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "questions": 30,
+      "units": 77,
+      "needs_confirmation": []
+    },
+    {
+      "batch": 2,
+      "questions": 30,
+      "units": 82,
+      "needs_confirmation": []
+    },
+    {
+      "batch": 3,
+      "questions": 30,
+      "units": 85,
+      "needs_confirmation": []
+    },
+    {
+      "batch": 4,
+      "questions": 30,
+      "units": 93,
+      "needs_confirmation": []
+    },
+    {
+      "batch": 5,
+      "questions": 30,
+      "units": 75,
+      "needs_confirmation": []
+    }
+  ],
+  "decision_counts": {
+    "keep_generated_relabel": 16,
+    "reuse_checked_old_labels": 117,
+    "correct_generated": 11,
+    "use_old_structure": 5,
+    "hold_unsupported_value": 1
+  },
+  "question_type_counts": {
+    "comparison": 52,
+    "bridge": 72,
+    "bridge_comparison": 21,
+    "single": 4,
+    "multipart": 1
+  },
+  "presupposition_units": 3,
+  "omission_units": 1,
+  "null_answers": 5,
+  "full_context_answerable_questions": 148,
+  "explicit_unresolved_units": [
+    {
+      "global_number": 47,
+      "batch": 2,
+      "number": 17,
+      "unit_id": "u1",
+      "answer_is_null": true
+    },
+    {
+      "global_number": 47,
+      "batch": 2,
+      "number": 17,
+      "unit_id": "u2",
+      "answer_is_null": false
+    },
+    {
+      "global_number": 66,
+      "batch": 3,
+      "number": 6,
+      "unit_id": "u2",
+      "answer_is_null": true
+    },
+    {
+      "global_number": 127,
+      "batch": 5,
+      "number": 7,
+      "unit_id": "u2",
+      "answer_is_null": true
+    },
+    {
+      "global_number": 131,
+      "batch": 5,
+      "number": 11,
+      "unit_id": "u2",
+      "answer_is_null": true
+    },
+    {
+      "global_number": 133,
+      "batch": 5,
+      "number": 13,
+      "unit_id": "u1",
+      "answer_is_null": true
+    }
+  ],
+  "source_questions_unchanged": true,
+  "source_splits_unchanged": true,
+  "raw_decompositions_preserved": true,
+  "old_gold_and_all_context_sections_unchanged": true,
+  "original_human_note_lines_unchanged": false,
+  "unit_structure_and_evidence_checks_passed": true,
+  "support_snapshots_checked": 3300,
+  "unit_support_comparisons": 9064,
+  "supported_citation_checks": 3749,
+  "support_disagreements": 0,
+  "joint_support_removal_checks": 45,
+  "a_code_commit": "95a2dd47099bf7f2b6570cc9cb3b8a763776d3c1",
+  "b_evaluator_commit": "ea390574eadd301354d5de46f0d28d328cca5bad",
+  "snapshot_sft_rebuilt": false,
+  "model_calls": 0,
+  "training_run": false,
+  "limits": [
+    "Support checks test the stored evidence paths.",
+    "Reviewed data can keep UNRESOLVED units when evidence is missing.",
+    "Per-evidence SFT and model training are not complete for these annotations."
+  ],
+  "review_comment_update": {
+    "checked_date": "2026-11-29",
+    "question_count": 150,
+    "note_fields_filled": 150,
+    "original_nonempty_note_count": 0,
+    "nonempty_human_notes_replaced": 0,
+    "only_review_prose_changed": true,
+    "batch_json_byte_unchanged": true,
+    "original_gold_and_context_unchanged": true,
+    "open_issues_preserved": 5,
+    "current_batch_hashes_checked": true,
+    "note": "Filled blank Note fields at the user request. Removed duplicate execution prose. Kept pending approval and all data unchanged."
+  },
+  "note_format_update": {
+    "checked_date": "2026-11-29",
+    "base_commit": "95a2dd47099bf7f2b6570cc9cb3b8a763776d3c1",
+    "note_count": 150,
+    "style_reference": "Batch 6-10 Note fields",
+    "markdown_outside_note_matches_base": false,
+    "report_headings_tables_lists_and_blank_lines_preserved": true,
+    "batch_json_unchanged": true,
+    "batch06_10_unchanged": true,
+    "open_issues_preserved": 5,
+    "note": "Kept the original batch layout. Allowed only Note edits and removal of the exact sentence requested by the user. Report wording changed within the same structure.",
+    "markdown_outside_notes_and_requested_sentence_matches_base": false,
+    "scope": "Earlier Note-only phase. Later user requests also allow review wording edits."
+  },
+  "five_question_note_review": {
+    "checked_date": "2026-11-29",
+    "input": "Existing SFT questions, old gold, and complete source context.",
+    "scope": "Note fields and report only. Batch JSON annotations and their review metadata are unchanged.",
+    "requested_sentence_removed_from_batches": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "insufficient_context_cases": [
+      {
+        "batch": 2,
+        "number": 17,
+        "reason": "No clear mother relation. The grandfather unit remains blocked."
+      },
+      {
+        "batch": 3,
+        "number": 6,
+        "reason": "Movement founder does not directly prove publisher church founder."
+      }
+    ],
+    "resolved_wording_cases": [
+      {
+        "batch": 4,
+        "number": 15,
+        "answer": "American",
+        "reason": "The title identifies the EP. The song wording does not change the performer."
+      },
+      {
+        "batch": 4,
+        "number": 21,
+        "answer": "yes",
+        "reason": "Compare the American nationality descriptions, following old gold."
+      },
+      {
+        "batch": 4,
+        "number": 22,
+        "answer": "Lenore Glen Offord",
+        "reason": "d10s2 confirms the death date and explains the joined dates in d10s0."
+      }
+    ],
+    "batch_json_unchanged": true,
+    "source_context_unchanged": true,
+    "markdown_structure_preserved": true,
+    "external_evidence_added": false,
+    "training_run": false
+  },
+  "review_text_update": {
+    "checked_date": "2026-11-29",
+    "scope": "Five batch Markdown files and their report. Review wording only.",
+    "review_blocks_updated": 30,
+    "pending_review_notices_removed": 29,
+    "wording_matches_current_notes": true,
+    "all_150_note_lines_unchanged": true,
+    "tables_raw_units_old_gold_and_context_unchanged": true,
+    "markdown_layout_preserved": true,
+    "all_ten_batch_json_unchanged": true,
+    "human_approval_fields_unchanged": true,
+    "insufficient_context_cases": [
+      "batch_02 item 17",
+      "batch_03 item 6"
+    ],
+    "note": "Replaced old advice with direct conclusions from the current Notes. Kept the two evidence gaps unresolved."
+  },
+  "human_confirmation": {
+    "confirmed_on": "2026-11-29",
+    "approval_basis": "用户于 2026-11-29 确认 batch1–5 已完成人工审核；采用各题当前 Note。",
+    "question_count": 150,
+    "unit_count": 412,
+    "accepted_findings": [
+      {
+        "batch": 2,
+        "number": 17,
+        "sample_id": "2wikimultihopqa_700d51200baf11ebab90acde48001122",
+        "findings": [
+          "mother_relation_ambiguous"
+        ],
+        "resolution_note": "保留两单元；d5s0 将 children 和 stepchildren 合写，未明确 Cosima 是生母，u1 留 null；d10s0 只能证明 Cosima 的父亲是 Franz Liszt，u2 仍受 u1 依赖阻塞，按证据不足保持 UNRESOLVED"
+      },
+      {
+        "batch": 3,
+        "number": 6,
+        "sample_id": "2wikimultihopqa_920f21380bda11eba7f7acde48001122",
+        "findings": [
+          "publisher_is_not_a_company",
+          "movement_founder_is_not_explicit_publisher_founder"
+        ],
+        "resolution_note": "u1 改为 publisher，d1s0 明确出版者是 LDS Church；d10s4 只说明 Joseph Smith 创立 movement，未说明他创立该出版者教会，u2 按证据不足留 null/UNRESOLVED，不直接复制旧答案"
+      },
+      {
+        "batch": 4,
+        "number": 15,
+        "sample_id": "2wikimultihopqa_e092ab3c0bd911eba7f7acde48001122",
+        "findings": [
+          "question_calls_an_ep_a_song"
+        ],
+        "resolution_note": "song 是作品类型误写，单元描述去掉 song，按 Revolver EP 的表演者→国籍两步标注；d5s0 对应 Lewis Black，d4s0 给出 American，保留原题和旧答案"
+      },
+      {
+        "batch": 4,
+        "number": 21,
+        "sample_id": "2wikimultihopqa_e4fbf9c1088311ebbd6dac1f6bf848b6",
+        "findings": [
+          "nationality_or_birth_country_needs_confirmation"
+        ],
+        "resolution_note": "保留五单元，country of origin 改为 nationality；沿用旧 gold 的国籍口径，d2s0、d6s0 都是 American，结论 yes；Italian-born 是出生地信息，不参与国籍比较"
+      },
+      {
+        "batch": 4,
+        "number": 22,
+        "sample_id": "2wikimultihopqa_ec01ce8b08f711ebbdaaac1f6bf848b6",
+        "findings": [
+          "source_birth_and_death_dates_are_joined"
+        ],
+        "resolution_note": "保留三单元和源文；d10s2 明确死亡日期是 1 January 2011，因此 d10s0 连写的出生日期读为 13 June 1978；与 October 24, 1905 比较，答案为 Lenore Glen Offord"
+      }
+    ],
+    "current_note_fields_synced": 150,
+    "answers_support_sets_dependencies_and_raw_decompositions_unchanged": true,
+    "original_split_preserved": true,
+    "per_evidence_sft_rebuilt": false,
+    "model_training_run": false,
+    "earlier_check_sections": "Earlier review_comment_update, note_format_update, five_question_note_review, and review_text_update record their own prior tasks."
+  }
+}

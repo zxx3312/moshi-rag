@@ -4,9 +4,9 @@
 
 [返回分配索引](../README.md) · [完整对比报告](../../comparison_human.md)
 
-**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。现有标记是 AI 辅助审阅意见，不是人工验收结论。
+**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。
 
-审查人：________　完成日期：________
+审核状态：已完成人工审核（用户确认）　确认日期：2026-11-29
 
 ## 1. 2wikimultihopqa_c3c1a5a00baf11ebab90acde48001122
 
@@ -14,7 +14,7 @@
 
 Question: Who is Hipparete's father-in-law?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -112,7 +112,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is the paternal grandmother of John De Southeray?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -198,7 +198,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Who is the paternal grandmother of Drusus Caesar?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -295,7 +295,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Which film has the director born first, Island Of The Blue Dolphins (Film) or House Of Women?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -384,7 +384,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Are both bands, Kreyson and Menace Clan, from the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 7
 
@@ -466,7 +466,7 @@ Type: comparison · fallback: False · SFT snapshots: 7
 
 Question: Who is Thorvald Eiriksson's paternal grandfather?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -550,7 +550,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: Which country the performer of song Backwater Blues is from?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -632,25 +632,25 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 - [d10s0] Caspar Babypants is the stage name of children's music artist Chris Ballew, who is also widely known as the singer of The Presidents of the United States of America.
 
-## 8. 2wikimultihopqa_cdd42e23087c11ebbd6aac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 8. 2wikimultihopqa_cdd42e23087c11ebbd6aac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 98 题 · 全局第 98 题 · `sample_id: 2wikimultihopqa_cdd42e23087c11ebbd6aac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_cdd42e23087c11ebbd6aac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，导演身份和国籍的证据需要一起用，两方都有证据才能比较
 >
 > **证据定位：** d3s1, d10s0, d7s0, d5s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do both films: A Doll's House (1917 film) and Circles (film) have the directors from the same country?
 
-Note:
+Note: 保留新版三单元，导演身份和国籍的证据需要一起用，两方都有证据才能比较
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -733,7 +733,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: What is the date of birth of the performer of song Down To The Honkytonk?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -839,7 +839,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Which film has the director died later, Panam Paduthum Padu or Taxi!?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -940,7 +940,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Are both Pass Island, Newfoundland And Labrador and Elvalandet located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 7
 
@@ -1032,7 +1032,7 @@ Type: comparison · fallback: False · SFT snapshots: 7
 
 Question: What is the date of death of the director of film More Deadly Than The Male?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1124,7 +1124,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Which film whose director is younger, The Countess Of Parma or Hold 'Em Yale (1928 Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -1201,25 +1201,25 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 - [d10s0] Antonio Fratacci( Parma or Bologna) was an Italian painter of the first half of the 18th century.
 
-## 14. 2wikimultihopqa_df25d98608e111ebbda3ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 14. 2wikimultihopqa_df25d98608e111ebbda3ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 104 题 · 全局第 104 题 · `sample_id: 2wikimultihopqa_df25d98608e111ebbda3ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_df25d98608e111ebbda3ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，每位导演的电影导演关系和国籍证据需要一起用
 >
 > **证据定位：** d3s2, d2s0, d7s0, d8s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do director of film She Fell Among Thieves and director of film Ernest Rides Again have the same nationality?
 
-Note:
+Note: 保留新版三单元，每位导演的电影导演关系和国籍证据需要一起用
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -1301,7 +1301,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: What nationality is the performer of song Revolver (Lewis Black Ep)?
 
-Note:
+Note: song 是作品类型误写，单元描述去掉 song，按 Revolver EP 的表演者→国籍两步标注；d5s0 对应 Lewis Black，d4s0 给出 American，保留原题和旧答案
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1387,7 +1387,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Are both movies, Balala The Fairies: The Movie and Swedenhielms, from the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -1485,7 +1485,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Are both schools, Sri Jayawardenepura Maha Vidyalaya and V Gymnasium, located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -1566,7 +1566,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Who is the spouse of the director of film Lord Of The Manor (Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1643,7 +1643,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Which film has the director who died first, Flirting With Love or Strait-Jacket?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -1730,7 +1730,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Which film whose director is younger, The Right Connections or Stocks And Blondes?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -1819,25 +1819,25 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 - [d10s0] A Fig Leaf for Eve is a 1944 American film directed by Don Brodie.
 - [d10s1] The film is also known as Desirable Lady, Flaming Girls, Hollywood Nights, Not Enough Clothes, Reckless Youth, Room for Love, and Strips and Blondes as American reissue titles.
 
-## 21. 2wikimultihopqa_e4fbf9c1088311ebbd6dac1f6bf848b6 【待确认：语义或标签口径】
+## 21. 2wikimultihopqa_e4fbf9c1088311ebbd6dac1f6bf848b6 【按国籍比较，结论 yes】
 
 原位置：`train` 第 111 题 · 全局第 111 题 · `sample_id: 2wikimultihopqa_e4fbf9c1088311ebbd6dac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_e4fbf9c1088311ebbd6dac1f6bf848b6"></a>
 
-> **审阅结论：待确认：语义或标签口径**（AI 辅助审阅，待人工确认）
+> **审阅结论：按国籍比较，结论 yes**
 >
-> **差异与原因：** 新事实写 country of origin，旧 gold 使用国籍/国别描述。Robert G. Vignola 的证据明确是 Italian-born American，出生地与国籍口径会得出不同结论。
+> **差异与原因：** 本题沿用旧 gold 的国籍口径。Robert G. Vignola 的 Italian-born American 中，American 是国籍描述，Italian-born 是出生地信息；两位导演均按 American 比较，结论为 yes。
 >
-> **处理建议：** 明确本题采用 nationality/country descriptor 还是 birthplace。沿用现有 gold 时应写 nationality/country descriptor，并以 American 为值；不要把 Italian-born 当成国籍。
+> **处理结论：** 保留五单元，country of origin 改为 nationality；沿用旧 gold 的国籍口径，d2s0、d6s0 都是 American，结论 yes；Italian-born 是出生地信息，不参与国籍比较
 >
 > **证据定位：** d9s0, d2s0, d1s0, d6s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Are director of film One Exciting Week and director of film The Woman God Changed both from the same country?
 
-Note:
+Note: 保留五单元，country of origin 改为 nationality；沿用旧 gold 的国籍口径，d2s0、d6s0 都是 American，结论 yes；Italian-born 是出生地信息，不参与国籍比较
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -1916,7 +1916,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Who was born earlier, Faizal Yusof or Lenore Glen Offord?
 
-Note:
+Note: 保留三单元和源文；d10s2 明确死亡日期是 1 January 2011，因此 d10s0 连写的出生日期读为 13 June 1978；与 October 24, 1905 比较，答案为 Lenore Glen Offord
 
 Type: comparison · fallback: False · SFT snapshots: 5
 
@@ -1995,7 +1995,7 @@ Type: comparison · fallback: False · SFT snapshots: 5
 
 Question: Which film whose director was born first, Desperado City or Dhanak?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -2090,7 +2090,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: What is the date of birth of the director of film Fiend (Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2175,25 +2175,25 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 - [d10s0] Donald Michael "Don" Dohler (January 27, 1946 – December 2, 2006) was an American film director known for making low-budget science fiction and horror films, as well as work in underground comix and publishing.
 
-## 25. 2wikimultihopqa_ef3a400a087811ebbd67ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 25. 2wikimultihopqa_ef3a400a087811ebbd67ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 115 题 · 全局第 115 题 · `sample_id: 2wikimultihopqa_ef3a400a087811ebbd67ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_ef3a400a087811ebbd67ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，两个国籍单元都需要导演身份和国籍的联合证据
 >
 > **证据定位：** d6s0, d2s0, d9s0, d8s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do both Itty Bitty Titty Committee and Desperate Journey films have the directors from the same country?
 
-Note:
+Note: 保留新版三单元，两个国籍单元都需要导演身份和国籍的联合证据
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -2287,7 +2287,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: Who is the paternal grandmother of Sir Robert Long, 6Th Baronet?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -2380,7 +2380,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is the paternal grandfather of Psusennes I?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2458,7 +2458,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Are both villages, Pociūnai (Prienai) and Zaandijk, located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -2539,7 +2539,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: What is the date of death of the director of film The Shadow Laughs (Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -2637,7 +2637,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Which film whose director was born first, A Man On The Road or Burnt Money?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 

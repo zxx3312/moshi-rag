@@ -4,9 +4,9 @@
 
 [返回分配索引](../README.md) · [完整对比报告](../../comparison_human.md)
 
-**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。现有标记是 AI 辅助审阅意见，不是人工验收结论。
+**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。
 
-审查人：________　完成日期：________
+审核状态：已完成人工审核（用户确认）　确认日期：2026-11-29
 
 ## 1. 2wikimultihopqa_4ef665780bda11eba7f7acde48001122
 
@@ -14,7 +14,7 @@
 
 Question: When did the director of film Toto In Paris die?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -108,7 +108,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: What is the date of death of the director of film Muhammad Bin Tughluq (Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -203,25 +203,25 @@ Type: bridge · fallback: False · SFT snapshots: 8
 - [d10s0] Muhammad bin Ahmad bin Abdullah bin Muhammad bin Yahya bin Muhammad bin Muhammad bin Sayyid al- Nas al- Ya'mari, better known as Abu Bakr Ibn Sayyid al- Nās, was a Medieval Muslim theologian.
 - [d10s1] He was the grandfather of Fatḥ al- Din Ibn Sayyid al- Nās, though he died before ever meeting his grandson.
 
-## 3. 2wikimultihopqa_55627704089111ebbd73ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 3. 2wikimultihopqa_55627704089111ebbd73ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 33 题 · 全局第 33 题 · `sample_id: 2wikimultihopqa_55627704089111ebbd73ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_55627704089111ebbd73ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，两个国籍单元都需要导演身份和国籍证据
 >
 > **证据定位：** d7s0, d3s0, d1s0, d8s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do both directors of films Jack'S The Boy and Autumn Sun share the same nationality?
 
-Note:
+Note: 保留新版三单元，两个国籍单元都需要导演身份和国籍证据
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -301,7 +301,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: Where was the director of film Happy Easter born?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -370,7 +370,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Which film whose director is younger, Cross Shot or Germany, Year Zero?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -459,7 +459,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Are both movies, Tragedy Of Love and Descente Du Mont Serrat, from the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -533,7 +533,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: What is the date of death of the director of film The Accidental Honeymoon?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -635,7 +635,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: Who is the paternal grandmother of Elizabeth Of Hungary, Queen Of Serbia?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -714,25 +714,25 @@ Type: bridge · fallback: False · SFT snapshots: 9
 - [d10s13] In next summer, a rebellious lord captured and imprisoned Stephen's son, Ladislaus.
 - [d10s14] Shortly thereafter, Stephen unexpectedly fell ill and died.
 
-## 9. 2wikimultihopqa_5f7ce04c099111ebbdb0ac1f6bf848b6 【需改：生成拆解】
+## 9. 2wikimultihopqa_5f7ce04c099111ebbdb0ac1f6bf848b6 【采用旧版合理拆分】
 
 原位置：`train` 第 39 题 · 全局第 39 题 · `sample_id: 2wikimultihopqa_5f7ce04c099111ebbdb0ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_5f7ce04c099111ebbdb0ac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：采用旧版合理拆分**
 >
 > **差异与原因：** 把完整地名“Mar, Isfahan”中的行政区限定词当成另一个被比较对象，导致本应比较两个地点却生成三个事实单元。源文档标题与首句确认这是一个地点。
 >
-> **处理建议：** 将“Mar, Isfahan”作为不可拆开的实体；恢复两个国家事实单元和一个必要比较结论，删除多余行政区单元并重建依赖。
+> **处理结论：** Mar, Isfahan 是一个地名，按照旧版三单元拆分
 >
 > **证据定位：** d8s0, d3s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Are Mar, Isfahan and Anjir Bazuiyeh both located in the same country?
 
-Note:
+Note: Mar, Isfahan 是一个地名，按照旧版三单元拆分
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -806,7 +806,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Who is George Iii Dadiani's paternal grandfather?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -892,7 +892,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Which film has the director died first, The Gaunt Stranger or Dead Man'S Bluff?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -979,25 +979,25 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 - [d10s2] Scotland Yard hunt for a dangerous criminal who has returned to Britain after many years away.
 - [d10s3] A talkie version of" The Ringer" followed in 1931.
 
-## 12. 2wikimultihopqa_6670d044088d11ebbd70ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 12. 2wikimultihopqa_6670d044088d11ebbd70ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 42 题 · 全局第 42 题 · `sample_id: 2wikimultihopqa_6670d044088d11ebbd70ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_6670d044088d11ebbd70ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 跟新版三单元对齐，使用 d9 的 Descente aux enfers（1986）和 Francis Girod，两个国籍单元都要补齐导演和国籍证据
 >
-> **证据定位：** d2s0, d6s0, d9s0, d3s0；原句见本题 Source documents。
+> **证据定位：** d2s0, d6s0, d6s13, d9s0, d3s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do both Secret Obsession and Descente Aux Enfers films have the directors from the same country?
 
-Note:
+Note: 跟新版三单元对齐，使用 d9 的 Descente aux enfers（1986）和 Francis Girod，两个国籍单元都要补齐导演和国籍证据
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -1090,25 +1090,25 @@ Type: comparison · fallback: False · SFT snapshots: 10
 - [d10s0] Robert Stone is a British- American documentary filmmaker.
 - [d10s1] His work has been screened at dozens of film festivals and televised around the world, notably seven of his films have appeared on PBS's" American Experience" series and four of his films have premiered at the Sundance Film Festival( including Closing Night Film in 2009).
 
-## 13. 2wikimultihopqa_6a80c1d408de11ebbd9eac1f6bf848b6 【需改：生成拆解】
+## 13. 2wikimultihopqa_6a80c1d408de11ebbd9eac1f6bf848b6 【修正题型，保留新版单元】
 
 原位置：`train` 第 43 题 · 全局第 43 题 · `sample_id: 2wikimultihopqa_6a80c1d408de11ebbd9eac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_6a80c1d408de11ebbd9eac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：修正题型，保留新版单元**
 >
 > **差异与原因：** 单元本身是两个已点名对象的事实加一个比较/共同属性结论，没有寻找未知中间实体的桥接步骤，但 question_type 被写成 bridge_comparison。
 >
-> **处理建议：** 只将 question_type 改为 comparison，保留当前单元关系；这属于题型元数据错误，不应为凑题型增加桥接单元。
+> **处理结论：** 将 question_type 从 bridge_comparison 改为 comparison；保留新版三单元和依赖，答案和证据沿用旧 gold
 >
 > **证据定位：** d8s0, d6s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Who died first, François-René Tranchefort or Ernst Ludwig Von Aster?
 
-Note:
+Note: 将 question_type 从 bridge_comparison 改为 comparison；保留新版三单元和依赖，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 9
 
@@ -1181,25 +1181,25 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 9
 
 - [d10s0] Arnošt Kreuz( or Ernst Kreuz, 9 May 1912 – 9 February 1974), was a Czech football forward of German ethnicity who played for Czechoslovakia in the 1938 FIFA World Cup.
 
-## 14. 2wikimultihopqa_6b702cbe0baf11ebab90acde48001122 【保留新拆法｜重标人工标签】
+## 14. 2wikimultihopqa_6b702cbe0baf11ebab90acde48001122 【保留新版拆分，沿用核对后的答案与证据】
 
 原位置：`train` 第 44 题 · 全局第 44 题 · `sample_id: 2wikimultihopqa_6b702cbe0baf11ebab90acde48001122`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_6b702cbe0baf11ebab90acde48001122"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，沿用核对后的答案与证据**
 >
 > **差异与原因：** parent 比旧 father 更宽，但题目只问 uncle，未限定父系或母系；新父母→兄弟链并非错误，旧标注的父系链可以作为有证据的实例。
 >
-> **处理建议：** 保留生成的 parent 描述；按源证据将实际父系关系映射到新单元。不要仅因 gold 写 father 就改写拆题器；如存在多条亲属候选，再补充候选/别名监督。
+> **处理结论：** 保留新版 parent→brother，按 context 中父亲 Carl Friedrich von Weizsäcker 这条链标注
 >
 > **证据定位：** d1s0, d7s3；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Who is the uncle of Elisabeth Raiser?
 
-Note:
+Note: 保留新版 parent→brother，按 context 中父亲 Carl Friedrich von Weizsäcker 这条链标注
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1276,7 +1276,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Where did the director of film Crooked Straight die?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1357,7 +1357,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is the paternal grandfather of Albero I Of Louvain?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1438,7 +1438,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is Isolde Beidler's maternal grandfather?
 
-Note:
+Note: 保留两单元；d5s0 将 children 和 stepchildren 合写，未明确 Cosima 是生母，u1 留 null；d10s0 只能证明 Cosima 的父亲是 Franz Liszt，u2 仍受 u1 依赖阻塞，按证据不足保持 UNRESOLVED
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1521,7 +1521,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: What is the place of birth of the director of film A Simple Twist Of Fate?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 6
 
@@ -1607,7 +1607,7 @@ Type: bridge · fallback: False · SFT snapshots: 6
 
 Question: Who is Cacamatzin's paternal grandfather?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1698,7 +1698,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is the maternal grandmother of Edmund Mortimer (Died 1331)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1772,25 +1772,25 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 - [d10s0] Hubba bint Hulail was the grandmother of Hashim ibn' Abd Manaf, thus the great- great- great- grandmother of the Islamic" Nabī"( Prophet) Muhammad ibn Abdullah.
 
-## 21. 2wikimultihopqa_75141b5d086911ebbd5eac1f6bf848b6 【需改：生成拆解】
+## 21. 2wikimultihopqa_75141b5d086911ebbd5eac1f6bf848b6 【修正单元描述，保留合理拆分】
 
 原位置：`train` 第 51 题 · 全局第 51 题 · `sample_id: 2wikimultihopqa_75141b5d086911ebbd5eac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_75141b5d086911ebbd5eac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：修正单元描述，保留合理拆分**
 >
 > **差异与原因：** 已有完整的两条“导演→国籍”链和比较结论，5 个单元结构正确，但 question_type 被写成 comparison。
 >
-> **处理建议：** 将 question_type 改为 bridge_comparison；u2/u4 建议明确为 nationality，避免 country of origin 被理解为出生地。
+> **处理结论：** 题型改成 bridge_comparison，保留五单元；country of origin 改为 nationality，按国籍比较
 >
 > **证据定位：** d9s0, d6s0, d2s0, d5s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do both Americanizing Shelley and Road Agent (1952 film) films have the directors from the same country?
 
-Note:
+Note: 题型改成 bridge_comparison，保留五单元；country of origin 改为 nationality，按国籍比较
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -1869,7 +1869,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: Where was the director of film The Boy Who Stole A Million born?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1946,7 +1946,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Which film has the director who is older, Prairie Badmen or Jimmy, the Boy Wonder?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -2031,7 +2031,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Who was born first, Charles School Blakely or Mike Nickeas?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -2101,7 +2101,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: What is the date of birth of the director of film The Lost Language Of Cranes (Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -2197,7 +2197,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Which film has the director who was born first, Texas Masquerade or Jason Bourne (Film)?
 
-Note:
+Note: 保留新版五单元，导演的替代证据只保留明确写出 Paul Greengrass 的 d8s0、d1s3，去掉只写姓氏的 d8s4
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -2312,7 +2312,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: What is the place of birth of the director of film The Black Diamond (1922 Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -2382,7 +2382,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: What is the date of death of Rose Vestris's husband?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2475,7 +2475,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Who is Archduchess Marie Astrid Of Austria's father-in-law?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -2555,25 +2555,25 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 - [d10s0] Johann Ludwig von Westphalen( 11 July 1770 – 3 March 1842) was a liberal Prussian civil servant and the father- in- law of Karl Marx.
 
-## 30. 2wikimultihopqa_8b1a578708a211ebbd7aac1f6bf848b6 【需改：生成拆解】
+## 30. 2wikimultihopqa_8b1a578708a211ebbd7aac1f6bf848b6 【使用生卒日期比较寿命】
 
 原位置：`train` 第 60 题 · 全局第 60 题 · `sample_id: 2wikimultihopqa_8b1a578708a211ebbd7aac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_8b1a578708a211ebbd7aac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：使用生卒日期比较寿命**
 >
 > **差异与原因：** 问的是寿命长短，当前事实单元只取死亡日期；死亡更晚不等于活得更久。
 >
-> **处理建议：** u1/u2 改为各人的寿命或出生与死亡日期，结论比较寿命；复用旧 gold 的生卒日期证据，重新确认取值格式和派生标签。
+> **处理结论：** 按照旧版三单元拆分，寿命比较需要出生和死亡日期，不能只用死亡日期
 >
 > **证据定位：** d8s0, d4s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Who lived longer, Sergio Tofano or Diego Cisneros?
 
-Note:
+Note: 按照旧版三单元拆分，寿命比较需要出生和死亡日期，不能只用死亡日期
 
 Type: comparison · fallback: False · SFT snapshots: 9
 

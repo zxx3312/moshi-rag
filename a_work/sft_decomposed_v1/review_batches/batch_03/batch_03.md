@@ -4,9 +4,9 @@
 
 [返回分配索引](../README.md) · [完整对比报告](../../comparison_human.md)
 
-**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。现有标记是 AI 辅助审阅意见，不是人工验收结论。
+**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。
 
-审查人：________　完成日期：________
+审核状态：已完成人工审核（用户确认）　确认日期：2026-11-29
 
 ## 1. 2wikimultihopqa_8d777f1a095911ebbdaeac1f6bf848b6
 
@@ -14,7 +14,7 @@
 
 Question: Do the movies Melancholia (2008 Film) and Lost Battalion (1960 Film), originate from the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -84,25 +84,25 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 - [d10s0] Khamsa is a 2008 film.
 
-## 2. 2wikimultihopqa_8e43ba54087c11ebbd6aac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 2. 2wikimultihopqa_8e43ba54087c11ebbd6aac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 62 题 · 全局第 62 题 · `sample_id: 2wikimultihopqa_8e43ba54087c11ebbd6aac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_8e43ba54087c11ebbd6aac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 两版事实含义一致，但两个被比较对象的 u1/u2 顺序交换；不属于拆题语义错误。
 >
-> **处理建议：** 保留新拆法，按对象交换旧 u1/u2 的答案、引用、特殊标记和快照标签；结论 u3 的证据引用也需随之核对。不要按编号直接拷贝。
+> **处理结论：** 保留新版顺序，u1 是 Let's Be Famous，u2 是 The Dilemma，答案和证据按实体交换，不按编号复制
 >
-> **证据定位：** d4s0, d10s0；原句见本题 Source documents。
+> **证据定位：** d10s0, d4s0, d4s6；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Which film was released more recently, Let's Be Famous or The Dilemma?
 
-Note:
+Note: 保留新版顺序，u1 是 Let's Be Famous，u2 是 The Dilemma，答案和证据按实体交换，不按编号复制
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -191,7 +191,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Who is the paternal grandfather of Edward Montagu, Viscount Hinchingbrooke?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -285,7 +285,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: Are The Patriots (Film) and Kungajakt both from the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -541,25 +541,25 @@ Type: comparison · fallback: False · SFT snapshots: 9
 - [d10s61] The Patriots stopped the Raiders on 3rd and 1 near the goal line but another personal foul penalty( this one on Prentice McCray) extended the Raiders drive, and on second and goal at the Patriot 1- yard line Stabler ran in the game- winning touchdown with ten seconds left in a 24 – 21 Raiders win.
 - [d10s62] Patriot protests over Dreith's call were such that Dreith was not assigned to work any games involving the Patriots until 1987.
 
-## 5. 2wikimultihopqa_9040c5ab097511ebbdb0ac1f6bf848b6 【需改：生成拆解】
+## 5. 2wikimultihopqa_9040c5ab097511ebbdb0ac1f6bf848b6 【采用旧版合理拆分】
 
 原位置：`train` 第 65 题 · 全局第 65 题 · `sample_id: 2wikimultihopqa_9040c5ab097511ebbdb0ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_9040c5ab097511ebbdb0ac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：采用旧版合理拆分**
 >
 > **差异与原因：** 把完整地名“Bol, Mazandaran”中的行政区限定词当成另一个被比较对象，导致本应比较两个地点却生成三个事实单元。源文档标题与首句确认这是一个地点。
 >
-> **处理建议：** 将“Bol, Mazandaran”作为不可拆开的实体；恢复两个国家事实单元和一个必要比较结论，删除多余行政区单元并重建依赖。
+> **处理结论：** Bol, Mazandaran 是一个地名，按照旧版三单元拆分，不把 Mazandaran 单独当作比较对象
 >
 > **证据定位：** d8s0, d1s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Are Bol, Mazandaran and Kozmodemyansk, Perm Krai located in the same country?
 
-Note:
+Note: Bol, Mazandaran 是一个地名，按照旧版三单元拆分，不把 Mazandaran 单独当作比较对象
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -650,7 +650,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Who is the founder of the company that published The Friend (Lds Magazine)?
 
-Note:
+Note: u1 改为 publisher，d1s0 明确出版者是 LDS Church；d10s4 只说明 Joseph Smith 创立 movement，未说明他创立该出版者教会，u2 按证据不足留 null/UNRESOLVED，不直接复制旧答案
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -755,7 +755,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Which film was released more recently, Trafic or The River'S End (Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 7
 
@@ -846,7 +846,7 @@ Type: comparison · fallback: False · SFT snapshots: 7
 
 Question: Who is Ramesses-Meryamun-Nebweben's paternal grandfather?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -946,7 +946,7 @@ Since Montuherkhopshef never became Pharaoh unlike his brothers and nephews, his
 
 Question: Which film has the director who is older, They Came Back or Captain Scarlett?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -1027,7 +1027,7 @@ César Award for Best Film.
 
 Question: Are both Tavakkolabad, Bam and Bardshelandan located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -1105,7 +1105,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: What is the date of death of Brien Cokayne, 1St Baron Cullen Of Ashbourne's father?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1200,25 +1200,25 @@ Type: bridge · fallback: False · SFT snapshots: 9
 - [d10s0] George Edward Cokayne, (29 April 1825 – 6 August 1911), was an English genealogist and long-serving herald at the College of Arms in London, who eventually rose to the rank of Clarenceux King of Arms.
 - [d10s1] He wrote the authoritative and standard reference works "The Complete Peerage" and "The Complete Baronetage".
 
-## 12. 2wikimultihopqa_a1ef2dee085311ebbd59ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 12. 2wikimultihopqa_a1ef2dee085311ebbd59ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 72 题 · 全局第 72 题 · `sample_id: 2wikimultihopqa_a1ef2dee085311ebbd59ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_a1ef2dee085311ebbd59ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，补齐电影→导演→国籍证据；Lewis Milestone 用 American，不能把 Russian-born 当国籍
 >
 > **证据定位：** d3s0, d1s1, d4s0, d9s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Are director of film A Woman's War and director of film The New Klondike from the same country?
 
-Note:
+Note: 保留新版三单元，补齐电影→导演→国籍证据；Lewis Milestone 用 American，不能把 Russian-born 当国籍
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -1310,7 +1310,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: Who is the paternal grandmother of Mechthild Of Bavaria?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1386,7 +1386,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is Theodora Of Khazaria's father-in-law?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1477,7 +1477,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Was Eric Newby or Raymond Griffith born first?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -1549,7 +1549,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Where was the place of death of the director of film The Island Of Desire?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1639,7 +1639,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: What is the date of death of the director of film For You I Have Sinned?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1728,7 +1728,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: What is the place of birth of the director of film Keystone Hotel (Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1799,25 +1799,25 @@ Type: bridge · fallback: False · SFT snapshots: 8
 - [d10s2] From 1982 to 1993 he was the director of Sogn Folk Museum, from 1993 to 2010 he was the director of Maihaugen and from 2001 he has been the director of the Norwegian Museum of Cultural History.
 - [d10s3] In 2010 he was decorated with the Royal Norwegian Order of St. Olav.
 
-## 19. 2wikimultihopqa_b14d20df097211ebbdb0ac1f6bf848b6 【需改：生成拆解】
+## 19. 2wikimultihopqa_b14d20df097211ebbdb0ac1f6bf848b6 【采用旧版合理拆分】
 
 原位置：`train` 第 79 题 · 全局第 79 题 · `sample_id: 2wikimultihopqa_b14d20df097211ebbdb0ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_b14d20df097211ebbdb0ac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：采用旧版合理拆分**
 >
 > **差异与原因：** 把完整地名“Marzian, Lorestan”中的行政区限定词当成另一个被比较对象，导致本应比较两个地点却生成三个事实单元。源文档标题与首句确认这是一个地点。
 >
-> **处理建议：** 将“Marzian, Lorestan”作为不可拆开的实体；恢复两个国家事实单元和一个必要比较结论，删除多余行政区单元并重建依赖。
+> **处理结论：** Marzian, Lorestan 是一个地名，按照旧版三单元拆分，不把 Lorestan 单独当作比较对象
 >
 > **证据定位：** d7s0, d3s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Are both Marzian, Lorestan and Vella located in the same country?
 
-Note:
+Note: Marzian, Lorestan 是一个地名，按照旧版三单元拆分，不把 Lorestan 单独当作比较对象
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -1900,7 +1900,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Which film has the director who was born later, Ferocious Pal or My Sweet Little Village?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -1984,25 +1984,25 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 - [d10s0] Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program" American Bandstand" from 1952 until 1969.
 
-## 21. 2wikimultihopqa_b3a5431b08cc11ebbd93ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 21. 2wikimultihopqa_b3a5431b08cc11ebbd93ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 81 题 · 全局第 81 题 · `sample_id: 2wikimultihopqa_b3a5431b08cc11ebbd93ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_b3a5431b08cc11ebbd93ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，两位导演的国籍都要联合对应的电影导演证据
 >
 > **证据定位：** d6s1, d9s0, d8s0, d2s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do both directors of films One On One (1977 Film) and Ready Money (Film) share the same nationality?
 
-Note:
+Note: 保留新版三单元，两位导演的国籍都要联合对应的电影导演证据
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -2083,7 +2083,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: Were Susan Howatch and Hans Coper of the same nationality?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -2171,7 +2171,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Who is the paternal grandmother of Ptolemy Viii Physcon?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2272,7 +2272,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Were Sami Yli-Sirniö and Torger Nergård of the same nationality?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -2397,7 +2397,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Who is Scholastique Of Champagne's paternal grandmother?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2489,7 +2489,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Who was born earlier, Suzy Mckee Charnas or Tariq Anam Khan?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -2566,7 +2566,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Do both films, Bad Men Of The Hills and Desert Thieves, have the directors who are from the same country?
 
-Note:
+Note: 保留五单元，country of origin 改为 nationality，按两位导演的 American 国籍比较
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -2658,7 +2658,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Who is Ultragotha's father-in-law?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2752,7 +2752,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Which film has the director who died first, Brewster Mccloud or The Crimson Curtain (1953 Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -2852,7 +2852,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Who is the father-in-law of Aishwarya R. Dhanush?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 

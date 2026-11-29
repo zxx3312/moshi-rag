@@ -4,9 +4,9 @@
 
 [返回分配索引](../README.md) · [完整对比报告](../../comparison_human.md)
 
-**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。现有标记是 AI 辅助审阅意见，不是人工验收结论。
+**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。
 
-审查人：________　完成日期：________
+审核状态：已完成人工审核（用户确认）　确认日期：2026-11-29
 
 ## 1. 2wikimultihopqa_f52b042e0baf11ebab90acde48001122
 
@@ -14,7 +14,7 @@
 
 Question: Who is the paternal grandmother of Charles Of Artois, Count Of Eu?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -109,7 +109,7 @@ Robert III of Artois had attempted to recover the title of count of Artois, whic
 
 Question: Which film has the director died first, Maravil Thirivu Sookshikkuka or Beloved Liar?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -201,7 +201,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Which film has the director who was born earlier, Wives On Strike or Sporting Goods?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -279,7 +279,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: What is the place of birth of Julian Marley's father?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -375,7 +375,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Are both villages, Boneh-Ye Khiraleh and Askaru, located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -447,25 +447,25 @@ Type: comparison · fallback: False · SFT snapshots: 9
 - [d10s0] Askaru( also Romanized as ʿ Askarū) is a village in Rayen Rural District, Rayen District, Kerman County, Kerman Province, Iran.
 - [d10s1] At the 2006 census, its existence was noted, but its population was not reported.
 
-## 6. hotpotqa_5a730a5555429901807daf72 【保留新拆法｜重标人工标签】
+## 6. hotpotqa_5a730a5555429901807daf72 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 126 题 · 全局第 126 题 · `sample_id: hotpotqa_5a730a5555429901807daf72`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a730a5555429901807daf72"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新单元完整限定电影演员和八次奥斯卡提名条件，旧版分候选识别和筛选。两种都能回答同一演员；不因隐式桥接而判新单元错误。
 >
-> **处理建议：** 保留 single；新目标值对应旧末单元，支持集合联合 d5s0 的演员关系和 d9s1 的提名条件，重建证据快照。
+> **处理结论：** 保留 single，d5s0 的演员身份和 d9s1 的八次奥斯卡提名证据都需要
 >
 > **证据定位：** d5s0, d9s1；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: You Can't Run Away from It starred which eight time Academy Award nominee?
 
-Note:
+Note: 保留 single，d5s0 的演员身份和 d9s1 的八次奥斯卡提名证据都需要
 
 Type: single · fallback: False · SFT snapshots: 8
 
@@ -552,7 +552,7 @@ Type: single · fallback: False · SFT snapshots: 8
 
 Question: What is situated in the City of Timmins, Ontario, Canada,  Dome Mine or Con Mine?
 
-Note:
+Note: 保留三单元和旧 gold 的问题预设路径，按 d6s0 选 Dome Mine；Con Mine 缺证据，u2 留 null/UNRESOLVED
 
 Type: comparison · fallback: False · SFT snapshots: 6
 
@@ -653,7 +653,7 @@ Type: comparison · fallback: False · SFT snapshots: 6
 
 Question: Pixie Geldof's mother died of what cause?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -798,7 +798,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Which of these two men worked as a professor at New York University, Frankie Kazarian or Paul Boghossian?
 
-Note:
+Note: 保留新版三单元，Frankie Kazarian 按旧 gold 的 by_omission 标注；Paul Boghossian 的 NYU 教授身份用直接证据
 
 Type: comparison · fallback: False · SFT snapshots: 7
 
@@ -890,25 +890,25 @@ Type: comparison · fallback: False · SFT snapshots: 7
 - [d10s1]  He had previously been Chair of New York University’s Skirball Department of Hebrew and Judaic Studies and served as the Ethel and Irvin A. Edelman Professor in Hebrew and Judaic Studies at New York University (NYU).
 - [d10s2]  He is a specialist in the Dead Sea Scrolls, Judaism in Late Antiquity, the history of Jewish law, and Talmudic literature.
 
-## 10. hotpotqa_5a736dc755429901807db04e 【需改：生成拆解】
+## 10. hotpotqa_5a736dc755429901807db04e 【采用旧版合理拆分】
 
 原位置：`train` 第 130 题 · 全局第 130 题 · `sample_id: hotpotqa_5a736dc755429901807db04e`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a736dc755429901807db04e"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：采用旧版合理拆分**
 >
 > **差异与原因：** member 1/member 2 没有实体名称、来源单元或可解析的占位符，两个“成员”是谁没有定义。
 >
-> **处理建议：** 先增加 Hi-Gate 成员识别单元，再选择其中在1995年获 No.1 DJ 的成员；采用旧 gold 的两阶段结构或定义清楚的候选集合，不能使用无绑定的 member 1/2。
+> **处理结论：** member 1/member 2 没有说明具体是谁，按照旧版先找 Hi-Gate 成员，再找 1995 年获 No.1 DJ 的成员
 >
 > **证据定位：** d4s0, d5s2；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Out of the two members of Hi-Gate, which was voted the No. 1 DJ in the world in 1995?
 
-Note:
+Note: member 1/member 2 没有说明具体是谁，按照旧版先找 Hi-Gate 成员，再找 1995 年获 No.1 DJ 的成员
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -999,7 +999,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Which pizza shop was created by a company merger, Papa Murphy's or Hungry Howie's Pizza?
 
-Note:
+Note: 保留新版三单元和问题预设路径；Papa Murphy's 有合并证据，Hungry Howie's 的否定缺证据，u2 留 null/UNRESOLVED
 
 Type: comparison · fallback: False · SFT snapshots: 5
 
@@ -1090,25 +1090,25 @@ Type: comparison · fallback: False · SFT snapshots: 5
 - [d10s0] The Michigan Mr. Football Award is an honor accorded to a high school football player from Michigan.
 - [d10s1]  It is sponsored by Hungry Howie's, and is awarded based on a combination of player performance and fan voting.
 
-## 12. hotpotqa_5a752d375542996c70cfaea4 【保留新拆法｜重标人工标签】
+## 12. hotpotqa_5a752d375542996c70cfaea4 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 132 题 · 全局第 132 题 · `sample_id: hotpotqa_5a752d375542996c70cfaea4`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a752d375542996c70cfaea4"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新单元直接询问两对象的共同类别，旧单元分别查类别再合并。新单元包含两个对象且要求共同类别，联合两方证据即可支持；单元更少本身不是错误。
 >
-> **处理建议：** 保留 single。将旧共同类别结论的值迁移到新u1，并为它建立覆盖两方事实的联合支持集合。只看到一方时仍应 UNRESOLVED；不为恢复旧粒度新增单元。
+> **处理结论：** 保留 single，答案为 dog，d6s0 和 d8s0 两方证据都需要
 >
 > **证据定位：** d6s0, d8s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: American Hairless Terrier and Old Danish Pointer, are breeds of which animal?
 
-Note:
+Note: 保留 single，答案为 dog，d6s0 和 d8s0 两方证据都需要
 
 Type: single · fallback: False · SFT snapshots: 7
 
@@ -1205,7 +1205,7 @@ Type: single · fallback: False · SFT snapshots: 7
 
 Question: Which park, Picos de Europa National Park or Caldera de Taburiente National Park is on an island?
 
-Note:
+Note: 保留新版三单元和问题预设路径；Picos de Europa 不在岛上没有直接证据，u1 留 null/UNRESOLVED，Caldera de Taburiente 按两条替代证据标注
 
 Type: comparison · fallback: False · SFT snapshots: 6
 
@@ -1297,7 +1297,7 @@ Type: comparison · fallback: False · SFT snapshots: 6
 
 Question: Who was the 1907 football team captain for the oldest Catholic university in the Commonwealth of Pennsylvania?
 
-Note:
+Note: 保留新版两单元，队长的证据用 d9s0+d9s1，先确认球队属于 Villanova University，再取 Joseph Slavin
 
 Type: bridge · fallback: False · SFT snapshots: 6
 
@@ -1414,7 +1414,7 @@ Type: bridge · fallback: False · SFT snapshots: 6
 
 Question: Which Walt Disney movie came out first, Tarzan or Honey, I Shrunk the Kids
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -1515,7 +1515,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Who is older, Speedy Keen or Shaun Ryder?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -1604,25 +1604,25 @@ Type: comparison · fallback: False · SFT snapshots: 8
 - [d10s2]  The song has been used for films, television and adverts, and has been covered by several artists.
 - [d10s3]  The track was also included on Thunderclap Newman's only album release "Hollywood Dream" over a year later.
 
-## 17. hotpotqa_5a7769ea55429966f1a36d2f 【需改：生成拆解】
+## 17. hotpotqa_5a7769ea55429966f1a36d2f 【修正题型，保留新版单元】
 
 原位置：`train` 第 137 题 · 全局第 137 题 · `sample_id: hotpotqa_5a7769ea55429966f1a36d2f`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a7769ea55429966f1a36d2f"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：修正题型，保留新版单元**
 >
 > **差异与原因：** 单元本身是两个已点名对象的事实加一个比较/共同属性结论，没有寻找未知中间实体的桥接步骤，但 question_type 被写成 bridge_comparison。
 >
-> **处理建议：** 只将 question_type 改为 comparison，保留当前单元关系；这属于题型元数据错误，不应为凑题型增加桥接单元。
+> **处理结论：** 题型改成 comparison，保留新版三单元，直接比较死亡日期
 >
 > **证据定位：** d7s0, d8s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Who died first, Yuri Linnik or Georg Cantor?
 
-Note:
+Note: 题型改成 comparison，保留新版三单元，直接比较死亡日期
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 8
 
@@ -1712,7 +1712,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 8
 
 Question: What is the full name of the Portuguese footballer who kicked the winning goal in the 2004 Coupe de France Final?
 
-Note:
+Note: 保留新版两单元，u1 的制胜进球和葡萄牙球员两个条件都要有证据，联合 d10s0+d7s0
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1800,25 +1800,25 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 - [d10s0] The Coupe de France Final 2004 was a football match held at Stade de France, Saint-Denis on 29 May 2004, that saw Paris SG defeat LB Châteauroux 1-0 thanks to a goal by Pauleta.
 
-## 19. hotpotqa_5a78fb5955429970f5fffe09 【需改：生成拆解】
+## 19. hotpotqa_5a78fb5955429970f5fffe09 【采用旧版合理拆分】
 
 原位置：`train` 第 139 题 · 全局第 139 题 · `sample_id: hotpotqa_5a78fb5955429970f5fffe09`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a78fb5955429970f5fffe09"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：采用旧版合理拆分**
 >
 > **差异与原因：** 必要单元变成了“节日所纪念且卒于1609年的哲学家”，会输出人物；原题要求节日名称。
 >
-> **处理建议：** 恢复“卒于1609年的哲学家”非必要单元，再以“卡纳塔克邦纪念{u1}的节日”为 necessary 单元；对应 d10s0 与 d9s1。
+> **处理结论：** 原题要的是节日，不是哲学家，按照旧版哲学家→节日拆分；最终证据用 d9s0+d9s1，覆盖 Karnataka 和纪念对象
 >
-> **证据定位：** d10s0, d9s1；原句见本题 Source documents。
+> **证据定位：** d10s0, d9s0, d9s1；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: What festival celebrated by the people of Karnataka celebrates a philosopher who died in 1609?
 
-Note:
+Note: 原题要的是节日，不是哲学家，按照旧版哲学家→节日拆分；最终证据用 d9s0+d9s1，覆盖 Karnataka 和纪念对象
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1918,7 +1918,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: What is the birthday of the composer of the song "Cups" that wasn't Luisa Gerstein?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -2001,7 +2001,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: What band was formed first, Weezer or Royal Blood?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -2105,7 +2105,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: What American actor stars in the sixth installment in the "Saw" franchise?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -2201,7 +2201,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: The mother of Archduchess Elisabeth Marie of Austria, was born on which day ?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2271,25 +2271,25 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 - [d10s0] Archduchess Elisabeth Franziska of Austria (1892–1930)
 
-## 24. hotpotqa_5a7a22d45542990783324e80 【保留新拆法｜重标人工标签】
+## 24. hotpotqa_5a7a22d45542990783324e80 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 144 题 · 全局第 144 题 · `sample_id: hotpotqa_5a7a22d45542990783324e80`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a7a22d45542990783324e80"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 问题已明确给出 Teen Wolf 和开发者，旧 gold 再设“Tom Choi 以哪部剧著称”作为必须先满足的依赖，重复验证已给信息。
 >
-> **处理建议：** 保留 single 拆法，按 d7s0 标注一个频道单元；描述最好使用“channel for which Teen Wolf was developed”，与问题精确对应。移除旧 u1 依赖及多余快照标签。
+> **处理结论：** 题干已经给出 Teen Wolf，保留 single，直接回答 MTV，不保留旧版人物识别依赖
 >
-> **证据定位：** d1s0, d7s0；原句见本题 Source documents。
+> **证据定位：** d7s0, d6s0, d5s0, d8s1, d3s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Tom Choi, born in Taegu, South Korea, is a Korean-American actor best known for "Teen Wolf", Teen Wolf is an American television series developed by Jeff Davis, for which channel?
 
-Note:
+Note: 题干已经给出 Teen Wolf，保留 single，直接回答 MTV，不保留旧版人物识别依赖
 
 Type: single · fallback: False · SFT snapshots: 8
 
@@ -2361,25 +2361,25 @@ Type: single · fallback: False · SFT snapshots: 8
 - [d10s0] "Scream" is an American slasher horror television series developed by Jill Blotevogel, Dan Dworkin and Jay Beattie for MTV and is based on the slasher film series of the same name created by Kevin Williamson.
 - [d10s1]  The series premiered of June 30, 2015, following the airing of the second episode of the fifth season of "Teen Wolf", to mixed reviews from critics, though it has slowly earned a strong fan base throughout its run.
 
-## 25. hotpotqa_5a7a46785542990783324ee5 【保留新拆法｜重标人工标签】
+## 25. hotpotqa_5a7a46785542990783324ee5 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 145 题 · 全局第 145 题 · `sample_id: hotpotqa_5a7a46785542990783324ee5`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a7a46785542990783324ee5"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 旧拆法用两方事实+共同结论，新 multipart 分别要求回答两个对象的同一属性，两方都是 necessary。两种都能覆盖题目要求；没有显式共同结论不等于漏答。按用户要求保留生成的两个必要单元。
 >
-> **处理建议：** 保持 multipart 和两个 necessary=true。分别映射旧u1/u2的属性值和证据，删除旧u3作为独立训练目标；只有两方都支持才是完整。若旧共同答案词过窄，按各方实际描述设置值/别名，不改变新拆法。
+> **处理结论：** 保留 multipart，分别回答两份刊物的类别，两个单元都为 necessary；Popular Mechanics 去掉 d7s0 的弱替代证据
 >
-> **证据定位：** d5s0, d2s0；原句见本题 Source documents。
+> **证据定位：** d5s0, d1s2, d9s0, d8s1, d10s2, d2s0, d2s2, d2s4；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: What type of publication is Popular Mechanics and Sojourners?
 
-Note:
+Note: 保留 multipart，分别回答两份刊物的类别，两个单元都为 necessary；Popular Mechanics 去掉 d7s0 的弱替代证据
 
 Type: multipart · fallback: False · SFT snapshots: 7
 
@@ -2474,7 +2474,7 @@ Type: multipart · fallback: False · SFT snapshots: 7
 
 Question: Who is older, Shaun Ryder or Fish?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -2564,25 +2564,25 @@ Type: comparison · fallback: False · SFT snapshots: 8
 - [d10s2]  Mark "Bez" Berry later joined the band onstage as a dancer/percussionist.
 - [d10s3]  Rowetta joined the band as a guest vocalist in 1990.
 
-## 27. hotpotqa_5a7a572e5542990783324f1c 【保留新拆法｜重标人工标签】
+## 27. hotpotqa_5a7a572e5542990783324f1c 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 147 题 · 全局第 147 题 · `sample_id: hotpotqa_5a7a572e5542990783324f1c`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a7a572e5542990783324f1c"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 问题已明示 May Sinclair 与 Mary Amelia St. Clair 的身份关系，旧 gold 却把识别该作家作为第一跳。
 >
-> **处理建议：** 保留 single，直接询问该作家的作品数量；用 d10s0 支持。旧人物识别单元不应继续阻塞数量单元。
+> **处理结论：** 题干已经给出 May Sinclair 与 Mary Amelia St. Clair 的身份，保留 single，用 d10s0 回答 about two dozen，不保留重复识别依赖
 >
-> **证据定位：** d2s1, d10s0；原句见本题 Source documents。
+> **证据定位：** d10s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: In literary criticism, stream of consciousness is a narrative mode or method, that attempts to depict the multitudinous thoughts and feelings which pass through the mind, the term was coined by William James in 1890 in his "The Principles of Psychology", and in 1918 the novelist May Sinclair, Sinclair was the pseudonym of Mary Amelia St. Clair (24 August 1863 – 14 November 1946), a popular British writer who wrote about how many novels, short stories and poetry?
 
-Note:
+Note: 题干已经给出 May Sinclair 与 Mary Amelia St. Clair 的身份，保留 single，用 d10s0 回答 about two dozen，不保留重复识别依赖
 
 Type: single · fallback: False · SFT snapshots: 8
 
@@ -2666,7 +2666,7 @@ Type: single · fallback: False · SFT snapshots: 8
 
 Question: Who was born first, James Schuyler or Robert Lowell?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -2757,7 +2757,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Facing Sudan and Seal Island are both what genre of movie?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -2845,25 +2845,25 @@ Type: comparison · fallback: False · SFT snapshots: 9
 - [d10s1]  Criehaven was formerly a plantation including Ragged Island just south of Matinicus Isle in outer Penobscot Bay, plus Matinicus Rock to its southeast, and Seal Island, the location of Seal Island National Wildlife Refuge, to its northeast.
 - [d10s2]  Criehaven surrendered its organization and reverted to an unorganized territory in 1925, but the name persists.
 
-## 30. hotpotqa_5a7f47d05542992e7d278ce2 【保留新拆法｜重标人工标签】
+## 30. hotpotqa_5a7f47d05542992e7d278ce2 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 150 题 · 全局第 150 题 · `sample_id: hotpotqa_5a7f47d05542992e7d278ce2`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-hotpotqa_5a7f47d05542992e7d278ce2"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 旧版按剧集→季→发行日期拆；新版按季（含剧情限定）→该季Region 1 DVD→日期拆。新描述仍保留剧情、季和Region 1，虽有冗余命名但目标未改变。
 >
-> **处理建议：** 保留新3单元。新u1应取 season 5，需联合剧情定位和所属季的证据（d1s2/d1s0），不能复制旧u1的 Rosebud；新u2标注该季Region 1 DVD对象，新u3标注其日期，两者依 d7s6 和相应上下文/依赖重标。
+> **处理结论：** 保留新版“季→Region 1 DVD→日期”三单元，u1 为 season 5，u2 是 DVD 对象，日期为 December 21, 2004；season 5 需要剧情和所属季的联合证据
 >
-> **证据定位：** d1s2, d1s0, d7s6；原句见本题 Source documents。
+> **证据定位：** d1s2, d1s0, d7s3, d7s6；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: When as the DVD box set of the simposon's season that included the episode that Mr. Burns starts to miss his childhood teddy bear released in region 1 ?
 
-Note:
+Note: 保留新版“季→Region 1 DVD→日期”三单元，u1 为 season 5，u2 是 DVD 对象，日期为 December 21, 2004；season 5 需要剧情和所属季的联合证据
 
 Type: bridge · fallback: False · SFT snapshots: 6
 

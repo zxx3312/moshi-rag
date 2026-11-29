@@ -4,29 +4,29 @@
 
 [返回分配索引](../README.md) · [完整对比报告](../../comparison_human.md)
 
-**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。** 未标记的题目也需要核对答案和证据。现有标记是 AI 辅助审阅意见，不是人工验收结论。
+**原则：新旧单元都合理时保留拆题器拆法，人工监督向新单元对齐。**
 
-审查人：________　完成日期：________
+审核状态：已完成人工审核（用户确认）　确认日期：2026-11-29
 
-## 1. 2wikimultihopqa_015ccd41087711ebbd67ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 1. 2wikimultihopqa_015ccd41087711ebbd67ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 1 题 · 全局第 1 题 · `sample_id: 2wikimultihopqa_015ccd41087711ebbd67ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_015ccd41087711ebbd67ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，电影→导演和导演→国籍的证据需要一起用
 >
 > **证据定位：** d3s0, d3s1, d6s0, d4s0, d1s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Are director of film The Enigma Of The Folies-Bergere and director of film Deep Soul (Film) from the same country?
 
-Note:
+Note: 保留新版三单元，电影→导演和导演→国籍的证据需要一起用
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -102,7 +102,7 @@ Type: comparison · fallback: False · SFT snapshots: 10
 
 Question: Where was the director of film Two Against The World (1936 Film) born?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -181,7 +181,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Were K. Alex Müller and Christian Rocca of the same nationality?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -257,7 +257,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Which film has the director who was born earlier, They Came To Cordura or The Unknown Known?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -348,25 +348,25 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 - [d10s0] Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.
 
-## 5. 2wikimultihopqa_0ae4bb72086111ebbd5dac1f6bf848b6 【需改：生成拆解】
+## 5. 2wikimultihopqa_0ae4bb72086111ebbd5dac1f6bf848b6 【修正题型，保留新版单元】
 
 原位置：`train` 第 5 题 · 全局第 5 题 · `sample_id: 2wikimultihopqa_0ae4bb72086111ebbd5dac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_0ae4bb72086111ebbd5dac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：修正题型，保留新版单元**
 >
 > **差异与原因：** 单元本身是两个已点名对象的事实加一个比较/共同属性结论，没有寻找未知中间实体的桥接步骤，但 question_type 被写成 bridge_comparison。
 >
-> **处理建议：** 只将 question_type 改为 comparison，保留当前单元关系；这属于题型元数据错误，不应为凑题型增加桥接单元。
+> **处理结论：** 题型改成 comparison，保留新版三单元，直接比较死亡日期
 >
 > **证据定位：** d9s0, d7s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Who died first, Maude Fealy or Lars Gustafsson?
 
-Note:
+Note: 题型改成 comparison，保留新版三单元，直接比较死亡日期
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 7
 
@@ -451,7 +451,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 7
 
 Question: Where was the place of death of the director of film Under The Cherry Moon?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -562,7 +562,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: What nationality is the director of film Higher Than A Kite?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -638,7 +638,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Are both villages, Damvant and Gusheh-Ye Mohammad Malek, located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -716,7 +716,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Who is the paternal grandfather of Princess Mangkubumi?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -800,7 +800,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is Tiberius (Son Of Justinian Ii)'s paternal grandfather?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -878,7 +878,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Are both Ilyinskoye, Selivanovsky District, Vladimir Oblast and Chal Lal located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -956,7 +956,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Where was the director of film All By Myself (Film) born?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1030,25 +1030,25 @@ Type: bridge · fallback: False · SFT snapshots: 8
 - [d10s0] S.N. Mathur was the Director of the Indian Intelligence Bureau between September 1975 and February 1980.
 - [d10s1] He was also the Director General of Police in Punjab.
 
-## 13. 2wikimultihopqa_2547e59c089b11ebbd78ac1f6bf848b6 【需改：生成拆解】
+## 13. 2wikimultihopqa_2547e59c089b11ebbd78ac1f6bf848b6 【修正题型，保留新版单元】
 
 原位置：`train` 第 13 题 · 全局第 13 题 · `sample_id: 2wikimultihopqa_2547e59c089b11ebbd78ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_2547e59c089b11ebbd78ac1f6bf848b6"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：修正题型，保留新版单元**
 >
 > **差异与原因：** 单元本身是两个已点名对象的事实加一个比较/共同属性结论，没有寻找未知中间实体的桥接步骤，但 question_type 被写成 bridge_comparison。
 >
-> **处理建议：** 只将 question_type 改为 comparison，保留当前单元关系；这属于题型元数据错误，不应为凑题型增加桥接单元。
+> **处理结论：** 题型改成 comparison，保留新版三单元，直接比较死亡日期
 >
 > **证据定位：** d5s0, d4s0；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Who died later, Landgravine Sophie Of Hesse-Kassel or Juan Riba?
 
-Note:
+Note: 题型改成 comparison，保留新版三单元，直接比较死亡日期
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 9
 
@@ -1120,7 +1120,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 9
 
 Question: Which country the director of film Kelly Of The Secret Service is from?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -1222,7 +1222,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: Who was born first, Jaime Manuel Gómez or Lars Levi Laestadius?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -1294,7 +1294,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Are Aghol Beyk-E Olya and Bardiyeh-Ye Yek located in the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -1372,7 +1372,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: Who is the paternal grandfather of Milo (Bishop Of Trier)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -1451,7 +1451,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: Who is the maternal grandfather of William D'Aubigny, 2Nd Earl Of Arundel?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -1551,25 +1551,25 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 - [d10s0] Thomas Fitzalan otherwise Arundel, 10th Earl of Arundel, 7th Baron Maltravers( 145025 October 1524) was the son of William Fitzalan, 9th Earl of Arundel, and Joan Neville, eldest daughter of Richard Neville, 5th Earl of Salisbury, and Alice Montagu," suo jure" Countess of Salisbury.
 
-## 19. 2wikimultihopqa_31756c8e085511ebbd59ac1f6bf848b6 【保留新拆法｜重标人工标签】
+## 19. 2wikimultihopqa_31756c8e085511ebbd59ac1f6bf848b6 【保留新版拆分，按语义对齐答案与证据】
 
 原位置：`train` 第 19 题 · 全局第 19 题 · `sample_id: 2wikimultihopqa_31756c8e085511ebbd59ac1f6bf848b6`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_31756c8e085511ebbd59ac1f6bf848b6"></a>
 
-> **审阅结论：保留新拆法｜重标人工标签**（AI 辅助审阅，待人工确认）
+> **审阅结论：保留新版拆分，按语义对齐答案与证据**
 >
 > **差异与原因：** 新拆法将每部电影的“导演身份+国籍”合在一个事实单元，旧拆法显式分开每一跳。新描述仍指向同一导演及其国籍，并未把电影国别当成导演国籍；在联合证据支持下两种粒度都合理。按用户要求保留新3单元，不恢复旧5单元。
 >
-> **处理建议：** 保持生成的3单元和 comparison。新u1的值对应旧u2，支持须同时覆盖旧u1的导演关系与旧u2的国籍；新u2对应旧u4，支持须覆盖旧u3与旧u4；新u3对应旧u5并依赖新u1/u2。按完整支持路径重建快照，不能只复制旧国籍单元的直接证据。
+> **处理结论：** 保留新版三单元，两位导演都要有电影→导演→国籍的完整证据
 >
-> **证据定位：** d1s0, d4s0, d2s0, d7s1；原句见本题 Source documents。
+> **证据定位：** d1s0, d4s0, d4s3, d2s0, d7s1；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Do both Opium (1919 Film) and Monna Vanna (1915 Film) films have the directors from the same country?
 
-Note:
+Note: 保留新版三单元，两位导演都要有电影→导演→国籍的完整证据
 
 Type: comparison · fallback: False · SFT snapshots: 10
 
@@ -1656,25 +1656,25 @@ Type: comparison · fallback: False · SFT snapshots: 10
 - [d10s0] The White Hope is a 1922 British silent sports film directed by Frank Wilson and starring Violet Hopson, Stuart Rome and John MacAndrews.
 - [d10s1] It is a remake of Wilson's own 1915 film of the same name with many of the same cast members.
 
-## 20. 2wikimultihopqa_32e5e2840bb011ebab90acde48001122 【需改：生成拆解】
+## 20. 2wikimultihopqa_32e5e2840bb011ebab90acde48001122 【修正亲属关系，回答 Elizabeth 本人的父亲】
 
 原位置：`train` 第 20 题 · 全局第 20 题 · `sample_id: 2wikimultihopqa_32e5e2840bb011ebab90acde48001122`
 
 <!-- SFT_REVIEW_NOTE_BEGIN -->
 <a id="human-review-2wikimultihopqa_32e5e2840bb011ebab90acde48001122"></a>
 
-> **审阅结论：需改：生成拆解**（AI 辅助审阅，待人工确认）
+> **审阅结论：修正亲属关系，回答 Elizabeth 本人的父亲**
 >
 > **差异与原因：** 新 u1 是母亲，u2 却写 father of {u1}，实际变成了外祖父；原题问本人父亲。这是关系错误，不是合理的粒度差异。
 >
-> **处理建议：** 必须把 u2 的“father of {u1}（母亲的父亲）”改回 Elizabeth 本人的父亲。可以保留两单元并写清“father of Elizabeth, given {u1} as her mother”，也可以利用 d4s1 的直接父女证据改成单单元；关键是修正亲属关系，不是强制某种粒度。
+> **处理结论：** u2 应该是 Elizabeth 本人的父亲，不是母亲的父亲；去掉 d9s0，只保留 d4s0+d4s1 的直接亲子证据
 >
-> **证据定位：** d4s0, d4s1, d9s0；原句见本题 Source documents。
+> **证据定位：** d4s0, d4s1；原句见本题 Source documents。
 <!-- SFT_REVIEW_NOTE_END -->
 
 Question: Who is the father of Grand Duchess Elizabeth Mikhailovna Of Russia?
 
-Note:
+Note: u2 应该是 Elizabeth 本人的父亲，不是母亲的父亲；去掉 d9s0，只保留 d4s0+d4s1 的直接亲子证据
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -1757,7 +1757,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: Who is Abba Saga's paternal grandfather?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -1839,7 +1839,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who was born earlier, Eberhard Nestle or Zélia Cardoso De Mello?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 8
 
@@ -1943,7 +1943,7 @@ Type: comparison · fallback: False · SFT snapshots: 8
 
 Question: When was the director of film Artists Under The Big Top: Perplexed born?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2039,7 +2039,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: Who is Stephen Tomašević Of Bosnia's father-in-law?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 8
 
@@ -2152,7 +2152,7 @@ Type: bridge · fallback: False · SFT snapshots: 8
 
 Question: What is the place of birth of the director of film The Outsider (2018 Film)?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -2234,7 +2234,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Which film has the director died earlier, The Son Of Dr. Jekyll or Man From Montana?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
@@ -2332,7 +2332,7 @@ Type: bridge_comparison · fallback: False · SFT snapshots: 10
 
 Question: Where was the director of film Jîn born?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
@@ -2408,7 +2408,7 @@ Type: bridge · fallback: False · SFT snapshots: 9
 
 Question: Who is Catherine Of Hungary, Queen Of Serbia's mother-in-law?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 7
 
@@ -2501,7 +2501,7 @@ Type: bridge · fallback: False · SFT snapshots: 7
 
 Question: Were Glenn Walker (footballer, born 1998) and Eddie Deezen from the same country?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: comparison · fallback: False · SFT snapshots: 9
 
@@ -2575,7 +2575,7 @@ Type: comparison · fallback: False · SFT snapshots: 9
 
 Question: Where was the place of death of the director of film Old Clothes?
 
-Note:
+Note: 保留新版拆分，答案和证据沿用旧 gold
 
 Type: bridge · fallback: False · SFT snapshots: 9
 
