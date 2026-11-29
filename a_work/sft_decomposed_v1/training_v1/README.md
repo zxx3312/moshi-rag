@@ -42,3 +42,7 @@ python3 a_work/build_reviewed_sft.py --out /tmp/reviewed_sft_rebuild
 ```
 
 构建程序仅导入 B build_sft.py 的纯函数，不执行其 main，不读取 debug/预留评测集。仅读取原 SFT 划分与 SFT candidates。原 B 文件和审核 batch 不变。正式训练前还应使用训练脚本核对 tokenizer 长度限制与训练参数。
+
+## 新旧 gold 对比
+
+[gold_structure_comparison.md](gold_structure_comparison.md)：30 题单元结构变化（train 27 / dev 3）的完整清单、10 题查询顺序调整，以及关键答案/证据处理说明。只比较最终 gold，不把原始拆题器差异当成最终修改。

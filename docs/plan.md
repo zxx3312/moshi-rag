@@ -284,3 +284,5 @@ B evaluator 未改动，之前固定 B commit 的 31 项通过记录仍保留。
 ## 审核后 SFT 构建（2026-11-29）
 
 按用户授权完成独立构建：`a_work/build_reviewed_sft.py` → `a_work/sft_decomposed_v1/training_v1/`。汇总 300 题/784 单元，保持原 243 train / 57 dev；seed 42，每题 3 种文档到达顺序，共 900 trace、8979 监督快照，抽取 1938 train / 481 dev 样本。当前 A Judge 与 B 标签构建函数交叉检查 8979 次，零分歧；独立文件验证通过，退出码 0。6 个 null 答案单元保持 UNRESOLVED，3 道题全 context 仍不完整，清单在 manifest。无 CONTRADICTED 标注，不伪造此类目标。运行无 GPU、未训练，未读取预留评测数据，未改 B 文件、未 commit/push。源码及数据 SHA256、父提交版本在 manifest；运行包含未提交构建脚本。下一步为训练输入长度检查与用户授权后的训练。
+
+2026-11-29：完成新旧 gold 结构对比报告 `a_work/sft_decomposed_v1/training_v1/gold_structure_comparison.md`。核对全部300题，结构变化30题（train27/dev3），另列10题查找顺序变化和关键标签修订。300题与当前batch单元一致，原train/dev划分核验通过，报告链接有效。仅新增报告和文档入口，未改数据、未commit/push。
