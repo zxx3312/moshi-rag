@@ -25,11 +25,40 @@ python3 a_work/run_demo.py                      # two hand-made traces with plac
 | `run_replay.py` | All policies over a trace file; writes `summary.md`, `policy_log.jsonl`, `trace_metrics.jsonl`, `llm_calls.jsonl` |
 | `eval_with_b.py` | Scores a run with B's evaluator (unpacked from B's branch) next to the self-check |
 | `export_speech.py`, `slurm/export_speech.slurm` | Synthesize saved policy logs into ordered per-run and per-sentence WAVs using Piper |
+| `replay_speech.py`, `export_timeline.py`, `slurm/speech_timeline.slurm` | Replay Wait-All and concurrent model-decomposed Evidence-Aware with measured Piper durations, then render initial/intermediate silence and the exact saved WAVs |
+| `human_evaluation_questionnaire.md`, `human_evaluation_handoff.md` | Development listening questionnaire and organizer instructions for the anonymized 60-pair speech timeline packet |
 | `compare_wait_all.py` | Compares concurrent Evidence-Aware with Wait-All on paired debug traces and replays the same factual utterances under two speech schedules |
 | `make_question_audio.py`, `run_asr.py` | Speak the questions with Piper; transcribe them with Whisper |
 | `eval_judge.py`, `eval_sft.py`, `train_lora_judge.py` | Judge evaluation on traces, on B's SFT dev set, and LoRA training |
 | `slurm/` | `eval_judge.slurm` serves the models and runs a script; `train_lora.slurm` |
 | `unit_schema.md`, `judge_notes.md`, `lora_judge.md`, `cascade.md`, `evaluation_notes.md` | Rules, speech setup, and development/evaluation notes (Chinese) |
+
+## Speech with the retrieval waiting periods
+
+`replay_speech.py` reruns the existing simulated controller with actual Piper durations and a strict
+recording of model requests. It uses question-only decomposition and the LoRA judge; it has no gold input.
+Both policies use the same voice, recorded model costs and existing scheduling rules. Concurrent
+judgment/generation is preserved. A missing model request stops the run instead of inventing a reply.
+
+```bash
+/projects/illinois/eng/cs/dilek/xzhu81/envs/tts/bin/python a_work/replay_speech.py \
+  --trace a_work/results/code_snapshots/dev_thresholds_20261120_v1/inputs/traces_debug.jsonl \
+  --tape a_work/results/parameter_sweeps/dev_thresholds_20261120_v1/case_0/replay/llm_calls.jsonl \
+  --voice /projects/illinois/eng/cs/dilek/xzhu81/piper_voices/en_US-lessac-medium.onnx \
+  --out a_work/results/audio/my_speech_timeline
+```
+
+Use a new output directory. For a batch on a compute node, freeze these scripts, `run_replay.py`,
+`export_speech.py`, `turntaking/`, the trace and the tape, then use `slurm/speech_timeline.slurm`.
+`replay/` contains the new policy log, exact utterance audio and model provenance. `timeline/` contains
+one `response.wav` per run, starting at **question end**, with actual silence before and between speech.
+`segments.json` records preparation and playback times; `retrieval.json` records evidence arrival times.
+The exporter rejects duration mismatches, overlapping speech and evidence not yet visible at decision time.
+It copies audio without resynthesis, trimming or stretching. Existing `rate` logs cannot be used directly.
+
+These are simulated timelines with measured audio lengths, recorded model costs and first-chunk TTS
+latency. Fixed feedback is pre-synthesized. This is not a live ASR/retrieval/concurrent-playback benchmark;
+claim positions remain estimates. Keep evaluation timing marked `estimated`, not `observed`.
 
 ## Export speech from saved answers
 

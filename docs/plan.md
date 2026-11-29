@@ -7,6 +7,90 @@ D 编号对应 spec 第 11 节。一次只做一步；只做部分就标“进�
 最后核对：2026-11-11。当前任务只处理 **P0 的文档整理和进度核对**。
 **用户自行提交。助手不 commit、不 push，不自行创建其他工作区或仓库副本。**
 
+## cascade 分支合并审查（2026-11-22，P0 状态核对）
+
+本次仅审查 `origin/a-cascade` @ `1211833c4bb9fda3709de51c7fcac6f3d5847fa7`，
+目标按仓库约定为 `origin/a-method-integration` @ `3c74cf6`。已 fetch；没有切换分支、
+合并、提交、推送或启动模型。工作区仍为 `a-tts-synthesis` @ `fb08c6a`，原有未提交 TTS 改动保留。
+PR #5 已合入到 `3380a7b` 的早期 A 组实现；cascade 此后另有 `c23d6ae`、`d337547`、
+`1211833` 三个未合入提交。双方共同修改的 README/plan 三方文本合并检查均无冲突。
+
+新增 `cascadesystem/` 是独立的 Tinker GPT-OSS-120B / Wikipedia / ASR-TTS 对话原型，
+另有 GPT judge LoRA 训练、debug20 与最终集运行入口；不是原 Qwen 控制器的单纯语音封装。
+模型、在线多轮流程及根 README 的新定位与现有 spec / CLAUDE 约定尚未对齐。
+评估适配器保留 output/claim 时间为 null，评分使用 `timing_kind=unknown`，不能据此替代
+A 的 TTFGI/TTCA 方法比较。未读取预留题、gold、trace 或其结果内容，也未验收最终运行。
+
+仅用 Git 文件元数据确认：两个 `eval */artifacts/runs/` 新增 22,596 个文件，
+文件内容合计约 2.63 GiB，其中 7,050 个 WAV；与结果和音频不进 git 的仓库约定不符。
+这批产物应在准备合并的提交集合中拆出；普通后续删除仍会让 merge 带入已有历史。
+
+在 Linux / Python 3.12.7 上，从固定 Git blob 内存加载源代码，使用原有测试和虚构输入，
+禁用外部网络；未创建工作树或检出预留数据。cascade 187 项中 186 通过、1 error；
+debug20 28 项、最终集入口的 synthetic 测试 30 项全部通过。总计 245 项，进程退出 1。
+失败为 `CancellationTests.test_cancelled_turn_is_saved_without_treating_queued_speech_as_heard`：
+`tts=none, play=True` 在 Linux 被 `SpeechOutput` 的 Windows 播放检查拒绝，测试随后超时。
+未修改测试或实现来掩盖失败。离线测试不能证明真实 API、GPU 或声卡链路已验收。
+源码 `git diff --check` 退出 2，另有四处文件末尾空行。
+核查脚本与日志暂存 `/tmp/cascade_review_1211833.py`、`/tmp/cascade_review_1211833.log`。
+
+审查结论：当前不建议整支合并。先拆分代码与实验产物，明确独立原型的研究定位并同步说明，
+修复 Linux 测试问题后复核。只需要 A 方法的语音时，已有 `a-tts-synthesis` 及当前时间轴工作
+更贴近该范围，无需引入整个 GPT 系统。本条仅记录审查，不推进 S1/F1 或更改实验决定。
+
+## 开发集语音人评材料（2026-11-22，已准备）
+
+用户要求起草 Markdown 问卷并提供人评路径。在 `a-tts-synthesis` 上新增
+`a_work/human_evaluation_questionnaire.md` 和 `a_work/human_evaluation_handoff.md`。
+问卷评价清晰度、等待可接受度、信息及时性、连贯性、简洁度、主观可信感及总体配对偏好；
+主观可信感不解释为事实正确率，不替代 B 的证据评分。
+
+使用作业 `12642434` 已验收的 120 条时间轴音频，无新合成或模型运行。
+本地材料在 `a_work/results/human_eval/tts_timeline_debug_20261122_v1/`：
+`participants.zip` 可交给评分者，包含问卷、三个清单及空白 CSV；`organizer/` 的方法映射不外发。
+60 对全部保留，分成三个每份 20 对的清单，每份不重复问题；每位评分者只做一份。
+方法在 A/B 的位置与先听 A/B 的交叉组合每份各 5 题。seed 20261122，映射和来源 hash 可追溯。
+120 个 WAV 的复制 hash、全部 run 覆盖、清单内问题唯一性、位置与顺序平衡、
+公开文本无方法映射以及 ZIP CRC 均已验证。压缩包 27,361,467 字节。
+纯音频播放时长每份分别为 8.18、8.29、8.51 分钟，不含填表与重听。
+
+材料准备对应 C2 的开发集试评，不代表独立评分已收集，也未代发给组员。
+每对至少 3 位独立评分者仅为交接文档建议；正式人数、招募与统计仍待 C 组确认。
+未读取预留题，未修改 A 模型与阈值、B evaluator 或正式实验指标。
+
+## 保留等待的 TTS 时间轴（2026-11-22，实现与开发验收完成）
+
+用户授权补齐真实语音长度与模拟等待的配对回放。在已提交的 `a-tts-synthesis`
+@ `fb08c6a` 上开发，不切换分支，不修改 judge 规则、阈值或 B 评分。
+`replay_speech.py` 使用同一 Piper、原有 concurrent 调度，重新跑 Wait-All 与模型拆题
+LoRA 策略；没有 gold 输入。随后 `export_timeline.py` 按重算的时刻填充静音、复制源 WAV。
+开发输入来自 B `a2808f1` 的 20 道 debug / 60 traces；LLM tape 来自 H100 作业
+`12602396_0`，沿用 Qwen3-14B 拆题/生成及 Qwen3-4B LoRA judge，缺失请求立即失败。
+
+CPU 作业 `12642434` 已完成，COMPLETED / 退出 0，耗时 3 分 57 秒，节点 `ccc0085`。
+账号 `dilek-ic`、normal QoS、nice 0，4 CPU / 8 GB。
+代码 `fb08c6a` + dirty 已冻结，输入与源文件 hash 见
+`a_work/results/code_snapshots/speech_timeline_debug_h100tape_20261122_v1/manifest.json`。
+实际输出 `a_work/results/audio/speech_timeline_debug_h100tape_20261122_v1/`，
+`replay/` 为重放日志和原始语音，`timeline/` 为 120 条带等待音频，60 对 trace。
+120/120 成功、208 个完整话段，tape misses 0、judge errors 0。
+18 个冻结文件 hash 复核一致；两个新增程序与实际运行快照一致。
+逐条核验原始 WAV 字节、初始与中间静音、非重叠、准备好之后才开口，以及决策证据可见性，
+均通过。35 条运行存在上一话段播放期间开始的后续计算，13 条运行在检索结束前播放 Partial。
+这些计数是模拟日程中的重叠，不是在线线程/声卡并发实测。
+完整检查脚本和结果：
+`a_work/results/analysis/speech_timeline_debug_h100tape_20261122_v1/{validate.py,validation.json}`。
+当前 `fb08c6a` + dirty 的 A 测试 107 项、控制测试 19 项均退出 0；Slurm 语法检查通过。
+
+试听例子 `custom_nasa_apollo11_long`：Wait-All 第 13.494 秒开口、第 21.493 秒结束；
+主方法先短反馈，Partial 第 5.903–10.176 秒播放，Final 第 11.882–16.782 秒播放。
+Final 的判断第 8 秒开始，早于 Partial 说完。此例仅用于核对音频日程，未经 B 重评分，
+不能据此报告整体策略收益。音频不含用户问题本身，时间原点为用户问题结束。
+
+计时仍为 simulated / estimated：声音长度实测，模型耗时取历史记录，TTS 准备使用首块耗时，
+固定反馈预合成，证据日程仍为 controlled mock。未启用 ASR、未验证实时声卡播放和资源竞争，
+不能报告 observed 的声明时间或在线全双工性能。原始语音可试听，不代替 C 组正式人评。
+
 ## 现有回答的 TTS 导出（2026-11-20）
 
 用户要求保留 A 的拆题器、judge 和发言策略，仅迁移组员语音合成所需的功能。
@@ -239,7 +323,7 @@ plan 是分工，不是自动执行 commit、push、PR、合并、tag 或 GPU �
 |---|---|---|---|---|---|
 | S1 | 用现有开源 TTS 测回答时长、校准 2.5 词/秒；验收现有 ASR/Piper smoke | A或C | A1 | 估算与实测误差表；必要时经同意更新 D2；保留音频供人评 | 进行中：有本地组件和提交记录；smoke 结果和校准未验收 |
 | C1 | 相同延迟下跑 MoshiRAG，转 B 接口评分；先 debug，冻结后最终评估 | C+B | P1 | 时间定义 D7/D11 对齐；debug 正式评分通过 | 进行中：新三档 debug 交付已到，正式评分和音频事实时间仍缺 |
-| C2 | Pairwise 人评，确认及时性、自然度、可信度、策略、题数和评分人数 | C | S1 | 经人确认的方案和人评结果 | 未开始 |
+| C2 | Pairwise 人评，确认及时性、自然度、可信度、策略、题数和评分人数 | C | S1 | 经人确认的方案和人评结果 | 开发集问卷与 60 对匿名语音包已准备；正式方案、评分人数及人工结果未完成 |
 
 ### 阶段 4：最终运行与论文
 
