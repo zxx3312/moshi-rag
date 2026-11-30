@@ -13,7 +13,7 @@ python3 a_work/run_demo.py                      # two hand-made traces with plac
 
 | File | Role |
 |---|---|
-| [`scoring_review/README.md`](scoring_review/README.md) | Pending claims in scoring_review/claims/, human review instructions, and reproducible B scoring |
+| [`scoring_review/README.md`](scoring_review/README.md) | Pending claims, per-claim analysis reports, human review instructions, and reproducible B scoring |
 | `turntaking/schema.py` | Action and label names from B's interface v1; observation and decision types |
 | `turntaking/decompose.py` | Splits a question into answer units (sees the question only) |
 | `turntaking/judge.py` | `OracleJudge` (gold support sets), `PromptJudge` (few-shot LLM, or a LoRA adapter without examples), dependency resolution, sufficiency state |

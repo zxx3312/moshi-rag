@@ -3,6 +3,8 @@
 用户已明确要求将待审核声明发布到 GitHub。本目录受 Git 跟踪，不在被忽略的 results/ 或 packet/ 中。
 这里是原始 pending 工作清单，没有模型预填结果，也没有人工批准。
 
+2026-11-30的逐条AI比对见 [报告总览](../reports/piper_pending_review_20261130_v1/README.md)：TTS LoRA310条及两版Wait-All各30条；原清单保持不变，报告均为model_proposed，尚未人工批准或重新计入正式分数。
+
 | 文件 | 内容 |
 |---|---|
 | `legacy_text/lora_pending_claims.jsonl` | 截图中的旧文字主实验，LoRA 并发策略321条 |

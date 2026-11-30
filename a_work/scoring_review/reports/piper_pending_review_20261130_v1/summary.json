@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-30",
+  "scope": "TTS LoRA 310 + legacy Wait-All 30 + TTS Wait-All 30",
+  "total_claims": 370,
+  "lora_claims": 310,
+  "wait_all_claims": 60,
+  "unique_questions_all": 128,
+  "lora_unique_questions": 122,
+  "wait_all_unique_questions": 11,
+  "semantic_groups": 177,
+  "reference_commit": "ea390574eadd301354d5de46f0d28d328cca5bad",
+  "reference_data_version": "eval-revised-v1",
+  "original_reason_counts": {
+    "claim_mapping_required": 267,
+    "ambiguous_gold_value": 38,
+    "missing_claim_value": 5,
+    "value_not_found_in_claim_text": 60
+  },
+  "lora_analysis_categories": {
+    "wrong_answer": 100,
+    "alias_or_granularity": 105,
+    "incomplete_answer": 2,
+    "question_gold_scope": 12,
+    "answer_form_mismatch": 10,
+    "mapping_only": 38,
+    "out_of_gold": 11,
+    "question_gold_ambiguity": 3,
+    "metadata_text_conflict": 2,
+    "over_specific": 2,
+    "overinclusive_answer": 2,
+    "non_answer": 2,
+    "unsupported_claim": 3,
+    "partial_relation": 13,
+    "missing_value": 5
+  },
+  "wait_all_analysis_categories": {
+    "text_normalization": 36,
+    "incomplete_answer": 4,
+    "metadata_text_conflict": 8,
+    "wrong_answer": 6,
+    "overinclusive_answer": 2,
+    "alias_or_granularity": 4
+  },
+  "by_scope": {
+    "lora_tts/piper_tts": {
+      "claims": 310,
+      "unique_questions": 122,
+      "analysis_categories": {
+        "wrong_answer": 100,
+        "alias_or_granularity": 105,
+        "incomplete_answer": 2,
+        "question_gold_scope": 12,
+        "answer_form_mismatch": 10,
+        "mapping_only": 38,
+        "out_of_gold": 11,
+        "question_gold_ambiguity": 3,
+        "metadata_text_conflict": 2,
+        "over_specific": 2,
+        "overinclusive_answer": 2,
+        "non_answer": 2,
+        "unsupported_claim": 3,
+        "partial_relation": 13,
+        "missing_value": 5
+      }
+    },
+    "wait_all/legacy_text": {
+      "claims": 30,
+      "unique_questions": 11,
+      "analysis_categories": {
+        "text_normalization": 18,
+        "incomplete_answer": 2,
+        "metadata_text_conflict": 4,
+        "wrong_answer": 3,
+        "overinclusive_answer": 1,
+        "alias_or_granularity": 2
+      }
+    },
+    "wait_all/piper_tts": {
+      "claims": 30,
+      "unique_questions": 11,
+      "analysis_categories": {
+        "text_normalization": 18,
+        "incomplete_answer": 2,
+        "metadata_text_conflict": 4,
+        "wrong_answer": 3,
+        "overinclusive_answer": 1,
+        "alias_or_granularity": 2
+      }
+    }
+  },
+  "review_status": "model_proposed",
+  "human_approvals": 0,
+  "official_scores_modified": false,
+  "verification": {
+    "claims_covered": 370,
+    "group_decisions_covered": 177,
+    "unique_record_keys": 370,
+    "pinned_gold_candidate_lists_reproduced": 370,
+    "original_pending_branches_reproduced": 370,
+    "original_claims_retained": true,
+    "exact_frozen_input_hashes_verified_against_packet": false,
+    "original_decision_snapshots_available": false,
+    "no_speech_time_as_decision_time": true
+  },
+  "category_labels": {
+    "wrong_answer": "答案错误／人物、关系或比较方向错误",
+    "alias_or_granularity": "名称、别名或答案粒度差异，需语义裁决",
+    "mapping_only": "关系可对齐且值匹配，引用与依赖另查",
+    "answer_form_mismatch": "答案类型或表示方式与gold不同",
+    "partial_relation": "拆分／集合成员／字段投影与gold结构不一致",
+    "out_of_gold": "回答了gold未收录的关系或额外中间事实",
+    "question_gold_scope": "题目要求与gold粒度／范围可能不一致",
+    "question_gold_ambiguity": "题目实体约束或gold选择可能有歧义",
+    "missing_value": "结构化值缺失，原文也未给出所需值",
+    "metadata_text_conflict": "结构化值与实际表达矛盾或错位",
+    "over_specific": "遗漏至少／至多等限定，断言过强",
+    "overinclusive_answer": "未筛选候选或给出过多、不受支持的答案",
+    "unsupported_claim": "断言缺少所引证据的直接支持",
+    "incomplete_answer": "只表达了标准答案的一部分",
+    "non_answer": "重复问题／槽位，没有实际给出答案",
+    "text_normalization": "正文词形、所有格、单位或隐式表达导致漏匹配"
+  }
+}

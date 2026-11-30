@@ -1,5 +1,25 @@
 # 剩余工作计划
 
+## 逐条报告GitHub发布（2026-11-30，用户明确授权）
+
+用户明确要求把前述完整报告上传GitHub，授权本次报告与逐条表的commit及分支push。
+发布路径a_work/scoring_review/reports/piper_pending_review_20261130_v1/，包含完整HTML/Markdown、370条CSV/JSONL、37卷网页可读Markdown、来源、校验及发布清单。
+报告所需的gold及引用证据对照随报告发布；不附加独立完整gold/trace/log运行packet。所有条目仍为model_proposed，未修改正式分数。
+发现本地HTML/Markdown在原生成校验后有编辑，保留当前版本并逐条确认370条分析、模型正文与原始位置均在；其余原输出hash一致。新发布hash单独记录。
+目标origin/a-scoring-review-handoff，基点b2f0a249；发布不merge、不推main，不包含工作区其他未跟踪目录。
+
+## Pending逐条辅助比对（2026-11-30，报告已完成，未人工批准）
+
+用户明确要求分析TTS LoRA的310条pending，并补充两版Wait-All各30条；本次只做已结束运行的评分复核，不训练、不调提示词。
+在a-scoring-review-handoff @ b2f0a249上读取指定清单，按原B ea390574的eval-revised-v1参考gold与trace逐组比对，不混用新版SFT数据。
+370条出现位置涉及128道题，按同一声明、值和引用合为177组，逐组保留中文分析并为全部370条生成单独报告记录。
+报告位于a_work/results/analysis/piper_pending_review_20261130_v1/，含可筛选HTML、完整Markdown、CSV/JSONL、输入来源、原文副本及校验。
+固定评分器复现370条原始候选列表及pending触发分支；HTML、Markdown、CSV均覆盖370条，原文字段逐条一致，检查退出0。
+AI主分类中LoRA有100条答案/关系/比较错误、105条名称或粒度差异、38条关系可映射且值匹配，其余为部分关系、缺值及其他问题；这些不是正式正确率，引用和依赖另查。
+两版Wait-All共60条也逐条分析，区分词形/单位/隐式表达、元数据冲突及真正错误，不仅处理LoRA。
+完整packet未提供：无法核对原冻结输入完整hash、实际decision_time/evidence_snapshot及前置模型调用；未以发言start冒充决策时间，条件诊断不算原时点评分。
+全部为model_proposed，human_approved为0；原始输出、gold、评分代码、正式分数及模型均未修改。报告留在忽略目录，未commit/push。
+
 ## 待审核 claim 发布（2026-11-29）
 
 用户进一步明确要求发布claim本身。交接分支新增a_work/scoring_review/claims/，不受results/或packet/忽略规则影响。旧文字LoRA并发321条、新TTS310条；两版Wait-All各30条pending与38次冲突均附上。全部策略pending为1427/1395条。原文、值、索引逐条与原日志核对一致。

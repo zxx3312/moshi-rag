@@ -2,12 +2,22 @@
 
 这是 A/B 评分缺口的第一优先级交接材料。数据来自已经完成、用户已授权的最终运行。
 本次只整理评分复核输入，没有修改 A 模型、提示词、gold 或 B 评分规则，也没有新增 GPU 任务。
-GitHub 仓库为公开仓库。用户随后明确要求发布待审核claim；本分支现含claims目录中的声明正文、模型值、原因和拆题描述。完整gold/trace/log数据包仍未公开上传。
+GitHub 仓库为公开仓库。用户明确要求发布待审核claim及后续逐条报告；本分支含claims中的原始声明清单，以及reports中的分析、对应gold和证据对照。完整gold/trace/log运行包仍通过原交接渠道提供。
 不要把这些主评测题用于训练、调提示词或选择模型。
 
 ## 直接审核 claim
 
 先看 [claims/README.md](claims/README.md)。截图对应 [旧文字321条](claims/legacy_text/lora_pending_claims.jsonl)，最新TTS为 [310条](claims/piper_tts/lora_pending_claims.jsonl)。这些文件受Git跟踪，不受results或packet忽略规则影响。两版Wait-All待复核项也已附上。
+
+### 逐条辅助分析与报告发布（2026-11-30）
+
+按用户要求，已对TTS LoRA的310条及两版Wait-All各30条完成固定B `ea390574` 的gold/trace比对。
+报告入口为 [GitHub逐条报告总览](reports/piper_pending_review_20261130_v1/README.md)，包含37卷逐条Markdown、完整HTML/Markdown、CSV/JSONL、来源及校验记录。
+共370条原始出现位置、128道题、177组语义分析；每条保留原始版本、run/record/claim索引、正文、值、引用、gold和具体原因。
+370条候选列表及原pending触发分支均由固定原评分函数重现；这不是完整日志的正式重评分。
+本次全部分析为 `model_proposed`，人工批准数仍为0；未修改原始声明、gold或分数。
+完整packet和原决策快照未提供，可见性、前置判断及错误产生阶段不能独立核验，报告明确保留未知。
+用户随后明确要求上传本报告，发布目录为reports/piper_pending_review_20261130_v1，含报告需要的标准答案与证据对照；本地完整分析副本仍保存在results目录。本次发布不用于训练或提示词调整。
 
 ## 完整数据包在哪里
 
@@ -103,7 +113,7 @@ gold 的 expected_answer 是评分参照，不是“当时模型已经有证据�
 5. 不确定的保持 pending。非映射问题留给 B；不得将所有建议整体批准而不检查。
 6. 导出批准的映射，运行原 evaluator，保留原分数与复核后分数并列比较。
 
-目前审核表全部为 pending，没有模型预填、没有人工批准，尚未消除任何未知分数。
+原packet审核表保持原状态，没有人工批准或已消除的未知分数。新增reports为独立的AI分析建议，尚未导入审核表或正式评分。
 
 ## 下载后运行
 
