@@ -1,5 +1,42 @@
 # 剩余工作计划
 
+## Judge 学习率开发对照（2026-11-28，已排队）
+
+用户授权从 `a-method-integration` 新建分支，完成后直接排队。当前分支
+`a-judge-learning-rate-sweep`，父 commit `3c74cf6aac280213c4c01551708a44988c74b630`。
+此前 TTS 工作已由用户提交在 `a-tts-synthesis` 的 `17e2065`，本分支未带入该批文件。
+本任务作为阶段 1 的 judge 训练参数开发补充，只用 SFT train/dev，不使用预留评测数据。
+
+运行名：`judge_lr_sft_v0_20261128_v1`。学习率 `2e-4 / 1e-4 / 5e-5`，Qwen3-4B，
+原 LoRA r16/alpha32/dropout0.05/qkvo，batch2×accum4、seed42、3 epoch 及原学习率调度。
+每 50 optimizer steps 和每轮末验证，保留各 checkpoint；相同预算，不提前停止。
+每组最低 dev loss adapter 进行完整 486 快照生成评估；case0 额外评本轮 epoch1 和历史权重。
+数据 B `a2808f17558076291ec439d2ced8a00be8c52281`，训练 243题/1991快照、验证57题/486快照。
+SFT 原文件与 B Git 内容 hash 一致；预计超长过滤后 1981/486。所有普通模型规则仍为集成版本。
+
+代码与输入已冻结在 `a_work/results/code_snapshots/judge_lr_sft_v0_20261128_v1/`，
+输出在 `a_work/results/lora_sweeps/judge_lr_sft_v0_20261128_v1/`。
+版本为 `3c74cf6` + 本分支 dirty；20 个冻结文件校验通过，manifest SHA256 为
+`803162f922bce82647541e5f82358fc7540cf410e511a332d9674daa4d7034f5`。
+提交命令和作业号保留在结果目录 `submission.json`；用户随后提交或切分支不改变冻结任务。
+选择账号 `dilek-ic`、QoS normal、nice0；scavenger PriorityTier3，secondary PriorityTier1，
+账号只获 normal QoS，FairShare 权重为0，不宣称账号本身带来额外优先级。
+限制 HGX H100 80GB 节点，smoke 验收后 `afterok` 放行三组，最多3卡并行。
+
+| 独立运行 | Job ID | 范围 | 状态 |
+|---|---|---|---|
+| GPU smoke | 12817157 | 40/20快照，1轮，每3步验证，训练→加载→生成评分 | PENDING / Priority |
+| case0 | 12817158_0 | lr=2e-4，三轮＋最佳/epoch1/历史adapter dev评估 | PENDING / Dependency |
+| case1 | 12817158_1 | lr=1e-4，三轮＋最佳adapter dev评估 | PENDING / Dependency |
+| case2 | 12817158_2 | lr=5e-5，三轮＋最佳adapter dev评估 | PENDING / Dependency |
+| 汇总 | 12817159 | 收集所有案例状态和分数，不自动替换旧模型 | PENDING / Dependency |
+
+验证：A 测试107项（含新增10项）、控制测试19项全部通过，退出0；Python编译、Slurm语法和
+`git diff --check`通过，冻结包 verify 20文件通过。Slurm确认账号dilek-ic、normal QoS、nice0，
+当前Priority为2000；`squeue --start`未提供预计开始时间。GPU smoke验收尚未发生。
+结果未知，不把此任务记为
+已解决过拟合。新特殊标签规则、独立语义复核、真实在线双工与正式人评不属于本次训练改动。
+
 本文列出到论文初稿的工作、依赖、完成标准和运行记录。实验定义见 `experiment_spec.md`。
 D 编号对应 spec 第 11 节。一次只做一步；只做部分就标“进行中”。
 

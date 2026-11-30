@@ -3,6 +3,11 @@
 本文记录 prompt judge（以及拆题）开发中遇到的问题、改法，以及每轮改动后的效果。
 规则定义见 `unit_schema.md`；代码在 `turntaking/judge.py`、`turntaking/decompose.py`；评估脚本 `eval_judge.py`。
 
+2026-11-28：用户授权在 `a-judge-learning-rate-sweep`（integration `3c74cf6` 起）补
+SFT train/dev 学习率 `2e-4/1e-4/5e-5` 对照，每 50 optimizer steps 验证，同三轮预算。
+原提示词、judge 规则、数据与现有权重保持；这不是 `a-eval-refinement` 的规则验收。
+生成式 dev 标签/取值/引用诊断随后自动运行，任务结果与 job ID 见 plan，不预先宣称改善。
+
 ## 1. 设置
 
 | 项目 | 内容 |

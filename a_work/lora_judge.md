@@ -1,5 +1,30 @@
 # LoRA judge
 
+## 学习率对照（2026-11-28，开发实验）
+
+用户要求从 `a-method-integration` 新建分支并提交训练，分支为
+`a-judge-learning-rate-sweep`，起点 `3c74cf6aac280213c4c01551708a44988c74b630`。
+原训练后两轮 dev loss 上升，不能单凭三个检查点确定是学习率过大；这轮用受控实验检查。
+
+- 数据仍为 `sft-v0` 的 243/57 题、1991/486 快照，B 来源
+  `a2808f17558076291ec439d2ced8a00be8c52281`，准备时逐文件核对 Git 内容与 SHA256。
+  超过 4096 token 整条丢弃；预计实际训练 1981、验证 486，任务检查实际数量。
+- 学习率 `2e-4 / 1e-4 / 5e-5`，各自从 Qwen3-4B 初始化新 adapter；r16、alpha32、
+  dropout0.05、q/k/v/o、batch2×accum4、seed42、3 epoch 和原 warmup/衰减形状不变。
+- 每 50 次 optimizer update 及每轮结束验证，另记训练前 loss；保留所有验证 checkpoint，
+  `best/` 按训练后 dev loss 最小值选取。三组统一完整训练预算，不启用提前停止。
+  约 744 个 optimizer updates；每次验证立即写日志，不等整个作业完成才保存。
+- GPU smoke 用 40/20 快照、1 epoch、每 3 步验证，检查训练、区间验证、保存、vLLM
+  加载与生成评分。三个完整案例依赖相同冻结包的 smoke 成功后放行，最多 3 张 H100 80GB。
+- 每组最佳 adapter 做 486 条生成式 SFT dev 评估；2e-4 组额外评本轮 epoch1 与旧
+  `qwen3_4b_v1/best`，区分检查点选择和学习率变化。历史权重复制进冻结包，原件不覆盖。
+- 保留 label agreement、false/missed SUPPORTED；新增严格值匹配和目标引用集合一致率，
+  原始 JSON、归一后的判断及调用耗时都保存。引用不同可能是合法替代路径，不能等同幻觉。
+- 沿用 integration 的 judge 提示与校验；不混入新特殊证据路径或改 gold，不读取主评测集。
+  只一个训练 seed，属于开发对照；未自动选定新学习率或替换主实验模型。
+
+运行名、排队状态、测试和结果路径见 `docs/plan.md` 顶部。排队不代表训练结果改善。
+
 状态：`qwen3_4b_v1` 已训练并做过初步比较，正式对比要等 B 组的 judge 验证集。
 下文 v4 保留为开发历史；2026-11-10 已核对完成的 v5 和 B 组评分见
 [`evaluation_notes.md`](evaluation_notes.md)。2026-11-11 查询确认：v7 的 prompt 与 LoRA 两轮

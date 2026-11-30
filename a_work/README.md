@@ -27,8 +27,39 @@ python3 a_work/run_demo.py                      # two hand-made traces with plac
 | `compare_wait_all.py` | Compares concurrent Evidence-Aware with Wait-All on paired debug traces and replays the same factual utterances under two speech schedules |
 | `make_question_audio.py`, `run_asr.py` | Speak the questions with Piper; transcribe them with Whisper |
 | `eval_judge.py`, `eval_sft.py`, `train_lora_judge.py` | Judge evaluation on traces, on B's SFT dev set, and LoRA training |
+| `judge_lr_sweep.py`, `slurm/judge_lr_sweep.slurm` | Freeze SFT-only learning-rate cases, gate training on a GPU smoke, and collect generated judge diagnostics |
+| `tests/test_judge_lr_sweep.py` | Data isolation, frozen-bundle integrity, unchanged training budgets, validation timing and citation diagnostics |
 | `slurm/` | `eval_judge.slurm` serves the models and runs a script; `train_lora.slurm` |
 | `unit_schema.md`, `judge_notes.md`, `lora_judge.md`, `cascade.md`, `evaluation_notes.md` | Rules, speech setup, and development/evaluation notes (Chinese) |
+
+## Judge learning-rate development experiment
+
+`a-judge-learning-rate-sweep` starts from integration `3c74cf6`. It compares learning rates
+`2e-4`, `1e-4`, and `5e-5` on the existing SFT train/dev split only. The base model, data,
+seed, LoRA configuration and three-epoch update budget stay fixed. Validation runs every
+50 optimizer updates and at epoch ends; all evaluated adapters and the best dev-loss adapter
+are retained. Early stopping is disabled for this controlled comparison. This is not a final
+evaluation or a migration of the evidence-path rules from `a-eval-refinement`.
+
+```bash
+python3 a_work/judge_lr_sweep.py prepare \
+  --bundle a_work/results/code_snapshots/judge_lr_sft_v0_RUN \
+  --results a_work/results/lora_sweeps/judge_lr_sft_v0_RUN
+```
+
+Submit the frozen `runner/slurm/judge_lr_sweep.slurm` with the absolute bundle path and `smoke`.
+Submit a `0-2%3` array with mode `case` and an `afterok` dependency on the smoke. The GPU
+runner also verifies the smoke's bundle hash before training. Each case trains a fresh adapter,
+then serves its selected checkpoint with vLLM and evaluates all 486 SFT dev snapshots.
+Case 0 also evaluates its epoch-1 checkpoint and a frozen copy of the historical judge.
+Run the frozen `judge_lr_sweep.py collect --bundle BUNDLE` after the array to write
+`comparison.json` and `comparison.md`; failed/missing cases remain visible.
+
+`eval_sft.py` preserves its existing label metrics and adds JSON summaries, raw replies,
+runtime-normalized citations, strict value agreement and target-citation agreement. A citation
+set mismatch is not proof of an unsupported claim: another valid support path may exist.
+No old weights/results are overwritten and no winner is automatically promoted. See
+`lora_judge.md` for the experimental limits and `docs/plan.md` for job IDs and actual status.
 
 ## Wait-All scheduling comparison
 
