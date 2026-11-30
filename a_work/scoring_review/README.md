@@ -2,10 +2,14 @@
 
 这是 A/B 评分缺口的第一优先级交接材料。数据来自已经完成、用户已授权的最终运行。
 本次只整理评分复核输入，没有修改 A 模型、提示词、gold 或 B 评分规则，也没有新增 GPU 任务。
-GitHub 仓库为公开仓库。本分支只上传代码、说明和汇总统计；完整复核数据包尚未公开上传。
+GitHub 仓库为公开仓库。用户随后明确要求发布待审核claim；本分支现含claims目录中的声明正文、模型值、原因和拆题描述。完整gold/trace/log数据包仍未公开上传。
 不要把这些主评测题用于训练、调提示词或选择模型。
 
-## 数据包在哪里
+## 直接审核 claim
+
+先看 [claims/README.md](claims/README.md)。截图对应 [旧文字321条](claims/legacy_text/lora_pending_claims.jsonl)，最新TTS为 [310条](claims/piper_tts/lora_pending_claims.jsonl)。这些文件受Git跟踪，不受results或packet忽略规则影响。两版Wait-All待复核项也已附上。
+
+## 完整数据包在哪里
 
 本分支的 `packet/` 未上传，下面列出的数据文件需要先从集群取得。
 自动审批拒绝将含 gold、证据及完整日志的包发布到公开仓库；公开发布需要用户明确确认。
