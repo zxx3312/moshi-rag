@@ -1,0 +1,137 @@
+# 主实验评分复核交接
+
+这是 A/B 评分缺口的第一优先级交接材料。数据来自已经完成、用户已授权的最终运行。
+本次只整理评分复核输入，没有修改 A 模型、提示词、gold 或 B 评分规则，也没有新增 GPU 任务。
+GitHub 仓库为公开仓库。本分支只上传代码、说明和汇总统计；完整复核数据包尚未公开上传。
+不要把这些主评测题用于训练、调提示词或选择模型。
+
+## 数据包在哪里
+
+本分支的 `packet/` 未上传，下面列出的数据文件需要先从集群取得。
+自动审批拒绝将含 gold、证据及完整日志的包发布到公开仓库；公开发布需要用户明确确认。
+有读取权限的组员可取得以下 ZIP（或由负责人通过约定渠道交付）：
+
+`/u/xzhu81/CS546/moshi-rag/a_work/results/handoffs/scoring_review_20261129_v1/scoring_review_packet_20261129_v1.zip`
+
+获取 ZIP 后，在仓库根目录执行：
+
+```bash
+python3 -m zipfile -e /path/to/scoring_review_packet_20261129_v1.zip a_work/scoring_review
+python3 a_work/scoring_review/review_tools.py verify --packet a_work/scoring_review/packet
+```
+
+统计和 ZIP SHA256 见 `review_inventory.json`。本分支忽略解压出的 `packet/`，避免误提交数据。
+本分支提供代码、说明和固定 evaluator；数据包的可访问性取决于集群权限或负责人的交付渠道。
+
+## 先看哪个文件
+
+| 文件 | 用途 |
+|---|---|
+| `packet/priority_piper_tts.jsonl` | 优先处理最新 TTS 结果中 LoRA 并发方法与 Wait-All：207 个唯一案例 |
+| `packet/priority_legacy_text.jsonl` | 对照截图里的旧文字实验：206 个唯一案例 |
+| `packet/batches/batch_*.jsonl` | 两版实验全部策略的 399 个唯一案例，每批最多 25 个 |
+| `MODEL_REVIEW_PROMPT.md` | 给大模型预填建议的任务说明；模型不能代替人批准 |
+| `packet/review_form.jsonl` | 空白审核表；复制到包外再编辑 |
+| `packet/organizer/occurrences.jsonl` | 案例到原 run/record/claim 的对应；包含方法名，初审时不要提供给模型或评分者 |
+| `packet/manifest.json` | 两版来源、各策略 pending 原因和原文件哈希 |
+| `packet/sources/` | 压缩保存原始日志、评分、trace、gold；下载后可独立复现评分 |
+| `review_tools.py` | 校验、解包、导出人工批准的映射、运行固定 evaluator |
+| `evaluator/` | B `ea390574eadd301354d5de46f0d28d328cca5bad` 的未修改代码，仅作历史复现 |
+
+原始完整文本输入共两份 policy log，各含 9,000 次运行，覆盖全部策略。旧版和 TTS 版没有混合计分。
+399 个案例对应 3,114 个复核出现位置：337 个声明映射案例、62 个整次运行裁决案例。
+仅当问题、gold、拆题、实际表达、目标声明、可见证据和待复核原因相同才去重。
+不同日程或串并行版本的时间仍保留在原始日志；相同语义审核不等于独立样本增加。
+这不是新的独立测试集，也不是已经完成的人工标注。
+
+## 截图里的数字是什么
+
+| 版本 / 策略 | 完成未知 / 900 | Pending 声明 | 无明确关系映射 | 多个 gold 候选 | 缺值 | 值不在正文 |
+|---|---:|---:|---:|---:|---:|---:|
+| 旧文字 LoRA 并发 | 294 | 321 | 275 | 41 | 5 | 0 |
+| 最新 TTS LoRA 并发 | 286 | 310 | 267 | 38 | 5 | 0 |
+| 旧文字 Wait-All | 63 | 30 | 0 | 0 | 0 | 30 |
+| 最新 TTS Wait-All | 63 | 30 | 0 | 0 | 0 | 30 |
+
+Wait-All 每版另有 38 次运行因同一个 gold 单元出现不同值而需要裁决，不在那 30 条 pending 声明里。
+这些也已入包，不能只复核 LoRA。321 是声明数、294 是运行数，不是 321 道题，也不是 LoRA 训练日志。
+
+当前 evaluator 对模型拆题单元不能直接采用同名 gold ID；同名 `u1` 不保证问的是同一件事。
+按答案值找候选会让错误值难以映射，部分错误进入 pending 而非错误分母。
+关系映射必须先判断实体和关系，答错的值也应映射到正确关系后计错。
+一条中间声明待复核还可能使整次完成状态未知；修复这个耦合属于 B 后续评分代码工作。
+
+## 大模型和人的分工
+
+可以让大模型批量建议 `proposed_gold_unit_id`、给出依据、指出无法处理的问题。
+人逐条核对问题、实际发言、拆题描述、gold 关系和当时可见证据，然后决定是否批准。
+必须同时检查正确、错误、拒答、无法对应的输出。模型建议不默认正确，置信度不自动转换成批准。
+
+每个案例的证据仅来自当次决策的 `evidence_snapshot_ids`；构建时逐条检查未读取未来证据。
+gold 的 expected_answer 是评分参照，不是“当时模型已经有证据”的证明。
+模型建议和人工判断分开保存，模型名、审核者、日期和理由都保留。
+这种流程应描述为“模型辅助、人工核验”，不能描述为独立双人盲标。
+
+### 可以由现有映射接口解决
+
+- `claim_mapping_required`：确定回答描述的是哪个实体的哪个关系。
+- `ambiguous_gold_value`：多个单元恰好有同样的值，通过关系和上下文选择。
+
+映射不代表答案正确。导出文件只指定 `gold_unit_id`，不改原值、正文、引用和时间。
+错误答案会继续由 B 计错。不要为了匹配 gold 修改原始回答。
+
+### 单靠映射不能解决
+
+- `missing_claim_value`：原结构化记录缺值，现有评分器会在读取映射前留空。
+- `value_not_found_in_claim_text`：元数据和实际表达不一致，或者需要语义等价识别。
+- `run_adjudication`：多个答案、纠正或错误映射造成的冲突；要由 B 明确裁决规则。
+- gold 单元以外的额外事实、缺失的全文声明、gold 错误及新的语义别名。
+
+这些保留为 `needs_b_adjudication`，不能编一个映射清除 pending，也不能未经确认改金标准。
+本包不保证覆盖评分器未抽取的所有正文事实；主实验的完整语义评分仍是后续工作。
+
+## 如何审核
+
+1. 先处理 `priority_piper_tts.jsonl`；需要解释截图时再处理旧版。全部方法最终都应覆盖。
+2. 只把案例和 `MODEL_REVIEW_PROMPT.md` 提供给大模型。每批建议最多 25 个，复杂项可进一步拆小。
+3. 复制 `review_form.jsonl` 到包外。模型填入建议，并设 `review_status: model_proposed`。
+4. 人逐条检查；接受时设 `human_approved`，填写本人 `reviewer`、`reviewed_at`、`reason`。
+5. 不确定的保持 pending。非映射问题留给 B；不得将所有建议整体批准而不检查。
+6. 导出批准的映射，运行原 evaluator，保留原分数与复核后分数并列比较。
+
+目前审核表全部为 pending，没有模型预填、没有人工批准，尚未消除任何未知分数。
+
+## 下载后运行
+
+从仓库根目录执行，全部使用 Python 标准库，不需要 GPU 或付费 API。
+
+```bash
+python3 a_work/scoring_review/review_tools.py verify --packet a_work/scoring_review/packet
+
+# 只复现原始评分，不应用任何人工判断。输出目录必须是新的。
+python3 a_work/scoring_review/review_tools.py rescore \
+  --packet a_work/scoring_review/packet \
+  --out a_work/results/analysis/scoring_original_reproduced_v1
+
+# 审核表放包外，例如 /tmp/scoring_reviews.jsonl，保留输入包不可变。
+python3 a_work/scoring_review/review_tools.py export-approved \
+  --packet a_work/scoring_review/packet \
+  --reviews /tmp/scoring_reviews.jsonl \
+  --out a_work/results/analysis/scoring_approved_mappings_v1
+
+python3 a_work/scoring_review/review_tools.py rescore \
+  --packet a_work/scoring_review/packet \
+  --approved a_work/results/analysis/scoring_approved_mappings_v1 \
+  --out a_work/results/analysis/scoring_after_review_v1
+```
+
+工具拒绝覆盖已有输出。原始日志与压缩文件都校验 SHA256；人工映射绑定原 policy log。
+恢复的原始 `run_scores`、`claim_scores`、`review_queue` 必须逐字节一致，否则原评分复现失败。
+最终指标修复须在 B 的 `b-data-eval` 分支完成；不要修改这里的固定 evaluator 后冒充原版。
+原始结果和复核后结果都保留，公开可评分分母、完成未知数和剩余原因。
+
+## 当前工作边界
+
+该交接只解决评分复核的可访问性与操作流程。它没有完成独立人评、没有修好 B evaluator，
+也没有隔离 judge、生成输入和说话时机三个因素。后续仍需相同判断生成流程的 Wait-All 对照。
+当前学习率实验分支与工作区保留，不把本次交接混入训练提交。
