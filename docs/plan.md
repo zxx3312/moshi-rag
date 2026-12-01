@@ -1,5 +1,36 @@
 # 剩余工作计划
 
+## 更新报告GitHub发布（2026-11-30，用户明确授权）
+
+用户明确要求上传更新内容，本轮授权提交报告及相关README、plan记录，并推送origin/a-scoring-review-handoff。发布基点b662fb556ec30ba87463d56bf9c7552b135d6998；fetch后本地与远端无领先或落后，不涉及合并或main推送。
+发布范围为五种方法的759条声明对照、78卷Markdown、HTML、单独方法说明、CSV／JSONL、来源、校验和文件哈希。Prompt仅展示用户指定的326条；LoRA和Wait-All的方法流程及案例已补齐。
+上传前90个报告文件哈希核对通过，759条记录及17项页面交互检查记录通过，退出0。原claims、gold、评分器及正式分数未修改；不包含本地完整工作输入、运行packet或其他未跟踪目录。所有分析仍为model_proposed、人工批准0条。
+共享plan随本次交接分支发布，进入main仍按原流程安排。本次GitHub远端提交与文件一致性在推送后核验。
+
+## 补齐LoRA与Wait-All的方法说明和例子（2026-11-30）
+
+按用户要求，在现有方法说明中加入LoRA的判断、控制与生成流程，以及Wait-All等待检索完成再答的流程，明确运行时judge与事后评分pending的区别。
+LoRA例子使用既有L001、L007、L026／L027，区分真实亲属错误、类别粒度、同值关系消歧与引用覆盖；Wait-All例子使用WT001、WT015、WT024，区分词形定位、记录值与正文冲突及真正答非所问。来源只读现有报告，不改分类、原始数据或正式分数。
+同步原路径HTML、Markdown、methods_analysis及Git跟踪报告副本。759条保留记录原字段核对通过、17项页面交互与JavaScript语法检查通过，退出0；分支a-scoring-review-handoff，父提交b662fb55。未commit/push；聊天总结按用户偏好使用几类主要问题概括。
+
+## Pending报告方法选择与版式调整（2026-11-30，按用户后续要求）
+
+Prompt仅保留用户指定的并发结果，页面统一显示Prompt；移除另一组展示，保留原policy、run／record／claim索引、时间与证据，P阅读编号映射来源记录见provenance。
+移除总数／新增数／去重组数的顶部卡片及5A新增章节标题，改为按方法显示pending数与题目数。LoRA310条／122道，Wait-All两版共60条／11道，First-Evidence32条／14道，Time-Only31条／16道，Prompt326条／128道；五种方法均展示独立分类表。
+当前HTML、Markdown、CSV／JSONL同步保留759条，分卷78卷；全部保留记录与前版原字段一致，原37卷保持逐字节一致，17项页面交互检查和JavaScript语法检查通过，退出0。调整前报告已保存在本地v2/before_method_selection，不改原claims及正式分数。
+本次只整理报告，未commit/push；共享plan仍待按既有流程同步main。
+
+## Pending报告扩展（2026-11-30，已完成本地分析，未人工批准）
+
+按用户要求继续对已完成运行做评分复核：新增最新TTS First-Evidence32条、Time-Only31条、Prompt非并发326条和并发326条，共715条。范围仅是报告说明与逐条分析，不启动实验或修改评分规则。
+来源为a-scoring-review-handoff @ b662fb556ec30ba87463d56bf9c7552b135d6998中的all_pending_claims.jsonl；参照仍为B ea390574的eval-revised-v1，未换成新版SFT标注。
+新增211组语义内容，其中67组与前版精确一致、144组新增分析；保留原370条全部分析和37卷，现合计1,085条、163道题、321种跨方法去重语义内容。388条组分析记录包含跨方法复用，不能当作388个独立案例。
+新增715条原始字段、gold候选列表及原pending分支逐条核验通过，HTML／Markdown／CSV均覆盖1,085条；七种方法筛选、组合筛选、搜索、锚点、展开收起等18项运行检查通过，JavaScript语法检查通过，退出均为0。
+First-Evidence主分类为9条明确答案错误、10条词形定位等；Time-Only为6条明确答案错误、14条词形定位等；Prompt每组142条名称／粒度差异、88条明确错误、40条关系映射歧义，其余分类见报告。这些是pending声明的AI主分类，不是全量准确率或已批准标注。
+Prompt串并发按同trace内pending顺序配对，326对语义内容均一致，294对原记录索引一致，250对发言起止时间一致；不推广为全量输出或时延结论。
+原路径a_work/results/analysis/piper_pending_review_20261130_v1/的HTML、Markdown及逐条表已更新；v2同级目录保留本次输入、分析决策、脚本和原370条快照。Git跟踪的reports/piper_pending_review_20261130_v1/同步准备了111卷及方法分析。本次扩展未commit/push；共享plan记录仍需按既有流程同步main。
+原完整packet、实际决策证据快照及前置调用仍缺失；所有分析为model_proposed、人工批准0条。未改原始输出、gold、模型、评分器、训练集或正式分数。
+
 ## 逐条报告GitHub发布（2026-11-30，用户明确授权）
 
 用户明确要求把前述完整报告上传GitHub，授权本次报告与逐条表的commit及分支push。

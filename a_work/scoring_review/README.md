@@ -11,13 +11,14 @@ GitHub 仓库为公开仓库。用户明确要求发布待审核claim及后续�
 
 ### 逐条辅助分析与报告发布（2026-11-30）
 
-按用户要求，已对TTS LoRA的310条及两版Wait-All各30条完成固定B `ea390574` 的gold/trace比对。
-报告入口为 [GitHub逐条报告总览](reports/piper_pending_review_20261130_v1/README.md)，包含37卷逐条Markdown、完整HTML/Markdown、CSV/JSONL、来源及校验记录。
-共370条原始出现位置、128道题、177组语义分析；每条保留原始版本、run/record/claim索引、正文、值、引用、gold和具体原因。
-370条候选列表及原pending触发分支均由固定原评分函数重现；这不是完整日志的正式重评分。
+按用户要求，报告保留TTS LoRA310条、两版Wait-All各30条，以及最新TTS First-Evidence32条、Time-Only31条、Prompt326条。Prompt只展示用户选定的一组结果，页面统一称为Prompt。
+报告入口为 [逐条报告总览](reports/piper_pending_review_20261130_v1/README.md)，包含78卷逐条Markdown、完整HTML/Markdown、CSV/JSONL、来源及校验记录。方法说明、分类统计与例子可单独阅读 [方法分析](reports/piper_pending_review_20261130_v1/methods_analysis.md)。
+方法说明已覆盖LoRA、Wait-All、First-Evidence、Time-Only和Prompt。LoRA补充L001亲属角色错误、L007类别粒度及L026／L027映射与引用差异；Wait-All补充WT001词形匹配、WT015元数据冲突及WT024答非所问，均来自本报告既有条目。
+顶部按方法显示pending与题目数：LoRA310条／122道，Wait-All两版合计60条／11道，First-Evidence32条／14道，Time-Only31条／16道，Prompt326条／128道。每种方法均有独立主分类表。题目数在方法内部去重，跨方法不可相加。
+保留记录的原候选及pending分支均已核验。当前HTML、Markdown和CSV一致保留759条，原370条分析与37卷保持不变；全部保留记录的原字段逐条核对，17项页面交互检查通过，退出0。这不是完整日志的正式重评分。
 本次全部分析为 `model_proposed`，人工批准数仍为0；未修改原始声明、gold或分数。
 完整packet和原决策快照未提供，可见性、前置判断及错误产生阶段不能独立核验，报告明确保留未知。
-用户随后明确要求上传本报告，发布目录为reports/piper_pending_review_20261130_v1，含报告需要的标准答案与证据对照；本地完整分析副本仍保存在results目录。本次发布不用于训练或提示词调整。
+原370条报告已按用户明确要求上传，目录为reports/piper_pending_review_20261130_v1，含报告需要的标准答案与证据对照；用户本轮明确要求上传当前扩展及版式调整，发布范围为同目录报告及相关说明。本地原报告路径仍为results/analysis/piper_pending_review_20261130_v1，完整工作材料、原370条快照及调整前双版本报告保存在同级v2目录。报告不用于训练或提示词调整。
 
 ## 完整数据包在哪里
 
