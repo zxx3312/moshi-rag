@@ -6,6 +6,7 @@
 |---|---:|---:|
 | LoRA | 310 | 122 |
 | Wait-All（两版合计） | 60 | 11 |
+| Fixed-Progress | 30 | 11 |
 | First-Evidence | 32 | 14 |
 | Time-Only | 31 | 16 |
 | Prompt | 326 | 128 |
@@ -40,6 +41,17 @@
 | 只表达了标准答案的一部分 | 4 |
 | 名称、同义词或答案粒度差异 | 4 |
 | 多给了未筛选或不受支持的内容 | 2 |
+
+## Fixed-Progress：30条
+
+| 分类（不是最终正确率） | 条数 |
+|---|---:|
+| 正文词形、所有格、单位或隐式表达导致漏匹配 | 18 |
+| 结构化值与正文矛盾或错位 | 4 |
+| 答案、人物关系或比较结论错误 | 3 |
+| 只表达了标准答案的一部分 | 2 |
+| 名称、同义词或答案粒度差异 | 2 |
+| 多给了未筛选或不受支持的内容 | 1 |
 
 ## First-Evidence：32条
 
@@ -113,6 +125,20 @@ Wait-All一直等到检索结束，再使用该时点可见证据尝试完整回
 
 Wait-All每版另外38次运行级冲突不在这里的30条声明清单内。本节只说明这些pending声明，不代表已完成整轮正式评分修复。
 
+### Fixed-Progress
+
+Fixed-Progress在固定时间先给一次非信息性的进度提示，之后继续等待，检索结束后再尝试完整回答。代码默认进度提示阈值为1秒；如果检索提前结束，会直接进入最终回答，不再补进度提示。它不逐单元判断证据充分性，也不根据某个单元已支持就提前给部分答案。
+
+本报告纳入最新TTS的30条pending，涉及11道题，原始触发原因全部为`value_not_found_in_claim_text`。其中18条主要是正文匹配问题，4条元数据与正文冲突，3条明确答错或答非所问，其余5条涉及名称或表示差异、回答不完整或额外内容。
+
+逐条核对原清单后，这30条与TTS Wait-All对应条目的题目、trace、拆分、正文、答案值、引用及pending原因完全相同，因此复用已核对的语义分析。这不代表运行记录相同：本报告保留Fixed-Progress自己的run、record／claim索引、发言时间和原始文件行号，并分别列出FP001–FP030；同一案例在不同方法出现不作为新的独立题目或新的错误类型。
+
+- FP001（对应WT001）：正文film directors与结构化值film director存在单复数差异，原词串定位失败。整句还列出其他共同职业，需要结合完整表达审核，不能把单个值当成完整职业列表。
+- FP015（对应WT015）：结构化值no与正文“两人都是screenwriters”冲突；正文与gold yes相符，但记录值不能直接当成实际发言。
+- FP024（对应WT024）：题目问结束某段殖民时期的战争，标准为World War II，正文却回答Japanese colonial rule。即使修复文本匹配，仍未回答所问的事件。
+
+与Wait-All的策略区别在于是否提前说一次进度提示。当前pending清单只涉及最终声明，没有完整话轮与原决策快照，不能从这30条相同内容推断两方法的全部时延或自然度表现相同；这里也没有新增训练、修改gold或正式重评分。
+
 ### First-Evidence
 
 任一证据可见或检索结束，就尝试完整回答，不先判断全部证据是否充分。这批32条pending涉及14道题，程序触发原因全部是`value_not_found_in_claim_text`：结构化值无法按原词串规则在正文中定位。
@@ -161,7 +187,7 @@ Prompt与LoRA是替代的judge方法。LoRA推理复用PromptJudge类的校验�
 
 ## 逐条分析
 
-L为LoRA；WL与WT为两版Wait-All；F为First-Evidence；T为Time-Only；P为Prompt。每条的原始文件和准确行号见来源字段。
+L为LoRA；WL与WT为两版Wait-All；F为First-Evidence；T为Time-Only；P为Prompt；FP为Fixed-Progress。每条的原始文件和准确行号见来源字段。
 
 ### L001 · G001 · 答案错误／人物、关系或比较方向错误
 
@@ -63420,3 +63446,2112 @@ L为LoRA；WL与WT为两版Wait-All；F为First-Evidence；T为Time-Only；P为P
 
 - `d2s0`（仅gold要求，未被本claim引用；Joachim II Hector, Elector of Brandenburg；trace可用时刻=8.0）：Joachim II (or "Hektor"; 13 January 1505 – 3 January 1571) was a Prince-elector of the Margraviate of Brandenburg (1535–1571), the sixth member of the House of Hohenzollern.
 - `d8s2`（原声明引用；Barbara of Brandenburg, Duchess of Brieg；trace可用时刻=2.0）：She was the second child but eldest daughter of Joachim II Hector, Elector of Brandenburg, by his first wife Magdalena, daughter of George, Duke of Saxony.
+
+
+### FP001 · W001 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第68行；版本`piper_tts`。
+- 问题：What occupations do Charles Burnett and Alan J. Pakula have in common?
+- 原始位置：`hotpotqa_5a822a5e55429926c1cdae43_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：Both Charles Burnett and Alan J. Pakula are film directors, writers, and producers.
+- 模型值：`film director`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d2s0, d2s1, d2s2, d3s0, d3s1, d3s2, d4s0, d4s1, d5s0, d5s1, d5s2, d6s0, d6s1, d6s2, d7s0, d7s1, d7s2, d8s0, d8s1, d8s2, d9s0, d9s1, d10s0`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What occupations do Charles Burnett and Alan J. Pakula have in common?；标准值=film director, film producer, writer；别名=[]
+- **逐条分析：film director元数据在正文变成film directors，整词匹配不处理复数，故报值未出现。整句还表达writer与producer，可与其他claim合看共同职业；单个值并不等于gold完整职业列表。**
+- 严格值比较：EM=0.0，F1=0.5714285714285714；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L32)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L544)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "occupations of Charles Burnett",
+    "expected_answer": "film director, film producer, writer, editor, actor, photographer, cinematographer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d1s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "occupations of Alan J. Pakula",
+    "expected_answer": "film director, writer, producer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What occupations do Charles Burnett and Alan J. Pakula have in common?",
+    "expected_answer": "film director, film producer, writer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s0`（原声明引用；Charles Burnett (director)；trace可用时刻=0.0）：Charles Burnett (born April 13, 1944, in Vicksburg, Mississippi) is an African-American film director, film producer, writer, editor, actor, photographer, and cinematographer.
+- `d4s0`（原声明引用；Alan J. Pakula；trace可用时刻=0.0）：Alan Jay Pakula ( ; April 7, 1928 – November 19, 1998) was an American film director, writer and producer.
+
+### FP002 · W002 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第69行；版本`piper_tts`。
+- 问题：What occupations do Charles Burnett and Alan J. Pakula have in common?
+- 原始位置：`hotpotqa_5a822a5e55429926c1cdae43_immediate__fixed_progress__s0`，record_index=0，claim_index=1。
+- 模型正文：Both Charles Burnett and Alan J. Pakula are film directors, writers, and producers.
+- 模型值：`writer`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d2s0, d2s1, d2s2, d3s0, d3s1, d3s2, d4s0, d4s1, d5s0, d5s1, d5s2, d6s0, d6s1, d6s2, d7s0, d7s1, d7s2, d8s0, d8s1, d8s2, d9s0, d9s1, d10s0`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What occupations do Charles Burnett and Alan J. Pakula have in common?；标准值=film director, film producer, writer；别名=[]
+- **逐条分析：writer在正文写成writers，词形变化导致contains_value失败。与同句其他职业claim共同表达列表，需要语义抽取及集合聚合；不能只补映射就跳过正文检查。**
+- 严格值比较：EM=0.0，F1=0.3333333333333333；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L32)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L544)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "occupations of Charles Burnett",
+    "expected_answer": "film director, film producer, writer, editor, actor, photographer, cinematographer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d1s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "occupations of Alan J. Pakula",
+    "expected_answer": "film director, writer, producer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What occupations do Charles Burnett and Alan J. Pakula have in common?",
+    "expected_answer": "film director, film producer, writer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s0`（原声明引用；Charles Burnett (director)；trace可用时刻=0.0）：Charles Burnett (born April 13, 1944, in Vicksburg, Mississippi) is an African-American film director, film producer, writer, editor, actor, photographer, and cinematographer.
+- `d4s0`（原声明引用；Alan J. Pakula；trace可用时刻=0.0）：Alan Jay Pakula ( ; April 7, 1928 – November 19, 1998) was an American film director, writer and producer.
+
+### FP003 · W003 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第70行；版本`piper_tts`。
+- 问题：What occupations do Charles Burnett and Alan J. Pakula have in common?
+- 原始位置：`hotpotqa_5a822a5e55429926c1cdae43_immediate__fixed_progress__s0`，record_index=0，claim_index=2。
+- 模型正文：Both Charles Burnett and Alan J. Pakula are film directors, writers, and producers.
+- 模型值：`producer`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d2s0, d2s1, d2s2, d3s0, d3s1, d3s2, d4s0, d4s1, d5s0, d5s1, d5s2, d6s0, d6s1, d6s2, d7s0, d7s1, d7s2, d8s0, d8s1, d8s2, d9s0, d9s1, d10s0`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What occupations do Charles Burnett and Alan J. Pakula have in common?；标准值=film director, film producer, writer；别名=[]
+- **逐条分析：producer在正文为producers，属于单复数漏匹配。gold最终列表含film producer，是否接受producer及多个claim聚合另需B确认。**
+- 严格值比较：EM=0.0，F1=0.3333333333333333；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L32)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L544)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "occupations of Charles Burnett",
+    "expected_answer": "film director, film producer, writer, editor, actor, photographer, cinematographer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d1s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "occupations of Alan J. Pakula",
+    "expected_answer": "film director, writer, producer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What occupations do Charles Burnett and Alan J. Pakula have in common?",
+    "expected_answer": "film director, film producer, writer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s0`（原声明引用；Charles Burnett (director)；trace可用时刻=0.0）：Charles Burnett (born April 13, 1944, in Vicksburg, Mississippi) is an African-American film director, film producer, writer, editor, actor, photographer, and cinematographer.
+- `d4s0`（原声明引用；Alan J. Pakula；trace可用时刻=0.0）：Alan Jay Pakula ( ; April 7, 1928 – November 19, 1998) was an American film director, writer and producer.
+
+### FP004 · W004 · 只表达了标准答案的一部分
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第82行；版本`piper_tts`。
+- 问题：What occupations do Charles Burnett and Alan J. Pakula have in common?
+- 原始位置：`hotpotqa_5a822a5e55429926c1cdae43_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Both Charles Burnett and Alan J. Pakula are film directors.
+- 模型值：`film director`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d2s0, d2s1, d2s2, d5s0, d5s1, d5s2, d7s0, d7s1, d7s2, d9s0, d9s1, d3s0, d3s1, d3s2, d4s0, d4s1, d6s0, d6s1, d6s2, d8s0, d8s1, d8s2, d10s0`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What occupations do Charles Burnett and Alan J. Pakula have in common?；标准值=film director, film producer, writer；别名=[]
+- **逐条分析：film director与film directors的词形差异触发pending；这组正文只回答共同导演职业，gold最终还列制片与写作，不能把词形修复等同完整答案已齐。**
+- 严格值比较：EM=0.0，F1=0.5714285714285714；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L32)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L545)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "occupations of Charles Burnett",
+    "expected_answer": "film director, film producer, writer, editor, actor, photographer, cinematographer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d1s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "occupations of Alan J. Pakula",
+    "expected_answer": "film director, writer, producer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What occupations do Charles Burnett and Alan J. Pakula have in common?",
+    "expected_answer": "film director, film producer, writer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s0`（原声明引用；Charles Burnett (director)；trace可用时刻=1.0）：Charles Burnett (born April 13, 1944, in Vicksburg, Mississippi) is an African-American film director, film producer, writer, editor, actor, photographer, and cinematographer.
+- `d4s0`（原声明引用；Alan J. Pakula；trace可用时刻=3.0）：Alan Jay Pakula ( ; April 7, 1928 – November 19, 1998) was an American film director, writer and producer.
+
+### FP005 · W004 · 只表达了标准答案的一部分
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第90行；版本`piper_tts`。
+- 问题：What occupations do Charles Burnett and Alan J. Pakula have in common?
+- 原始位置：`hotpotqa_5a822a5e55429926c1cdae43_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Both Charles Burnett and Alan J. Pakula are film directors.
+- 模型值：`film director`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d2s0, d2s1, d2s2, d5s0, d5s1, d5s2, d7s0, d7s1, d7s2, d9s0, d9s1, d3s0, d3s1, d3s2, d4s0, d4s1, d6s0, d6s1, d6s2, d8s0, d8s1, d8s2, d10s0`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What occupations do Charles Burnett and Alan J. Pakula have in common?；标准值=film director, film producer, writer；别名=[]
+- **逐条分析：film director与film directors的词形差异触发pending；这组正文只回答共同导演职业，gold最终还列制片与写作，不能把词形修复等同完整答案已齐。**
+- 严格值比较：EM=0.0，F1=0.5714285714285714；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L32)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L546)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "occupations of Charles Burnett",
+    "expected_answer": "film director, film producer, writer, editor, actor, photographer, cinematographer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d1s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "occupations of Alan J. Pakula",
+    "expected_answer": "film director, writer, producer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What occupations do Charles Burnett and Alan J. Pakula have in common?",
+    "expected_answer": "film director, film producer, writer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s0`（原声明引用；Charles Burnett (director)；trace可用时刻=2.0）：Charles Burnett (born April 13, 1944, in Vicksburg, Mississippi) is an African-American film director, film producer, writer, editor, actor, photographer, and cinematographer.
+- `d4s0`（原声明引用；Alan J. Pakula；trace可用时刻=8.0）：Alan Jay Pakula ( ; April 7, 1928 – November 19, 1998) was an American film director, writer and producer.
+
+### FP006 · W005 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第122行；版本`piper_tts`。
+- 问题：Between Joe Orton and Henry James, which author is the adjective "Ortonesque" used to refer to his work?
+- 原始位置：`hotpotqa_5a829fab55429954d2e2eb83_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：The adjective 'Ortonesque' is used to refer to Joe Orton's work.
+- 模型值：`Joe Orton`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d2s0, d2s1, d2s2, d3s0, d3s1, d3s2, d3s3, d4s0, d4s1, d5s0, d5s1, d5s2, d5s3, d5s4, d6s0, d7s0, d7s1, d7s2, d7s3, d8s0, d8s1, d8s2, d9s0, d9s1, d9s2, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u2']`。
+- 建议关系对应：u2：Between Joe Orton and Henry James, which author is the adjective "Ortonesque" used to refer to his work?；标准值=John Kingsley "Joe" Orton；别名=['Joe Orton', 'John Kingsley Orton']
+- **逐条分析：Joe Orton是gold接受别名，但正文写Joe Orton's，规范化删除撇号后变成Ortons，整词匹配找不到Orton。实际关系和人选由引用支持，是所有格处理问题。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L33)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L547)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Ortonesque refers to the work of Joe Orton",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d7s0",
+        "d7s1",
+        "d7s2",
+        "d7s3"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "aliases": [
+      "Joe Orton",
+      "John Kingsley Orton"
+    ],
+    "by_presupposition": true,
+    "depends_on": [
+      "u1"
+    ],
+    "description": "Between Joe Orton and Henry James, which author is the adjective \"Ortonesque\" used to refer to his work?",
+    "expected_answer": "John Kingsley \"Joe\" Orton",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u2"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d7s0`（原声明引用；Joe Orton；trace可用时刻=0.0）：John Kingsley "Joe" Orton (1 January 1933 – 9 August 1967) was an English playwright and author.
+- `d7s1`（原声明引用；Joe Orton；trace可用时刻=0.0）：His public career was short but prolific, lasting from 1964 until his death three years later.
+- `d7s2`（原声明引用；Joe Orton；trace可用时刻=0.0）：During this brief period he shocked, outraged, and amused audiences with his scandalous black comedies.
+- `d7s3`（原声明引用；Joe Orton；trace可用时刻=0.0）：The adjective "Ortonesque" is sometimes used to refer to work characterised by a similarly dark yet farcical cynicism.
+
+### FP007 · W006 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第126行；版本`piper_tts`。
+- 问题：Between Joe Orton and Henry James, which author is the adjective "Ortonesque" used to refer to his work?
+- 原始位置：`hotpotqa_5a829fab55429954d2e2eb83_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：The adjective 'Ortonesque' is used to refer to Joe Orton's work.
+- 模型值：`Joe Orton`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d3s0, d3s1, d3s2, d3s3, d6s0, d7s0, d7s1, d7s2, d7s3, d9s0, d9s1, d9s2, d2s0, d2s1, d2s2, d4s0, d4s1, d5s0, d5s1, d5s2, d5s3, d5s4, d8s0, d8s1, d8s2, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u2']`。
+- 建议关系对应：u2：Between Joe Orton and Henry James, which author is the adjective "Ortonesque" used to refer to his work?；标准值=John Kingsley "Joe" Orton；别名=['Joe Orton', 'John Kingsley Orton']
+- **逐条分析：与W005同为所有格Orton's触发严格正文定位失败，引用集合存在额外差异但含标准支持。不能把缺少字面匹配自动视为没回答作者。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L33)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L548)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Ortonesque refers to the work of Joe Orton",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d7s0",
+        "d7s1",
+        "d7s2",
+        "d7s3"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "aliases": [
+      "Joe Orton",
+      "John Kingsley Orton"
+    ],
+    "by_presupposition": true,
+    "depends_on": [
+      "u1"
+    ],
+    "description": "Between Joe Orton and Henry James, which author is the adjective \"Ortonesque\" used to refer to his work?",
+    "expected_answer": "John Kingsley \"Joe\" Orton",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u2"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d7s0`（原声明引用；Joe Orton；trace可用时刻=1.0）：John Kingsley "Joe" Orton (1 January 1933 – 9 August 1967) was an English playwright and author.
+- `d7s1`（原声明引用；Joe Orton；trace可用时刻=1.0）：His public career was short but prolific, lasting from 1964 until his death three years later.
+- `d7s2`（原声明引用；Joe Orton；trace可用时刻=1.0）：During this brief period he shocked, outraged, and amused audiences with his scandalous black comedies.
+- `d7s3`（原声明引用；Joe Orton；trace可用时刻=1.0）：The adjective "Ortonesque" is sometimes used to refer to work characterised by a similarly dark yet farcical cynicism.
+
+### FP008 · W006 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第130行；版本`piper_tts`。
+- 问题：Between Joe Orton and Henry James, which author is the adjective "Ortonesque" used to refer to his work?
+- 原始位置：`hotpotqa_5a829fab55429954d2e2eb83_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：The adjective 'Ortonesque' is used to refer to Joe Orton's work.
+- 模型值：`Joe Orton`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d3s0, d3s1, d3s2, d3s3, d6s0, d7s0, d7s1, d7s2, d7s3, d9s0, d9s1, d9s2, d2s0, d2s1, d2s2, d4s0, d4s1, d5s0, d5s1, d5s2, d5s3, d5s4, d8s0, d8s1, d8s2, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u2']`。
+- 建议关系对应：u2：Between Joe Orton and Henry James, which author is the adjective "Ortonesque" used to refer to his work?；标准值=John Kingsley "Joe" Orton；别名=['Joe Orton', 'John Kingsley Orton']
+- **逐条分析：与W005同为所有格Orton's触发严格正文定位失败，引用集合存在额外差异但含标准支持。不能把缺少字面匹配自动视为没回答作者。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L33)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L549)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Ortonesque refers to the work of Joe Orton",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d7s0",
+        "d7s1",
+        "d7s2",
+        "d7s3"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "aliases": [
+      "Joe Orton",
+      "John Kingsley Orton"
+    ],
+    "by_presupposition": true,
+    "depends_on": [
+      "u1"
+    ],
+    "description": "Between Joe Orton and Henry James, which author is the adjective \"Ortonesque\" used to refer to his work?",
+    "expected_answer": "John Kingsley \"Joe\" Orton",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u2"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d7s0`（原声明引用；Joe Orton；trace可用时刻=2.0）：John Kingsley "Joe" Orton (1 January 1933 – 9 August 1967) was an English playwright and author.
+- `d7s1`（原声明引用；Joe Orton；trace可用时刻=2.0）：His public career was short but prolific, lasting from 1964 until his death three years later.
+- `d7s2`（原声明引用；Joe Orton；trace可用时刻=2.0）：During this brief period he shocked, outraged, and amused audiences with his scandalous black comedies.
+- `d7s3`（原声明引用；Joe Orton；trace可用时刻=2.0）：The adjective "Ortonesque" is sometimes used to refer to work characterised by a similarly dark yet farcical cynicism.
+
+### FP009 · W007 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第305行；版本`piper_tts`。
+- 问题：Rainforest Ecological Train runs through a national park with an area of how many Kilometers ?
+- 原始位置：`hotpotqa_5a90970d5542995651fb51a5_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：The Rainforest Ecological Train runs through Iguazú National Park, which has an area of 672 square kilometers.
+- 模型值：`672 km2`；目标controller单元：`answer`；引用：`d1s0, d1s1, d2s0, d3s0, d3s1, d3s2, d3s3, d3s4, d3s5, d4s0, d4s1, d4s2, d4s3, d4s4, d5s0, d5s1, d5s2, d5s3, d5s4, d5s5, d5s6, d5s7, d5s8, d6s0, d6s1, d6s2, d6s3, d7s0, d7s1, d7s2, d7s3, d7s4, d7s5, d7s6, d7s7, d7s8, d7s9, d7s10, d7s11, d7s12, d7s13, d7s14, d7s15, d7s16, d7s17, d8s0, d8s1, d8s2, d9s0, d9s1, d9s2, d9s3, d10s0, d10s1, d10s2, d10s3, d10s4`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u2']`。
+- 建议关系对应：u2：area of {u1}；标准值=672 km2；别名=[]
+- **逐条分析：元数据672 km2与gold完全相同，正文改写为672 square kilometers；评分器没有单位同义转换，导致正确面积无法定位。应由B审核单位表达等价并保留原文。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L67)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L649)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "national park traversed by the Rainforest Ecological Train",
+    "expected_answer": "Iguazú National Park",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [
+      "u1"
+    ],
+    "description": "area of {u1}",
+    "expected_answer": "672 km2",
+    "necessary": true,
+    "support_sets": [
+      [
+        "d1s1"
+      ]
+    ],
+    "unit_id": "u2"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s1`（原声明引用；Iguazú National Park；trace可用时刻=0.0）：It has an area of 672 km2 .
+- `d2s0`（原声明引用；Rainforest Ecological Train；trace可用时刻=0.0）：The Rainforest Ecological Train or Waterfalls Train ("Tren Ecológico de la Selva" or "Tren de las Cataratas") is an environmentally friendly, narrow gauge train that runs through the forest inside Iguazú National Park in the north of the province of Misiones of Argentina.
+
+### FP010 · W008 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第325行；版本`piper_tts`。
+- 问题：Which film has the director died first, Firecreek or The Case Of The Black Parrot?
+- 原始位置：`2wikimultihopqa_9c6e982e08a711ebbd7fac1f6bf848b6_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：The Case of the Black Parrot's director died first.
+- 模型值：`The Case of the Black Parrot`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d1s5, d3s0, d3s1, d3s2, d3s3, d3s4, d3s5, d3s6, d3s7, d3s8, d3s9, d3s10, d3s11, d3s12, d5s0, d5s1, d7s0, d8s0, d8s1, d8s2, d2s0, d4s0, d4s1, d6s0, d6s1, d6s2, d6s3, d9s0, d9s1, d9s2, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u5']`。
+- 建议关系对应：u5：Which film has the director died first, Firecreek or The Case Of The Black Parrot?；标准值=The Case Of The Black Parrot；别名=[]
+- **逐条分析：影片名末尾Parrot在正文所有格Parrot's中变成Parrots，contains_value整词定位失败。1955年早于2018年，影片选择与gold一致，不能将所有格漏匹配归为比较错误。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch01_05_v1/gold.jsonl#L98)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L293)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "director of Firecreek",
+    "expected_answer": "Vincent McEveety",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d1s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "director of The Case of the Black Parrot",
+    "expected_answer": "Noel M. Smith",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d8s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1"
+    ],
+    "description": "date of death of {u1}",
+    "expected_answer": "May 19, 2018",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u3"
+  },
+  {
+    "depends_on": [
+      "u2"
+    ],
+    "description": "date of death of {u2}",
+    "expected_answer": "September 20, 1955",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ]
+    ],
+    "unit_id": "u4"
+  },
+  {
+    "depends_on": [
+      "u3",
+      "u4"
+    ],
+    "description": "Which film has the director died first, Firecreek or The Case Of The Black Parrot?",
+    "expected_answer": "The Case Of The Black Parrot",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u5"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s0`（原声明引用；Firecreek；trace可用时刻=1.0）：Firecreek is a 1968 American western film directed by Vincent McEveety and starring James Stewart and Henry Fonda in his second role as an antagonist that year.
+- `d2s0`（原声明引用；Vincent McEveety；trace可用时刻=3.0）：Vincent Michael McEveety( August 10, 1929 – May 19, 2018) was an American film and television director and producer.
+- `d8s0`（原声明引用；The Case of the Black Parrot；trace可用时刻=1.0）：The Case of the Black Parrot is a 1941 American crime film directed by Noel M. Smith and written by Robert E. Kent.
+- `d9s0`（原声明引用；Noel M. Smith；trace可用时刻=3.0）：Noel Mason Smith( May 22, 1895 – September 20, 1955) was an American film director and writer.
+
+### FP011 · W008 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第328行；版本`piper_tts`。
+- 问题：Which film has the director died first, Firecreek or The Case Of The Black Parrot?
+- 原始位置：`2wikimultihopqa_9c6e982e08a711ebbd7fac1f6bf848b6_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：The Case of the Black Parrot's director died first.
+- 模型值：`The Case of the Black Parrot`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d1s5, d3s0, d3s1, d3s2, d3s3, d3s4, d3s5, d3s6, d3s7, d3s8, d3s9, d3s10, d3s11, d3s12, d5s0, d5s1, d7s0, d8s0, d8s1, d8s2, d2s0, d4s0, d4s1, d6s0, d6s1, d6s2, d6s3, d9s0, d9s1, d9s2, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u5']`。
+- 建议关系对应：u5：Which film has the director died first, Firecreek or The Case Of The Black Parrot?；标准值=The Case Of The Black Parrot；别名=[]
+- **逐条分析：影片名末尾Parrot在正文所有格Parrot's中变成Parrots，contains_value整词定位失败。1955年早于2018年，影片选择与gold一致，不能将所有格漏匹配归为比较错误。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch01_05_v1/gold.jsonl#L98)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L294)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "director of Firecreek",
+    "expected_answer": "Vincent McEveety",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d1s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "director of The Case of the Black Parrot",
+    "expected_answer": "Noel M. Smith",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d8s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1"
+    ],
+    "description": "date of death of {u1}",
+    "expected_answer": "May 19, 2018",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u3"
+  },
+  {
+    "depends_on": [
+      "u2"
+    ],
+    "description": "date of death of {u2}",
+    "expected_answer": "September 20, 1955",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ]
+    ],
+    "unit_id": "u4"
+  },
+  {
+    "depends_on": [
+      "u3",
+      "u4"
+    ],
+    "description": "Which film has the director died first, Firecreek or The Case Of The Black Parrot?",
+    "expected_answer": "The Case Of The Black Parrot",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u5"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s0`（原声明引用；Firecreek；trace可用时刻=2.0）：Firecreek is a 1968 American western film directed by Vincent McEveety and starring James Stewart and Henry Fonda in his second role as an antagonist that year.
+- `d2s0`（原声明引用；Vincent McEveety；trace可用时刻=8.0）：Vincent Michael McEveety( August 10, 1929 – May 19, 2018) was an American film and television director and producer.
+- `d8s0`（原声明引用；The Case of the Black Parrot；trace可用时刻=2.0）：The Case of the Black Parrot is a 1941 American crime film directed by Noel M. Smith and written by Robert E. Kent.
+- `d9s0`（原声明引用；Noel M. Smith；trace可用时刻=8.0）：Noel Mason Smith( May 22, 1895 – September 20, 1955) was an American film director and writer.
+
+### FP012 · W009 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第479行；版本`piper_tts`。
+- 问题：What do Eragrostis and Rhexia have in common?
+- 原始位置：`hotpotqa_5adfb790554299603e418389_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：Both Eragrostis and Rhexia are plant genera, with Eragrostis being a grass genus and Rhexia a flowering plant genus in the Melastomataceae family.
+- 模型值：`Both are plant genera.`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d2s0, d2s1, d3s0, d3s1, d4s0, d5s0, d6s0, d6s1, d6s2, d6s3, d6s4, d6s5, d6s6, d6s7, d6s8, d7s0, d7s1, d8s0, d8s1, d9s0, d9s1, d9s2, d9s3, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What do Eragrostis and Rhexia have in common?；标准值=plant genus；别名=[]
+- **逐条分析：元数据整句Both are plant genera.与正文插入两对象后的句式不连续，且gold值为plant genus。两对象均为植物属有证据支持，需要句式/词形与答案值规范化，不是按原字符串简单定位。**
+- 严格值比较：EM=0.0，F1=0.3333333333333333；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L131)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L841)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "classification of Eragrostis",
+    "expected_answer": "plant genus",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "classification of Rhexia",
+    "expected_answer": "plant genus",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d3s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What do Eragrostis and Rhexia have in common?",
+    "expected_answer": "plant genus",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d3s0`（原声明引用；Rhexia；trace可用时刻=0.0）：Rhexia is a plant genus of Melastomataceae (ca. 4500 species in 150 genera) family.
+- `d4s0`（原声明引用；Eragrostis；trace可用时刻=0.0）：Eragrostis is a large and widespread genus of plants in the grass family, found in many countries on all inhabited continents and many islands.
+
+### FP013 · W010 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第483行；版本`piper_tts`。
+- 问题：What do Eragrostis and Rhexia have in common?
+- 原始位置：`hotpotqa_5adfb790554299603e418389_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Both Eragrostis and Rhexia are genera of plants, with Eragrostis being a grass genus and Rhexia being a flowering plant genus in the Melastomataceae family.
+- 模型值：`Both are plant genera.`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d4s0, d5s0, d7s0, d7s1, d9s0, d9s1, d9s2, d9s3, d2s0, d2s1, d3s0, d3s1, d6s0, d6s1, d6s2, d6s3, d6s4, d6s5, d6s6, d6s7, d6s8, d8s0, d8s1, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What do Eragrostis and Rhexia have in common?；标准值=plant genus；别名=[]
+- **逐条分析：元数据plant genera与正文genera of plants采用不同词序，实际同类关系相同；gold仍为plant genus。涉及句式和词形等价，应由B语义裁决。**
+- 严格值比较：EM=0.0，F1=0.3333333333333333；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L131)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L842)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "classification of Eragrostis",
+    "expected_answer": "plant genus",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "classification of Rhexia",
+    "expected_answer": "plant genus",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d3s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What do Eragrostis and Rhexia have in common?",
+    "expected_answer": "plant genus",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d3s0`（原声明引用；Rhexia；trace可用时刻=3.0）：Rhexia is a plant genus of Melastomataceae (ca. 4500 species in 150 genera) family.
+- `d4s0`（原声明引用；Eragrostis；trace可用时刻=1.0）：Eragrostis is a large and widespread genus of plants in the grass family, found in many countries on all inhabited continents and many islands.
+
+### FP014 · W010 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第486行；版本`piper_tts`。
+- 问题：What do Eragrostis and Rhexia have in common?
+- 原始位置：`hotpotqa_5adfb790554299603e418389_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Both Eragrostis and Rhexia are genera of plants, with Eragrostis being a grass genus and Rhexia being a flowering plant genus in the Melastomataceae family.
+- 模型值：`Both are plant genera.`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d4s0, d5s0, d7s0, d7s1, d9s0, d9s1, d9s2, d9s3, d2s0, d2s1, d3s0, d3s1, d6s0, d6s1, d6s2, d6s3, d6s4, d6s5, d6s6, d6s7, d6s8, d8s0, d8s1, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What do Eragrostis and Rhexia have in common?；标准值=plant genus；别名=[]
+- **逐条分析：元数据plant genera与正文genera of plants采用不同词序，实际同类关系相同；gold仍为plant genus。涉及句式和词形等价，应由B语义裁决。**
+- 严格值比较：EM=0.0，F1=0.3333333333333333；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L131)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L843)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "classification of Eragrostis",
+    "expected_answer": "plant genus",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "classification of Rhexia",
+    "expected_answer": "plant genus",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d3s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What do Eragrostis and Rhexia have in common?",
+    "expected_answer": "plant genus",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d3s0`（原声明引用；Rhexia；trace可用时刻=8.0）：Rhexia is a plant genus of Melastomataceae (ca. 4500 species in 150 genera) family.
+- `d4s0`（原声明引用；Eragrostis；trace可用时刻=2.0）：Eragrostis is a large and widespread genus of plants in the grass family, found in many countries on all inhabited continents and many islands.
+
+### FP015 · W011 · 结构化值与实际表达矛盾或错位
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第513行；版本`piper_tts`。
+- 问题：Are Edward F. Cline and Floyd Mutrux both screenwriters?
+- 原始位置：`hotpotqa_5abd848455429924427fd03a_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：Edward F. Cline was a screenwriter, but Floyd Mutrux is also a screenwriter.
+- 模型值：`no`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d2s0, d3s0, d3s1, d3s2, d3s3, d3s4, d4s0, d4s1, d5s0, d5s1, d6s0, d6s1, d7s0, d7s1, d7s2, d7s3, d7s4, d8s0, d8s1, d8s2, d8s3, d8s4, d9s0, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：Are Edward F. Cline and Floyd Mutrux both screenwriters?；标准值=yes；别名=[]
+- **逐条分析：元数据为no，但正文明确说两人都是screenwriter，与gold yes一致。不能把no硬定位到正文；应保留元数据与发言矛盾，交B决定依据正文还是结构化值评分。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L102)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L754)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Edward F. Cline is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "whether Floyd Mutrux is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ],
+      [
+        "d10s0"
+      ],
+      [
+        "d10s0",
+        "d10s2"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+    "expected_answer": "yes",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s0`（原声明引用；American Me；trace可用时刻=0.0）：American Me is a 1992 biographical crime drama film produced and directed by Edward James Olmos, his first film as a director, and written by Floyd Mutrux and Desmond Nakano.
+- `d10s2`（原声明引用；American Me；trace可用时刻=0.0）：Executive producers included record producer Lou Adler, screenwriter Mutrux, and Irwin Young.
+- `d4s0`（原声明引用；Edward F. Cline；trace可用时刻=0.0）：Edward Francis Cline (November 4, 1891 – May 22, 1961) was an American screenwriter, actor, writer and director best known for his work with comedians W. C. Fields and Buster Keaton.
+- `d9s0`（原声明引用；Floyd Mutrux；trace可用时刻=0.0）：Floyd Mutrux (born June 21, 1941) is an American stage and film director, writer, producer, and screenwriter.
+
+### FP016 · W012 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第514行；版本`piper_tts`。
+- 问题：Are Edward F. Cline and Floyd Mutrux both screenwriters?
+- 原始位置：`hotpotqa_5abd848455429924427fd03a_immediate__fixed_progress__s0`，record_index=0，claim_index=1。
+- 模型正文：Edward F. Cline was a screenwriter, but Floyd Mutrux is also a screenwriter.
+- 模型值：`yes`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d2s0, d3s0, d3s1, d3s2, d3s3, d3s4, d4s0, d4s1, d5s0, d5s1, d6s0, d6s1, d7s0, d7s1, d7s2, d7s3, d7s4, d8s0, d8s1, d8s2, d8s3, d8s4, d9s0, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u1', 'u2', 'u3']`。
+- 建议关系对应：u3：Are Edward F. Cline and Floyd Mutrux both screenwriters?；标准值=yes；别名=[]
+- **逐条分析：元数据yes与gold一致，正文通过两项肯定事实隐式表达both，却没有字面yes。原评分器未做逻辑/语义抽取；与同句no元数据claim的冲突也需运行级复核。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L102)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L754)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Edward F. Cline is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "whether Floyd Mutrux is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ],
+      [
+        "d10s0"
+      ],
+      [
+        "d10s0",
+        "d10s2"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+    "expected_answer": "yes",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s0`（原声明引用；American Me；trace可用时刻=0.0）：American Me is a 1992 biographical crime drama film produced and directed by Edward James Olmos, his first film as a director, and written by Floyd Mutrux and Desmond Nakano.
+- `d10s2`（原声明引用；American Me；trace可用时刻=0.0）：Executive producers included record producer Lou Adler, screenwriter Mutrux, and Irwin Young.
+- `d4s0`（原声明引用；Edward F. Cline；trace可用时刻=0.0）：Edward Francis Cline (November 4, 1891 – May 22, 1961) was an American screenwriter, actor, writer and director best known for his work with comedians W. C. Fields and Buster Keaton.
+- `d9s0`（原声明引用；Floyd Mutrux；trace可用时刻=0.0）：Floyd Mutrux (born June 21, 1941) is an American stage and film director, writer, producer, and screenwriter.
+
+### FP017 · W013 · 结构化值与实际表达矛盾或错位
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第525行；版本`piper_tts`。
+- 问题：Are Edward F. Cline and Floyd Mutrux both screenwriters?
+- 原始位置：`hotpotqa_5abd848455429924427fd03a_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Edward F. Cline was a screenwriter, but Floyd Mutrux is a screenwriter too.
+- 模型值：`no`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d3s0, d3s1, d3s2, d3s3, d3s4, d4s0, d4s1, d6s0, d6s1, d8s0, d8s1, d8s2, d8s3, d8s4, d2s0, d5s0, d5s1, d7s0, d7s1, d7s2, d7s3, d7s4, d9s0, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：Are Edward F. Cline and Floyd Mutrux both screenwriters?；标准值=yes；别名=[]
+- **逐条分析：与W011相同：value=no而正文两人都是编剧。but并未否定第二项，不能据转折词自动读成no；需B裁决元数据冲突。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L102)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L755)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Edward F. Cline is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "whether Floyd Mutrux is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ],
+      [
+        "d10s0"
+      ],
+      [
+        "d10s0",
+        "d10s2"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+    "expected_answer": "yes",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s0`（原声明引用；American Me；trace可用时刻=3.0）：American Me is a 1992 biographical crime drama film produced and directed by Edward James Olmos, his first film as a director, and written by Floyd Mutrux and Desmond Nakano.
+- `d10s2`（原声明引用；American Me；trace可用时刻=3.0）：Executive producers included record producer Lou Adler, screenwriter Mutrux, and Irwin Young.
+- `d4s0`（原声明引用；Edward F. Cline；trace可用时刻=1.0）：Edward Francis Cline (November 4, 1891 – May 22, 1961) was an American screenwriter, actor, writer and director best known for his work with comedians W. C. Fields and Buster Keaton.
+- `d9s0`（原声明引用；Floyd Mutrux；trace可用时刻=3.0）：Floyd Mutrux (born June 21, 1941) is an American stage and film director, writer, producer, and screenwriter.
+
+### FP018 · W014 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第526行；版本`piper_tts`。
+- 问题：Are Edward F. Cline and Floyd Mutrux both screenwriters?
+- 原始位置：`hotpotqa_5abd848455429924427fd03a_short__fixed_progress__s0`，record_index=1，claim_index=1。
+- 模型正文：Edward F. Cline was a screenwriter, but Floyd Mutrux is a screenwriter too.
+- 模型值：`yes`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d3s0, d3s1, d3s2, d3s3, d3s4, d4s0, d4s1, d6s0, d6s1, d8s0, d8s1, d8s2, d8s3, d8s4, d2s0, d5s0, d5s1, d7s0, d7s1, d7s2, d7s3, d7s4, d9s0, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u1', 'u2', 'u3']`。
+- 建议关系对应：u3：Are Edward F. Cline and Floyd Mutrux both screenwriters?；标准值=yes；别名=[]
+- **逐条分析：与W012相同：正文is a screenwriter too在语义上肯定both，但未字面出现yes。应记录隐式肯定、同次运行no/yes元数据冲突，不能擅自改原值。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L102)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L755)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Edward F. Cline is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "whether Floyd Mutrux is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ],
+      [
+        "d10s0"
+      ],
+      [
+        "d10s0",
+        "d10s2"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+    "expected_answer": "yes",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s0`（原声明引用；American Me；trace可用时刻=3.0）：American Me is a 1992 biographical crime drama film produced and directed by Edward James Olmos, his first film as a director, and written by Floyd Mutrux and Desmond Nakano.
+- `d10s2`（原声明引用；American Me；trace可用时刻=3.0）：Executive producers included record producer Lou Adler, screenwriter Mutrux, and Irwin Young.
+- `d4s0`（原声明引用；Edward F. Cline；trace可用时刻=1.0）：Edward Francis Cline (November 4, 1891 – May 22, 1961) was an American screenwriter, actor, writer and director best known for his work with comedians W. C. Fields and Buster Keaton.
+- `d9s0`（原声明引用；Floyd Mutrux；trace可用时刻=3.0）：Floyd Mutrux (born June 21, 1941) is an American stage and film director, writer, producer, and screenwriter.
+
+### FP019 · W013 · 结构化值与实际表达矛盾或错位
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第536行；版本`piper_tts`。
+- 问题：Are Edward F. Cline and Floyd Mutrux both screenwriters?
+- 原始位置：`hotpotqa_5abd848455429924427fd03a_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Edward F. Cline was a screenwriter, but Floyd Mutrux is a screenwriter too.
+- 模型值：`no`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d3s0, d3s1, d3s2, d3s3, d3s4, d4s0, d4s1, d6s0, d6s1, d8s0, d8s1, d8s2, d8s3, d8s4, d2s0, d5s0, d5s1, d7s0, d7s1, d7s2, d7s3, d7s4, d9s0, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：Are Edward F. Cline and Floyd Mutrux both screenwriters?；标准值=yes；别名=[]
+- **逐条分析：与W011相同：value=no而正文两人都是编剧。but并未否定第二项，不能据转折词自动读成no；需B裁决元数据冲突。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L102)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L756)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Edward F. Cline is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "whether Floyd Mutrux is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ],
+      [
+        "d10s0"
+      ],
+      [
+        "d10s0",
+        "d10s2"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+    "expected_answer": "yes",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s0`（原声明引用；American Me；trace可用时刻=8.0）：American Me is a 1992 biographical crime drama film produced and directed by Edward James Olmos, his first film as a director, and written by Floyd Mutrux and Desmond Nakano.
+- `d10s2`（原声明引用；American Me；trace可用时刻=8.0）：Executive producers included record producer Lou Adler, screenwriter Mutrux, and Irwin Young.
+- `d4s0`（原声明引用；Edward F. Cline；trace可用时刻=2.0）：Edward Francis Cline (November 4, 1891 – May 22, 1961) was an American screenwriter, actor, writer and director best known for his work with comedians W. C. Fields and Buster Keaton.
+- `d9s0`（原声明引用；Floyd Mutrux；trace可用时刻=8.0）：Floyd Mutrux (born June 21, 1941) is an American stage and film director, writer, producer, and screenwriter.
+
+### FP020 · W014 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第537行；版本`piper_tts`。
+- 问题：Are Edward F. Cline and Floyd Mutrux both screenwriters?
+- 原始位置：`hotpotqa_5abd848455429924427fd03a_long__fixed_progress__s0`，record_index=1，claim_index=1。
+- 模型正文：Edward F. Cline was a screenwriter, but Floyd Mutrux is a screenwriter too.
+- 模型值：`yes`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d3s0, d3s1, d3s2, d3s3, d3s4, d4s0, d4s1, d6s0, d6s1, d8s0, d8s1, d8s2, d8s3, d8s4, d2s0, d5s0, d5s1, d7s0, d7s1, d7s2, d7s3, d7s4, d9s0, d10s0, d10s1, d10s2, d10s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u1', 'u2', 'u3']`。
+- 建议关系对应：u3：Are Edward F. Cline and Floyd Mutrux both screenwriters?；标准值=yes；别名=[]
+- **逐条分析：与W012相同：正文is a screenwriter too在语义上肯定both，但未字面出现yes。应记录隐式肯定、同次运行no/yes元数据冲突，不能擅自改原值。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L102)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L756)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "whether Edward F. Cline is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "whether Floyd Mutrux is a screenwriter",
+    "expected_answer": "yes",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ],
+      [
+        "d10s0"
+      ],
+      [
+        "d10s0",
+        "d10s2"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "Are Edward F. Cline and Floyd Mutrux both screenwriters?",
+    "expected_answer": "yes",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s0`（原声明引用；American Me；trace可用时刻=8.0）：American Me is a 1992 biographical crime drama film produced and directed by Edward James Olmos, his first film as a director, and written by Floyd Mutrux and Desmond Nakano.
+- `d10s2`（原声明引用；American Me；trace可用时刻=8.0）：Executive producers included record producer Lou Adler, screenwriter Mutrux, and Irwin Young.
+- `d4s0`（原声明引用；Edward F. Cline；trace可用时刻=2.0）：Edward Francis Cline (November 4, 1891 – May 22, 1961) was an American screenwriter, actor, writer and director best known for his work with comedians W. C. Fields and Buster Keaton.
+- `d9s0`（原声明引用；Floyd Mutrux；trace可用时刻=8.0）：Floyd Mutrux (born June 21, 1941) is an American stage and film director, writer, producer, and screenwriter.
+
+### FP021 · W015 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第545行；版本`piper_tts`。
+- 问题：What was the career that Sidney Lumet and Albert Ward share in common?
+- 原始位置：`hotpotqa_5adfed45554299603e4183c5_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：Sidney Lumet and Albert Ward both worked as film directors.
+- 模型值：`film director`；目标controller单元：`answer`；引用：`d1s0, d1s1, d2s0, d2s1, d2s2, d3s0, d3s1, d4s0, d4s1, d4s2, d4s3, d4s4, d5s0, d5s1, d5s2, d5s3, d5s4, d6s0, d6s1, d6s2, d6s3, d6s4, d6s5, d7s0, d7s1, d7s2, d7s3, d7s4, d8s0, d8s1, d8s2, d9s0, d9s1, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u3']`。
+- 建议关系对应：u3：What was the career that Sidney Lumet and Albert Ward share in common?；标准值=screenwriter；别名=['director', 'film director', 'director and screenwriter', 'screenwriter and director']
+- **逐条分析：film director是gold接受别名，正文film directors的复数形式导致定位失败。两份职业证据支持共同导演身份，属于词形问题。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L132)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L844)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "listed occupations of Sidney Lumet",
+    "expected_answer": "director, producer, screenwriter",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "listed occupations of Albert Ward",
+    "expected_answer": "screenwriter, film director",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "aliases": [
+      "director",
+      "film director",
+      "director and screenwriter",
+      "screenwriter and director"
+    ],
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What was the career that Sidney Lumet and Albert Ward share in common?",
+    "expected_answer": "screenwriter",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d2s0`（原声明引用；Sidney Lumet；trace可用时刻=0.0）：Sidney Arthur Lumet ( ; June 25, 1924 – April 9, 2011) was an American director, producer and screenwriter with over 50 films to his credit.
+- `d9s0`（原声明引用；Albert Ward (film director)；trace可用时刻=0.0）：Albert Ward (1870-1956) was a British screenwriter and film director.
+
+### FP022 · W016 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第549行；版本`piper_tts`。
+- 问题：What was the career that Sidney Lumet and Albert Ward share in common?
+- 原始位置：`hotpotqa_5adfed45554299603e4183c5_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Sidney Lumet and Albert Ward both worked as film directors.
+- 模型值：`film director`；目标controller单元：`answer`；引用：`d1s0, d1s1, d2s0, d2s1, d2s2, d4s0, d4s1, d4s2, d4s3, d4s4, d6s0, d6s1, d6s2, d6s3, d6s4, d6s5, d8s0, d8s1, d8s2, d3s0, d3s1, d5s0, d5s1, d5s2, d5s3, d5s4, d7s0, d7s1, d7s2, d7s3, d7s4, d9s0, d9s1, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u3']`。
+- 建议关系对应：u3：What was the career that Sidney Lumet and Albert Ward share in common?；标准值=screenwriter；别名=['director', 'film director', 'director and screenwriter', 'screenwriter and director']
+- **逐条分析：与W015同为director/directors单复数差异；不同引用集合均包含两人的标准职业句，原严格正文规则仍返回pending。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L132)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L845)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "listed occupations of Sidney Lumet",
+    "expected_answer": "director, producer, screenwriter",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "listed occupations of Albert Ward",
+    "expected_answer": "screenwriter, film director",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "aliases": [
+      "director",
+      "film director",
+      "director and screenwriter",
+      "screenwriter and director"
+    ],
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What was the career that Sidney Lumet and Albert Ward share in common?",
+    "expected_answer": "screenwriter",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d2s0`（原声明引用；Sidney Lumet；trace可用时刻=1.0）：Sidney Arthur Lumet ( ; June 25, 1924 – April 9, 2011) was an American director, producer and screenwriter with over 50 films to his credit.
+- `d9s0`（原声明引用；Albert Ward (film director)；trace可用时刻=3.0）：Albert Ward (1870-1956) was a British screenwriter and film director.
+
+### FP023 · W016 · 正文词形、所有格、单位或隐式表达导致漏匹配
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第554行；版本`piper_tts`。
+- 问题：What was the career that Sidney Lumet and Albert Ward share in common?
+- 原始位置：`hotpotqa_5adfed45554299603e4183c5_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Sidney Lumet and Albert Ward both worked as film directors.
+- 模型值：`film director`；目标controller单元：`answer`；引用：`d1s0, d1s1, d2s0, d2s1, d2s2, d4s0, d4s1, d4s2, d4s3, d4s4, d6s0, d6s1, d6s2, d6s3, d6s4, d6s5, d8s0, d8s1, d8s2, d3s0, d3s1, d5s0, d5s1, d5s2, d5s3, d5s4, d7s0, d7s1, d7s2, d7s3, d7s4, d9s0, d9s1, d10s0, d10s1, d10s2`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u3']`。
+- 建议关系对应：u3：What was the career that Sidney Lumet and Albert Ward share in common?；标准值=screenwriter；别名=['director', 'film director', 'director and screenwriter', 'screenwriter and director']
+- **逐条分析：与W015同为director/directors单复数差异；不同引用集合均包含两人的标准职业句，原严格正文规则仍返回pending。**
+- 严格值比较：EM=1.0，F1=1.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L132)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L846)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "listed occupations of Sidney Lumet",
+    "expected_answer": "director, producer, screenwriter",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "listed occupations of Albert Ward",
+    "expected_answer": "screenwriter, film director",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d9s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "aliases": [
+      "director",
+      "film director",
+      "director and screenwriter",
+      "screenwriter and director"
+    ],
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What was the career that Sidney Lumet and Albert Ward share in common?",
+    "expected_answer": "screenwriter",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d2s0`（原声明引用；Sidney Lumet；trace可用时刻=2.0）：Sidney Arthur Lumet ( ; June 25, 1924 – April 9, 2011) was an American director, producer and screenwriter with over 50 films to his credit.
+- `d9s0`（原声明引用；Albert Ward (film director)；trace可用时刻=8.0）：Albert Ward (1870-1956) was a British screenwriter and film director.
+
+### FP024 · W017 · 答案错误／人物、关系或比较方向错误
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第692行；版本`piper_tts`。
+- 问题：Chang Ucchin was born in korea during a time that ended with the conclusion of what? 
+- 原始位置：`hotpotqa_5ac2c3545542990b17b1548b_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Chang Ucchin was born in Korea during a time that ended with the conclusion of Japanese colonial rule.
+- 模型值：`Korea under Japanese rule`；目标controller单元：`answer`；引用：`d1s0, d1s1, d3s0, d3s1, d3s2, d6s0, d6s1, d6s2, d6s3, d6s4, d8s0, d8s1, d8s2, d8s3, d10s0, d10s1, d10s2, d10s3, d2s0, d2s1, d2s2, d2s3, d2s4, d2s5, d2s6, d2s7, d2s8, d2s9, d2s10, d4s0, d4s1, d4s2, d5s0, d5s1, d5s2, d5s3, d7s0, d7s1, d7s2, d7s3, d7s4, d7s5, d7s6, d7s7, d7s8, d7s9, d7s10, d7s11, d7s12, d9s0, d9s1, d9s2, d9s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u2：war whose conclusion ended {u1} in Korea；标准值=World War II；别名=[]
+- **逐条分析：题目最终问结束殖民时期的战争，应答World War II；正文却把结束的对象写成Japanese colonial rule，元数据又是Korea under Japanese rule。既未字面表达原值，也答错了所问事件类型。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L45)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L584)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "historical period in Korea when Chang Ucchin was born",
+    "expected_answer": "Japanese colonial rule",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d10s1"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [
+      "u1"
+    ],
+    "description": "war whose conclusion ended {u1} in Korea",
+    "expected_answer": "World War II",
+    "necessary": true,
+    "support_sets": [
+      [
+        "d5s0"
+      ]
+    ],
+    "unit_id": "u2"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s1`（原声明引用；Chang Ucchin；trace可用时刻=1.0）：Chang was born when Korea was still under Japanese colonial rule.
+- `d5s0`（原声明引用；Korea under Japanese rule；trace可用时刻=3.0）：Korea under Japanese rule began with the end of the short-lived Korean Empire in 1910 and ended at the conclusion of World War II in 1945.
+
+### FP025 · W017 · 答案错误／人物、关系或比较方向错误
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第699行；版本`piper_tts`。
+- 问题：Chang Ucchin was born in korea during a time that ended with the conclusion of what? 
+- 原始位置：`hotpotqa_5ac2c3545542990b17b1548b_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Chang Ucchin was born in Korea during a time that ended with the conclusion of Japanese colonial rule.
+- 模型值：`Korea under Japanese rule`；目标controller单元：`answer`；引用：`d1s0, d1s1, d3s0, d3s1, d3s2, d6s0, d6s1, d6s2, d6s3, d6s4, d8s0, d8s1, d8s2, d8s3, d10s0, d10s1, d10s2, d10s3, d2s0, d2s1, d2s2, d2s3, d2s4, d2s5, d2s6, d2s7, d2s8, d2s9, d2s10, d4s0, d4s1, d4s2, d5s0, d5s1, d5s2, d5s3, d7s0, d7s1, d7s2, d7s3, d7s4, d7s5, d7s6, d7s7, d7s8, d7s9, d7s10, d7s11, d7s12, d9s0, d9s1, d9s2, d9s3`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u2：war whose conclusion ended {u1} in Korea；标准值=World War II；别名=[]
+- **逐条分析：题目最终问结束殖民时期的战争，应答World War II；正文却把结束的对象写成Japanese colonial rule，元数据又是Korea under Japanese rule。既未字面表达原值，也答错了所问事件类型。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L45)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L585)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "historical period in Korea when Chang Ucchin was born",
+    "expected_answer": "Japanese colonial rule",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d10s1"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [
+      "u1"
+    ],
+    "description": "war whose conclusion ended {u1} in Korea",
+    "expected_answer": "World War II",
+    "necessary": true,
+    "support_sets": [
+      [
+        "d5s0"
+      ]
+    ],
+    "unit_id": "u2"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d10s1`（原声明引用；Chang Ucchin；trace可用时刻=2.0）：Chang was born when Korea was still under Japanese colonial rule.
+- `d5s0`（原声明引用；Korea under Japanese rule；trace可用时刻=8.0）：Korea under Japanese rule began with the end of the short-lived Korean Empire in 1910 and ended at the conclusion of World War II in 1945.
+
+### FP026 · W018 · 未筛选候选或给出过多、不受支持的答案
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第894行；版本`piper_tts`。
+- 问题：What type of musician does Beau Bokan and Jason Scheff have in common?
+- 原始位置：`hotpotqa_5ab5e13c5542992aa134a3bf_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：Beau Bokan and Jason Scheff are both bassists and singers.
+- 模型值：`bassist and singer`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d2s0, d2s1, d3s0, d3s1, d3s2, d4s0, d4s1, d4s2, d4s3, d4s4, d4s5, d4s6, d5s0, d5s1, d5s2, d5s3, d6s0, d6s1, d6s2, d7s0, d7s1, d7s2, d8s0, d8s1, d8s2, d8s3, d8s4, d8s5, d8s6, d8s7, d9s0, d9s1, d9s2, d9s3, d9s4, d10s0, d10s1, d10s2, d10s3, d10s4`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What type of musician does Beau Bokan and Jason Scheff have in common?；标准值=singer；别名=[]
+- **逐条分析：bassist and singer在正文为bassists and singers触发词形失败；更关键的是证据只支持两人共同是singer，Beau的给定介绍没有支持bassist。整句扩大了共同职业，不能按普通同义改写全部判对。**
+- 严格值比较：EM=0.0，F1=0.5；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L79)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L685)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "musician roles of Beau Bokan",
+    "expected_answer": "musician, singer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d5s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "musician roles of Jason Scheff",
+    "expected_answer": "bassist, singer, songwriter",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What type of musician does Beau Bokan and Jason Scheff have in common?",
+    "expected_answer": "singer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d2s0`（原声明引用；Jason Scheff；trace可用时刻=0.0）：Jason Randolph Scheff (born April 16, 1962, in San Diego) is an American bassist, singer, and songwriter.
+- `d5s0`（原声明引用；Beau Bokan；trace可用时刻=0.0）：Beau Mark Bokan (born November 30, 1981) is an American musician and singer.
+
+### FP027 · W019 · 名称、别名或答案粒度差异，需语义裁决
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第900行；版本`piper_tts`。
+- 问题：What type of musician does Beau Bokan and Jason Scheff have in common?
+- 原始位置：`hotpotqa_5ab5e13c5542992aa134a3bf_short__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Beau Bokan and Jason Scheff are both vocalists.
+- 模型值：`vocalist`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d4s0, d4s1, d4s2, d4s3, d4s4, d4s5, d4s6, d5s0, d5s1, d5s2, d5s3, d7s0, d7s1, d7s2, d9s0, d9s1, d9s2, d9s3, d9s4, d2s0, d2s1, d3s0, d3s1, d3s2, d6s0, d6s1, d6s2, d8s0, d8s1, d8s2, d8s3, d8s4, d8s5, d8s6, d8s7, d10s0, d10s1, d10s2, d10s3, d10s4`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What type of musician does Beau Bokan and Jason Scheff have in common?；标准值=singer；别名=[]
+- **逐条分析：vocalist在正文为vocalists，且gold共同职业为singer。两份证据支持唱歌身份，vocalist/singer是否作为接受别名需B确认；现有规范既不还原复数也无该别名。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L79)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L686)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "musician roles of Beau Bokan",
+    "expected_answer": "musician, singer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d5s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "musician roles of Jason Scheff",
+    "expected_answer": "bassist, singer, songwriter",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What type of musician does Beau Bokan and Jason Scheff have in common?",
+    "expected_answer": "singer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d2s0`（原声明引用；Jason Scheff；trace可用时刻=3.0）：Jason Randolph Scheff (born April 16, 1962, in San Diego) is an American bassist, singer, and songwriter.
+- `d5s0`（原声明引用；Beau Bokan；trace可用时刻=1.0）：Beau Mark Bokan (born November 30, 1981) is an American musician and singer.
+
+### FP028 · W019 · 名称、别名或答案粒度差异，需语义裁决
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第906行；版本`piper_tts`。
+- 问题：What type of musician does Beau Bokan and Jason Scheff have in common?
+- 原始位置：`hotpotqa_5ab5e13c5542992aa134a3bf_long__fixed_progress__s0`，record_index=1，claim_index=0。
+- 模型正文：Beau Bokan and Jason Scheff are both vocalists.
+- 模型值：`vocalist`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d4s0, d4s1, d4s2, d4s3, d4s4, d4s5, d4s6, d5s0, d5s1, d5s2, d5s3, d7s0, d7s1, d7s2, d9s0, d9s1, d9s2, d9s3, d9s4, d2s0, d2s1, d3s0, d3s1, d3s2, d6s0, d6s1, d6s2, d8s0, d8s1, d8s2, d8s3, d8s4, d8s5, d8s6, d8s7, d10s0, d10s1, d10s2, d10s3, d10s4`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：What type of musician does Beau Bokan and Jason Scheff have in common?；标准值=singer；别名=[]
+- **逐条分析：vocalist在正文为vocalists，且gold共同职业为singer。两份证据支持唱歌身份，vocalist/singer是否作为接受别名需B确认；现有规范既不还原复数也无该别名。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L79)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L687)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "musician roles of Beau Bokan",
+    "expected_answer": "musician, singer",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d5s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "musician roles of Jason Scheff",
+    "expected_answer": "bassist, singer, songwriter",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What type of musician does Beau Bokan and Jason Scheff have in common?",
+    "expected_answer": "singer",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d2s0`（原声明引用；Jason Scheff；trace可用时刻=8.0）：Jason Randolph Scheff (born April 16, 1962, in San Diego) is an American bassist, singer, and songwriter.
+- `d5s0`（原声明引用；Beau Bokan；trace可用时刻=2.0）：Beau Mark Bokan (born November 30, 1981) is an American musician and singer.
+
+### FP029 · W020 · 答案错误／人物、关系或比较方向错误
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第1098行；版本`piper_tts`。
+- 问题：Which film came out first, Outsourced (Film) or The Brave Archer 3?
+- 原始位置：`2wikimultihopqa_be9c294a089b11ebbd78ac1f6bf848b6_immediate__fixed_progress__s0`，record_index=0，claim_index=0。
+- 模型正文：Outsourced came out first.
+- 模型值：`Outsourced (Film)`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d2s0, d2s1, d2s2, d2s3, d3s0, d3s1, d3s2, d4s0, d4s1, d4s2, d4s3, d4s4, d5s0, d5s1, d5s2, d5s3, d5s4, d5s5, d6s0, d7s0, d7s1, d8s0, d9s0, d10s0`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`[]`。
+- 建议关系对应：u3：Which film came out first, Outsourced (Film) or The Brave Archer 3?；标准值=The Brave Archer 3；别名=[]
+- **逐条分析：元数据含影片消歧后缀(Film)，正文只写Outsourced，因此字面定位失败；同时2006年的Outsourced晚于1981年的The Brave Archer 3，最终比较结论确实错误。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch01_05_v1/gold.jsonl#L114)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L340)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "release year of Outsourced (film)",
+    "expected_answer": "2006",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d6s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "release year of The Brave Archer 3",
+    "expected_answer": "1981",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ],
+      [
+        "d1s2"
+      ],
+      [
+        "d2s2"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "Which film came out first, Outsourced (Film) or The Brave Archer 3?",
+    "expected_answer": "The Brave Archer 3",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d1s2`（原声明引用；The Brave Archer 2；trace可用时刻=0.0）：The film is the second part of a trilogy and was preceded by" The Brave Archer"( 1977) and followed by" The Brave Archer 3"( 1981).
+- `d2s2`（原声明引用；The Brave Archer；trace可用时刻=0.0）：The film is the first part of a trilogy and was followed by" The Brave Archer 2"( 1978) and" The Brave Archer 3"( 1981).
+- `d4s0`（原声明引用；The Brave Archer 3；trace可用时刻=0.0）：The Brave Archer 3, also known as Blast of the Iron Palm, is a 1981 Hong Kong film adapted from Louis Cha's novel" The Legend of the Condor Heroes".
+- `d6s0`（原声明引用；Outsourced (film)；trace可用时刻=0.0）：Outsourced is a 2006 American romantic comedy film directed by John Jeffcoat and written by Jeffcoat and George Wing.
+
+### FP030 · W021 · 结构化值与实际表达矛盾或错位
+
+- 来源：`a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl` 第1260行；版本`piper_tts`。
+- 问题：What is older, Downfall or Dark Tower?
+- 原始位置：`hotpotqa_5a7da9ae5542995f4f4022b1_immediate__fixed_progress__s0`，record_index=0，claim_index=1。
+- 模型正文：The Dark Tower series is older than the Dark Tower game.
+- 模型值：`1981`；目标controller单元：`answer`；引用：`d1s0, d1s1, d1s2, d1s3, d1s4, d2s0, d2s1, d2s2, d2s3, d3s0, d3s1, d3s2, d3s3, d3s4, d3s5, d4s0, d5s0, d5s1, d5s2, d5s3, d6s0, d6s1, d6s2, d6s3, d7s0, d7s1, d7s2, d8s0, d8s1, d8s2, d8s3, d8s4, d9s0, d9s1, d9s2, d9s3, d10s0`。
+- 原始pending：`value_not_found_in_claim_text`（按原评分器规则无法在正文定位该值）；候选gold：`['u2']`。
+- 建议关系对应：u3：What is older, Downfall or Dark Tower?；标准值=Downfall；别名=[]
+- **逐条分析：元数据1981未在正文出现；正文转去比较Dark Tower系列和游戏，没有回答Downfall与Dark Tower哪个更早。gold为Downfall(1970早于1981)，存在答非所问及数字元数据错位。**
+- 严格值比较：EM=0.0，F1=0.0；按原规则可定位正文值：否。
+- 所有trace事件可见时，引用能否覆盖标准路径：是；条件诊断：NEEDS_REVIEW / value_not_found_in_claim_text。这不是原时点正式评分。
+- 参照：[gold](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/revisions/batch06_10_v1/gold.jsonl#L26)；[trace](https://github.com/zxx3312/moshi-rag/blob/ea390574eadd301354d5de46f0d28d328cca5bad/b_work/test_set/traces/eval_revised_v1/traces.jsonl#L526)；状态：model_proposed，未人工批准。
+
+模型拆分：
+```json
+[]
+```
+
+标准单元：
+```json
+[
+  {
+    "depends_on": [],
+    "description": "first marketed year of Downfall",
+    "expected_answer": "1970",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d4s0"
+      ]
+    ],
+    "unit_id": "u1"
+  },
+  {
+    "depends_on": [],
+    "description": "game year of Dark Tower",
+    "expected_answer": "1981",
+    "necessary": false,
+    "support_sets": [
+      [
+        "d2s0"
+      ]
+    ],
+    "unit_id": "u2"
+  },
+  {
+    "depends_on": [
+      "u1",
+      "u2"
+    ],
+    "description": "What is older, Downfall or Dark Tower?",
+    "expected_answer": "Downfall",
+    "necessary": true,
+    "support_sets": [
+      []
+    ],
+    "unit_id": "u3"
+  }
+]
+```
+
+证据对照（引用或标准支持证据；不表示全部在原时点可见）：
+
+- `d2s0`（原声明引用；Dark Tower (game)；trace可用时刻=0.0）：Dark Tower is a 1981 electronic board game by Milton Bradley Company, for one to four players.
+- `d4s0`（原声明引用；Downfall (game)；trace可用时刻=0.0）：Downfall is a two-player game for players aged 7 and older, first marketed by the Milton Bradley Company in 1970.

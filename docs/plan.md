@@ -1,5 +1,12 @@
 # 剩余工作计划
 
+## Fixed-Progress pending补齐（2026-11-30）
+
+按用户要求，将最新TTS Fixed-Progress的30条pending加入原报告，涉及11道题。源文件为dbda159501ff90f63980fda02a103f4629425785中的claims/piper_tts/all_pending_claims.jsonl；gold及trace仍用固定B ea390574，不新增模型调用或修改评判规则。
+30条的题目、trace、拆分、正文、答案值、引用、候选gold及pending原因与TTS Wait-All逐条一致，复用既有分析；保留Fixed-Progress自己的run、record／claim索引、发言时间和原始文件行号，新增FP001–FP030及3卷Markdown，不作为新的独立题目。
+方法说明补充固定时间给一次进度提示、检索结束再完整回答的流程；顶部卡片、分类表、筛选、CSV／JSONL、来源及校验同步更新。当前六种方法共789条报告记录、81卷；排除LoRA与Prompt重复版本后，TTS原清单759条全部覆盖，另含旧文字Wait-All30条。
+新增30条原始字段、gold候选及原pending分支复现通过，原759条分析与78卷保持不变，20项页面交互与JavaScript语法检查通过，退出0；分支a-scoring-review-handoff，父提交dbda1595。沿用用户已明确要求上传同一更新报告的授权，同步到交接分支，不推main、不发布完整packet；所有分析仍为model_proposed，人工批准0条。
+
 ## 更新报告GitHub发布（2026-11-30，用户明确授权）
 
 用户明确要求上传更新内容，本轮授权提交报告及相关README、plan记录，并推送origin/a-scoring-review-handoff。发布基点b662fb556ec30ba87463d56bf9c7552b135d6998；fetch后本地与远端无领先或落后，不涉及合并或main推送。

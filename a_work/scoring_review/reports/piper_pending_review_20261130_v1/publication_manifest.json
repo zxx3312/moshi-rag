@@ -1,8 +1,8 @@
 {
   "date": "2026-11-30",
   "preparation_status": "user_authorized_github_publication",
-  "claims": 759,
-  "markdown_parts": 78,
+  "claims": 789,
+  "markdown_parts": 81,
   "by_method": {
     "LoRA": {
       "claims": 310,
@@ -35,6 +35,21 @@
         "wrong_answer": 6,
         "overinclusive_answer": 2,
         "alias_or_granularity": 4
+      }
+    },
+    "Fixed-Progress": {
+      "claims": 30,
+      "unique_questions": 11,
+      "analysis_categories": {
+        "text_normalization": 18,
+        "incomplete_answer": 2,
+        "metadata_text_conflict": 4,
+        "wrong_answer": 3,
+        "overinclusive_answer": 1,
+        "alias_or_granularity": 2
+      },
+      "original_reason_counts": {
+        "value_not_found_in_claim_text": 30
       }
     },
     "First-Evidence": {
@@ -100,7 +115,7 @@
   "published_file_sha256": {
     ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
     ".gitignore": "d3b5d4c0ad203fc0cbe5832769a0b73b13c6db22da5894e4f0405a2f11107f0d",
-    "methods_analysis.md": "1e7e814203e7d0434ebcc043278939b390e053ead5f9b6fc5c33da18d9a64a5d",
+    "methods_analysis.md": "262373e82fdefdff5b28fc3e2726ca23a999907f6c0e65a7b3dbc008bd1cf2df",
     "parts/01_L001-L010.md": "81dd4b5e42a6dffb75ddd8d5c85b19717e7375dedad9eaddc401dc89b152bce0",
     "parts/02_L011-L020.md": "4c3c0f315beb519f376bfec17877ef8a3e798d8ad1adfe6d0be324b7e84f26c8",
     "parts/03_L021-L030.md": "3e4b362cf61df5a553e1d1f92ca6f454c98bb4a48e99b0ea065b850a09f41025",
@@ -179,17 +194,61 @@
     "parts/76_P301-P310.md": "58776ad2dd4ec5fc1ea61f13fef71c8019edb020329480455106b720280a9af9",
     "parts/77_P311-P320.md": "38955fdf60e3ba1365454f3361c1ac4d5cc35d88adfe4107169cc181bd1f479f",
     "parts/78_P321-P326.md": "617789d692683f5817f31a3b7f5295898a0744ac7b5a5cc592fac1ff5f599751",
-    "per_claim_review.csv": "b352a578e86f9e546967651e960822f6bac2fbefa5c5564cc3a01d3da56041fb",
-    "per_claim_review.jsonl": "209e1232d2666d2974de0ecbc540dcb9d7643666319127422db834b7e40ea075",
-    "provenance.json": "b963c747dc29b499751ef53623bf02e1030224716b9f621ce7431bd8f0d9631a",
-    "README.md": "7928932b0844630b6eb2e84cc641f2af1e534bc3c2d0b46dee0aae738f6dfc55",
-    "report.html": "1a8be20f2eb2f6022fc6d47a61e116cb330c8733c2f5e7aff2bc12e9711a020b",
-    "report.md": "f301672e467e85762c075bada81ba1cf496af00e8b806f54c99f2457197396fd",
-    "summary.json": "8bdfc0ccdb69d595d009719b617493e6c45eef04d8417d7f66f4e6912943e4c0",
-    "validation.json": "5736c3c8429b7b8504fbf11f2af793ca55663831d9d5fb0ef85ac07a24ce9a56"
+    "parts/79_FP001-FP010.md": "55d3711d4f5cedeeac94165fa4226af4cd9354c60a3530ec6f26e212caf21db9",
+    "parts/80_FP011-FP020.md": "d14c9cd450f47ec08ee1ab34e17385920e08c02e2c3f590718404436a18c4d25",
+    "parts/81_FP021-FP030.md": "5f5dbc498b9e19726a30e3a658c3c02a65cf6aa35c459f11179f0efeef7bf842",
+    "per_claim_review.csv": "d6f8c948d5a5d9d987ddec33b02afd03bff76f1f8bf8dd14af4630fc9b4389d1",
+    "per_claim_review.jsonl": "8cf9b9009896e10173cbf1f252121038d4052dda7ede8b8c50a19b488a036b51",
+    "provenance.json": "dfa10bfe2b51f9b10fd1e94a4c0c4ee1594f8bf94055d9bafebf6c0a3815349c",
+    "README.md": "fed3f23ac82b311021fa1c350b03001cf8777897f99e44f781657e7233f198a9",
+    "report.html": "c681b172d731d538872245b48dacb9a5ee377f80c440df0384e12eba5f87cd95",
+    "report.md": "8ed09198dee3081634d438b68010e0de7b4e5b1b9bce1c4793d769e8ca740df5",
+    "summary.json": "c9ee28e7db6a1cd2f06817ec51b1cec1ea0a4ef3bcb220cdf0609f1ffd6143bc",
+    "validation.json": "d852b0080a3da7b2c7fe82e3e71d7eed4e8234ad4423e82167cab3e79f927003"
   },
   "authorization": "User explicitly requested uploading the updated report to GitHub in this turn.",
   "branch": "a-scoring-review-handoff",
-  "publication_base_commit": "b662fb556ec30ba87463d56bf9c7552b135d6998",
-  "publication_scope": "Updated review report, per-claim comparisons, method explanations, provenance and validation; no separate complete gold/trace/log packet."
+  "publication_base_commit": "dbda159501ff90f63980fda02a103f4629425785",
+  "publication_scope": "Updated review report, per-claim comparisons, method explanations, provenance and validation; no separate complete gold/trace/log packet.",
+  "fixed_progress_extension": {
+    "source_file": "a_work/scoring_review/claims/piper_tts/all_pending_claims.jsonl",
+    "source_commit": "dbda159501ff90f63980fda02a103f4629425785",
+    "source_git_blob_sha256": "097e7ba53f5a2dd4cd4cdf56a12e02bda511da205e911b0b1ad763a558da1de4",
+    "claims": 30,
+    "exact_semantic_reuse_count": 30,
+    "analysis_reused_from_review_ids": [
+      "WT001",
+      "WT002",
+      "WT003",
+      "WT004",
+      "WT005",
+      "WT006",
+      "WT007",
+      "WT008",
+      "WT009",
+      "WT010",
+      "WT011",
+      "WT012",
+      "WT013",
+      "WT014",
+      "WT015",
+      "WT016",
+      "WT017",
+      "WT018",
+      "WT019",
+      "WT020",
+      "WT021",
+      "WT022",
+      "WT023",
+      "WT024",
+      "WT025",
+      "WT026",
+      "WT027",
+      "WT028",
+      "WT029",
+      "WT030"
+    ],
+    "own_record_fields_and_times_preserved": true,
+    "original_decision_snapshots_available": false
+  }
 }

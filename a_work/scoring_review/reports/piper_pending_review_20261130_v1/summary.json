@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
-  "scope": "LoRA + Wait-All + First-Evidence + Time-Only + Prompt",
-  "total_claims": 759,
+  "scope": "LoRA + Wait-All + Fixed-Progress + First-Evidence + Time-Only + Prompt",
+  "total_claims": 789,
   "lora_claims": 310,
   "wait_all_claims": 60,
   "unique_questions_all": 163,
@@ -14,7 +14,7 @@
     "claim_mapping_required": 546,
     "ambiguous_gold_value": 78,
     "missing_claim_value": 12,
-    "value_not_found_in_claim_text": 123
+    "value_not_found_in_claim_text": 153
   },
   "lora_analysis_categories": {
     "wrong_answer": 100,
@@ -144,17 +144,32 @@
         "ambiguous_gold_value": 40,
         "missing_claim_value": 7
       }
+    },
+    "fixed_progress/piper_tts": {
+      "claims": 30,
+      "unique_questions": 11,
+      "analysis_categories": {
+        "text_normalization": 18,
+        "incomplete_answer": 2,
+        "metadata_text_conflict": 4,
+        "wrong_answer": 3,
+        "overinclusive_answer": 1,
+        "alias_or_granularity": 2
+      },
+      "original_reason_counts": {
+        "value_not_found_in_claim_text": 30
+      }
     }
   },
   "review_status": "model_proposed",
   "human_approvals": 0,
   "official_scores_modified": false,
   "verification": {
-    "claims_covered": 759,
+    "claims_covered": 789,
     "group_decisions_covered": 388,
-    "unique_record_keys": 759,
-    "pinned_gold_candidate_lists_reproduced": 759,
-    "original_pending_branches_reproduced": 759,
+    "unique_record_keys": 789,
+    "pinned_gold_candidate_lists_reproduced": 789,
+    "original_pending_branches_reproduced": 789,
     "original_claims_retained": true,
     "exact_frozen_input_hashes_verified_against_packet": false,
     "original_decision_snapshots_available": false,
@@ -181,7 +196,7 @@
     "structured_value_missing": "结构化值缺失，但正文已给出答案"
   },
   "analysis_group_entries": 388,
-  "extension_claims": 389,
+  "extension_claims": 419,
   "extension_semantic_groups": 211,
   "extension_new_analysis_groups": 144,
   "extension_exact_reused_groups": 67,
@@ -252,6 +267,21 @@
         "alias_or_granularity": 4
       }
     },
+    "Fixed-Progress": {
+      "claims": 30,
+      "unique_questions": 11,
+      "analysis_categories": {
+        "text_normalization": 18,
+        "incomplete_answer": 2,
+        "metadata_text_conflict": 4,
+        "wrong_answer": 3,
+        "overinclusive_answer": 1,
+        "alias_or_granularity": 2
+      },
+      "original_reason_counts": {
+        "value_not_found_in_claim_text": 30
+      }
+    },
     "First-Evidence": {
       "claims": 32,
       "unique_questions": 14,
@@ -299,5 +329,10 @@
         "missing_value": 1
       }
     }
+  },
+  "fixed_progress_reuse": {
+    "same_semantic_content_as_tts_wait_all": 30,
+    "new_independent_questions": 0,
+    "different_run_ids_and_timing_preserved": true
   }
 }
