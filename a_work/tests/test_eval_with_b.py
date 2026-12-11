@@ -19,10 +19,10 @@ from turntaking.replay import replay, units_without_gold, write_jsonl
 class EvaluatorWrapperTest(unittest.TestCase):
     def test_reviews_are_separate_and_invalid_logs_fail(self):
         repo = A_WORK.parent
-        ref = subprocess.run(["git", "rev-parse", "--verify", "origin/b-data-eval"], cwd=repo,
+        ref = subprocess.run(["git", "rev-parse", "--verify", "ea390574eadd301354d5de46f0d28d328cca5bad"], cwd=repo,
                              capture_output=True, text=True)
         if ref.returncode:
-            self.skipTest("B evaluator branch is not available locally")
+            self.skipTest("Frozen B evaluator commit is not available locally")
         trace = {"schema_version": "1.0", "data_version": "test", "sample_id": "s", "trace_id": "s_long",
                  "question": "Who leads Alpha?", "time_origin": "question_end", "clock": "simulated",
                  "trace_type": "controlled_mock", "retrieval_complete_time_s": 2.0,

@@ -67,8 +67,8 @@ t4/
 Open `t4/colab_runner.ipynb` in Colab (File → Upload notebook, or open it from GitHub), select a T4
 runtime, and run the cells in order. Outline:
 
-1. `git clone --branch exp/async-retrieval-latency <your fork>` → `/content/moshi-rag`.
-   The branch must be pushed first. For a private fork, put a GitHub token in the URL.
+1. `git clone --branch main <your fork>` → `/content/moshi-rag`.
+   For a private fork, authenticate through the notebook environment before cloning.
 2. `pip install -r experiments/async_retrieval_latency/t4/requirements-colab.txt`
 3. `huggingface_hub.login()` with a read token that has access to `meta-llama/Llama-3.2-3B-Instruct`
    (only its ~9 MB tokenizer is downloaded, and only by the precompute step).
@@ -147,3 +147,11 @@ It does not emulate the T4's speed or its lack of bf16.
 | resume bookkeeping, NullSTT | `tests/test_runner_offline.py` | pass |
 | dry run, syntax, notebook JSON | login node | pass |
 | **anything on a real GPU** (T4 or A100): memory, speed, bitsandbytes on sm_75, the real 7B model, the real ARC encoder precompute, CUDA graphs with int8 | — | **not run** |
+
+## Historical pilot archive
+
+The original October 6 Colab outputs and saved notebook copies are retained
+locally under `../results/colab_2026-10-06/`, outside the tracked source tree.
+`log_analysis.md` is the original pilot analysis. The active notebook remains
+`colab_runner.ipynb`; archived notebooks are historical run artifacts.
+The original tracked archive is recoverable from commit `c19bc5a`.

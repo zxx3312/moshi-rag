@@ -6,7 +6,7 @@ For every question in gold_sft.jsonl:
    at i seconds). Events use the same d<N>s<M> IDs and fields as b_work/step3/build_traces.py. These
    schedules are a training augmentation, never used for latency results.
 2. Snapshots: after each arrival, every event that has arrived is visible.
-3. Input: A's judge_messages() and JUDGE_SCHEMA, read from --a-ref (default origin/a-prompt-judge) with
+3. Input: A's judge_messages() and JUDGE_SCHEMA, read from --a-ref (default 806e41013f17f2fe59ce27c1d989dfc9cf9c49e9) with
    git, applied to the gold unit descriptions and depends_on without answers, as in A's eval_judge.py.
 4. Target: computed from gold. A unit is SUPPORTED when a support set is visible and all its
    dependencies are SUPPORTED, citing that set ([[]] cites the dependencies' evidence); otherwise when a
@@ -226,7 +226,7 @@ def main():
     parser.add_argument("--gold", type=Path, default=HERE / "gold_sft.jsonl")
     parser.add_argument("--step2", type=Path, default=HERE.parent / "step2" / "prepared")
     parser.add_argument("--out", type=Path, default=HERE / "sft")
-    parser.add_argument("--a-ref", default="origin/a-prompt-judge", help="git ref that holds A's a_work/turntaking")
+    parser.add_argument("--a-ref", default="806e41013f17f2fe59ce27c1d989dfc9cf9c49e9", help="git ref that holds A's a_work/turntaking")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--orders", type=int, default=3, help="random document orders per question")
     parser.add_argument("--max-unchanged", type=int, default=2)

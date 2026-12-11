@@ -1,81 +1,44 @@
-# Main Evaluation Test Set
+# Final evaluation data
 
-## Completed
+This directory preserves the original draft batches and the separately revised
+300-question evaluation set. Reserved questions, gold, traces, and reviews are
+for final evaluation and reproducibility; they are excluded from development,
+training, prompt tuning, and model selection.
 
-- Saves 300 draft gold records in ten batches of 30 questions.
-- Keeps the reserved question IDs, source answers, and source text from Step2.
-- Each batch has editable annotations, draft gold, checks, and a review copy.
-- Review copies include the support quotes and all source context.
-- Uses the Step3 formatter to show aliases, special flags, and support sets.
-- Gold draft checks are in [validation_report.json](validation_report.json).
-- Revised Q1–Q150 data is in [batch01_05_v1](revisions/batch01_05_v1/README.md):
-  150 paired samples and 453 gold units, built by the original Step3 script.
-- The separate [batch06_10_v1](revisions/batch06_10_v1/README.md) revision holds
-  Q151–Q300. Keep each revision's samples and gold paired.
-- Saves [900 full-context traces](traces/eval_revised_v1/README.md) for these
-  300 revised questions. Each question has three provisional delay schedules.
-- Trace checks agree with A's Oracle and B's evaluator at 2,100 snapshots.
+## Versions and dependencies
 
-| Batch | Questions | Source | Review |
-|---|---|---|---|
-| 01 | Q001–Q030 | 2Wiki | [Review](batches/batch_01/review.md) |
-| 02 | Q031–Q060 | 2Wiki | [Review](batches/batch_02/review.md) |
-| 03 | Q061–Q090 | 2Wiki | [Review](batches/batch_03/review.md) |
-| 04 | Q091–Q120 | 2Wiki | [Review](batches/batch_04/review.md) |
-| 05 | Q121–Q150 | 2Wiki | [Review](batches/batch_05/review.md) |
-| 06 | Q151–Q180 | HotpotQA | [Review](batches/batch_06/review.md) |
-| 07 | Q181–Q210 | HotpotQA | [Review](batches/batch_07/review.md) |
-| 08 | Q211–Q240 | HotpotQA | [Review](batches/batch_08/review.md) |
-| 09 | Q241–Q270 | HotpotQA | [Review](batches/batch_09/review.md) |
-| 10 | Q271–Q300 | HotpotQA | [Review](batches/batch_10/review.md) |
+| Location | Role |
+| --- | --- |
+| `batches/batch_01/` through `batch_10/` | Original draft annotations, gold, checks, and review records |
+| `revisions/batch01_05_v1/` | Revised Q001-Q150 paired samples and gold |
+| `revisions/batch06_10_v1/` | Revised Q151-Q300 paired samples and gold |
+| `traces/eval_revised_v1/` | Full-context traces built from the two paired revisions |
+| `validation_report.json` | Checks for the original draft batches |
 
-## Rules
+The main replay experiment freezes the revised inputs at B commit
+`ea390574eadd301354d5de46f0d28d328cca5bad`: 300 questions, 817 gold units,
+and 900 traces across three schedules. `immediate` exposes all evidence at
+0 seconds; `short` uses 1 and 3 seconds; `long` uses 2 and 8 seconds. These are
+simulated availability times, not measured retrieval or speech latencies.
+The historical revision notes retain the status recorded when each was written.
 
-- The original 300 annotations remain drafts. Revised data has its own files.
-- Edit the annotations for the version you intend to use.
-- Keep each unit's value, dependencies, and support sets clear.
-- Evidence IDs use the source document position and sentence index: `d1s0`.
-- Empty `support_sets: []` marks support that still needs review. It does not
-  establish an answer or a negative fact.
-- A question premise may use `by_presupposition: true`. Separate premise paths
-  go in `presupposition_sets`, with real evidence IDs. Normal paths still use
-  `support_sets` and require all dependencies.
-- Use the paired revision inputs for the generated traces. The original draft
-  gold files in `batches/` are not the inputs to these traces.
-- Reuse [Step3's trace script](../step3/build_traces.py).
-- Traces must include every context sentence. Use the supporting facts and gold
-  support to arrange whole documents into arrival batches, as Step3 does.
-- Gold answers and both support fields stay outside public trace records.
-- Keep trace reviews and check reports outside ordinary model input.
-- Mock traces use set arrival times. The final experiment delays still need agreement.
-- Keep all test questions out of training, prompt tuning, and model selection.
+Use each revision's samples and gold together. The original draft gold in
+`batches/` must not replace revised gold for the revised traces. Keep original
+annotation notes, review copies, checks, and source hashes unchanged.
 
-To rebuild a review from its saved gold, run this from the repository root:
+## Builders and scoring
 
-```bash
-python3 b_work/step3/build_gold.py \
-  --samples b_work/step2/prepared/samples_eval_reserved.jsonl \
-  --annotations b_work/test_set/batches/batch_01/annotations.json \
-  --review-from-gold b_work/test_set/batches/batch_01/gold.jsonl \
-  --review b_work/test_set/batches/batch_01/review.md
-```
+[Step 3](../step3/README.md) documents gold and trace construction. Evidence IDs
+retain source document and sentence positions, such as `d1s0`. Public traces
+exclude gold answers and support sets. The [reference evaluator](../eval/README.md)
+uses gold separately, checks visibility, and distinguishes unknown unit mappings
+from supported or unsupported claims.
 
-For another batch, replace `batch_01` in the three paths. This mode writes only
-the review. The saved gold units must match the annotations. Notes may change.
+The main runner in `a_work/main_experiments.py` exports fixed inputs from the
+historical commit. The separate `eval gpt900/run.py` entry requires explicit
+`--final-run` acknowledgment. Neither workflow should be invoked during ordinary
+repository checks. Fictional unit tests are sufficient for maintenance validation.
 
-## Next steps
-
-- Review each batch's units, support sets, and notes.
-- Resolve source issues and confirm the accepted gold answers.
-- After review, update gold outputs and review copies using the Step3 scripts.
-- Review the generated trace batches and support times.
-- Agree on final paired inputs and delays. Rebuild traces after accepted changes.
-- Use A's runner for policy and model runs after the inputs are fixed.
-
-## Needs review
-
-- Final selection of paired revision files for the main experiment.
-- In the original drafts, 82 questions have review flags and 52 lack complete
-  accepted gold support even with all source context.
-- Source entity links, weak supporting facts, missing support, and question premises.
-- The generated traces use provisional delays. Confirm them before main experiments.
+See the [experiment specification](../../docs/experiment_spec.md) for policy
+comparisons, scoring modes, effective denominators, and limitations. No data were
+regenerated as part of repository organization.

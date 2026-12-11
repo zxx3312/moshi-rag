@@ -1,9 +1,9 @@
 """Score a replay run with B's evaluator, next to A's own self-check.
 
-    python3 a_work/eval_with_b.py a_work/results/replay/RUN [--ref origin/b-data-eval]
+    python3 a_work/eval_with_b.py a_work/results/replay/RUN [--ref ea390574eadd301354d5de46f0d28d328cca5bad]
 
-B's evaluator lives on B's branch, so it is unpacked from that git ref into a temporary folder and run from
-there; nothing is copied into this branch. Writes RUN/b_eval/ (B's own reports) and RUN/b_eval/both.md.
+B's evaluator is unpacked from a frozen Git commit into a temporary folder and run there.
+The default is the original integrated evaluator version, independent of deleted branch names. Writes RUN/b_eval/ (B's own reports) and RUN/b_eval/both.md.
 Use --reviews FILE --out DIR to score assisted/reviewed mappings separately from the original evaluation.
 
 Policies that use gold unit ids (`+oracle`, and a judge on gold units) are passed as aligned. The rest map
@@ -82,7 +82,7 @@ def table(run: Path, out: Path) -> str:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run", type=Path)
-    ap.add_argument("--ref", default="origin/b-data-eval", help="Git ref that holds b_work/eval.")
+    ap.add_argument("--ref", default="ea390574eadd301354d5de46f0d28d328cca5bad", help="Git ref that holds b_work/eval.")
     ap.add_argument("--reviews", type=Path, help="B-compatible claim-to-gold mappings; does not override values or support.")
     ap.add_argument("--out", type=Path, help="Output directory; required with --reviews to preserve the original evaluation.")
     ap.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1],

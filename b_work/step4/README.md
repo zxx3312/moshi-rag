@@ -1,6 +1,6 @@
 # Step 4 — Judge SFT Data (300 Training Questions)
 
-Plan and open decisions: `sft_plan.md`. Rules: `b_work/step1/schema.md` v1.3 Section 4, `b_work/step1/labeling_guide.md` v1.2 Section 1.1, and A's `a_work/unit_schema.md` 5.5–5.6 (branch `a-prompt-judge`).
+Rules: [schema](../step1/schema.md), [labeling guide](../step1/labeling_guide.md), and the [experiment specification](../../docs/experiment_spec.md). The original SFT builder is pinned to A commit `806e41013f17f2fe59ce27c1d989dfc9cf9c49e9`, the commit recorded in `sft/sft_stats.json`.
 
 Status: **human review is complete.** After replacing 31 disputed questions, the annotation pool has 300 `reviewed` records and 41 `reject` records. The selected gold contains all 300 reviewed questions (153 2Wiki / 147 Hotpot; 243 train / 57 dev). `sft-v0` remains the data-version identifier and no longer denotes draft review status.
 
@@ -40,7 +40,7 @@ python3 b_work/step4/make_batches.py
 # 3. Gold, after annotating the worksheets
 python3 b_work/step4/build_gold_sft.py --annotations b_work/step4/drafts/annotations_batch_*.json
 
-# 4. SFT examples (reads A's judge code from origin/a-prompt-judge; run `git fetch` first)
+# 4. SFT examples (uses the original immutable A source commit)
 python3 b_work/step4/build_sft.py
 ```
 
@@ -67,3 +67,20 @@ Schema v1.3 standardizes the gold-side `by_presupposition` flag. The SFT builder
 - **No `CONTRADICTED` targets.** Questions with conflicting evidence are rejected.
 - **Gold descriptions, not decomposer units.** Runtime units come from A's decomposer and may be worded differently.
 - **All selected questions are reachable.** Every necessary unit in the current Gold becomes supported when all evidence is visible; the builder validates this count on every rebuild.
+
+## Review and training cautions
+
+Check unit structure, answer-free descriptions, normalized answers and aliases,
+explicit citation support, alternative evidence, allowed presupposition/omission
+rules, and snapshot labels. `sample_review.py` generates an English checklist
+from the saved annotations without changing them. Keep original review notes
+and annotation decisions intact. The earlier plan proposed an independent
+30-question double review; a completed agreement result is not established here.
+
+Few-shot replies are present in the original chat examples. Training code must
+handle which assistant turns receive loss; do not infer that every saved
+assistant message is a separate labeled snapshot. The reported adapter used
+1,981 training snapshots after the documented ten-example exclusion, and 486
+dev snapshots. See the experiment specification for that training configuration.
+The optional reviewed-decomposer data on `b-trainset-a-tokenizer` is a separate
+version and was not substituted into the original experiment.

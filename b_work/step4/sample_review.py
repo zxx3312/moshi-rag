@@ -19,17 +19,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_gold_sft import supported_when_all_visible  # noqa: E402
 
-# Note wording that asks a reviewer to decide something (sft_issues_zh.md, Appendix A).
+# Note wording that asks a reviewer to decide something (the review checklist in README.md).
 REVIEW_NOTE = re.compile(r"review|flag for|borderline|open point|caveat|unclear|weakest|may prefer|mismatch|may decide",
                          re.IGNORECASE)
 CHECKLIST = [
-    "结构：按题型拆分正确（每跳一个 unit；比较题有事实 unit 和结论 unit），depends_on 正确",
-    "描述：只凭问题就能写出，不泄露答案（桥接实体用 {u1} 代替）",
-    "答案：expected_answer 写法规范，源答案的原样写法和其他变体在 aliases 里",
-    "证据：每个引用句都明确写出了这个值（不靠推断、不是推测语气）",
-    "备选证据：10 篇文档（包括干扰文档）里没有漏掉其他明确写出同一值的句子",
-    "例外规则：by_omission / presupposition_sets 只用在规则允许的情况",
-    "SFT 标签：下方每个快照的 SUPPORTED / UNRESOLVED 与证据到达情况一致",
+    "Structure: one unit per hop, fact and conclusion units for comparisons, and correct depends_on links",
+    "Descriptions: derive from the question without answers; use {u1} for bridge entities",
+    "Answers: normalize expected_answer; include original forms and variants in aliases",
+    "Evidence: each citation explicitly states the value, without inference or speculation",
+    "Alternative evidence: check all ten documents, including distractors, for other explicit support",
+    "Exceptions: use by_omission and presupposition_sets only where the rules permit",
+    "SFT labels: SUPPORTED and UNRESOLVED must match evidence visible at each snapshot",
 ]
 
 
@@ -74,46 +74,46 @@ def choose(golds, samples, count, split, seed):
 
 def section(number, gold, sample, annotation, examples, reason=None):
     cited = set()
-    lines = ["## 第 " + str(number) + " 题：`" + gold["sample_id"] + "`", "",
-             "- 数据集 / 题型：" + sample["dataset"] + " / " + sample["type"] + "（unit 构造类型 " + gold["question_type"] + "）",
-             "- 划分：" + sample["project_split"] + "；特殊情况：" + ("、".join(flags(gold)) or "无"),
-             "- 问题：" + sample["question"], "- 源答案：" + sample["answer"], ""]
+    lines = ["## Question " + str(number) + ": `" + gold["sample_id"] + "`", "",
+             "- Dataset / type: " + sample["dataset"] + " / " + sample["type"] + "(unit construction type " + gold["question_type"] + ")",
+             "- Split: " + sample["project_split"] + "; special cases: " + (", ".join(flags(gold)) or "none"),
+             "- Question: " + sample["question"], "- Source answer: " + sample["answer"], ""]
     review_notes = [note for note in annotation.get("notes", []) if REVIEW_NOTE.search(note)]
     if reason or review_notes:
-        lines += ["### 复核原因", ""] + (["**" + reason + "**", ""] if reason else [])
+        lines += ["### Reasons for review", ""] + (["**" + reason + "**", ""] if reason else [])
         lines += ["> " + note for note in review_notes] + [""]
     lines += ["### Gold units", "",
-             "| unit | 描述 | necessary | 答案（别名） | 依赖 |", "|---|---|---|---|---|"]
+             "| unit | description | necessary | answer (aliases) | dependencies |", "|---|---|---|---|---|"]
     for unit in gold["units"]:
-        answer = unit["expected_answer"] + (" （" + "; ".join(unit["aliases"]) + "）" if unit.get("aliases") else "")
+        answer = unit["expected_answer"] + (" (" + "; ".join(unit["aliases"]) + ")" if unit.get("aliases") else "")
         answer += " **[by_omission]**" if unit.get("by_omission") else ""
         lines.append("| " + unit["unit_id"] + " | " + unit["description"] + " | " + str(unit["necessary"]).lower()
                      + " | " + answer + " | " + (", ".join(unit["depends_on"]) or "—") + " |")
     lines.append("")
     for unit in gold["units"]:
-        lines.append("**" + unit["unit_id"] + " 证据**")
+        lines.append("**" + unit["unit_id"] + " evidence**")
         if unit["support_sets"] == [[]]:
-            lines.append("- `[[]]`：结论由依赖 unit 推出")
+            lines.append("- `[[]]`: conclusion follows from dependency units")
         elif not unit["support_sets"]:
-            lines.append("- `[]`：原文没有明确陈述")
+            lines.append("- `[]`: no explicit statement in the source")
         for kind, sets in [("support", unit["support_sets"]), ("presupposition", unit.get("presupposition_sets", []))]:
             for index, inner in enumerate(s for s in sets if s):
-                lines.append("- " + kind + " 第 " + str(index + 1) + " 组：")
+                lines.append("- " + kind + " set " + str(index + 1) + ":")
                 for evidence_id in inner:
                     cited.add(evidence_id)
                     title, text = evidence_text(sample, evidence_id)
                     lines.append("  - `" + evidence_id + "` (" + title + ") " + text)
         lines.append("")
-    lines += ["**起草备注**", ""] + ["- " + note for note in annotation.get("notes", [])] + [""]
-    lines += ["### 全部文档（`*` = gold 引用的句子）", ""]
+    lines += ["**Annotation notes**", ""] + ["- " + note for note in annotation.get("notes", [])] + [""]
+    lines += ["### All documents (`*` = sentence cited by gold)", ""]
     for document, (title, sentences) in enumerate(sample["context"], start=1):
-        lines.append("**d" + str(document) + "：" + title + "**")
+        lines.append("**d" + str(document) + ": " + title + "**")
         for index, text in enumerate(sentences):
             evidence_id = "d" + str(document) + "s" + str(index)
             lines.append("- " + ("*" if evidence_id in cited else "") + "`" + evidence_id + "` " + text.strip())
         lines.append("")
-    lines += ["### 由这道题生成的 SFT 样本（" + str(len(examples)) + " 条）", "",
-              "| 时刻 | 已到达的文档（按顺序） | 各 unit 标签（取值 / 引用） |", "|---|---|---|"]
+    lines += ["### SFT examples generated from this question (" + str(len(examples)) + " examples)", "",
+              "| time | arrived documents (in order) | unit labels (value / citations) |", "|---|---|---|"]
     for example in sorted(examples, key=lambda e: (e["metadata"]["trace_id"], e["metadata"]["time_s"])):
         reply = json.loads(example["messages"][-1]["content"])["units"]
         labels = "; ".join(u["unit_id"] + " " + ("✅ " + str(u["value"]) + " ← " + ",".join(u["citations"])
@@ -121,8 +121,8 @@ def section(number, gold, sample, annotation, examples, reason=None):
                                                  if u["label"] == "SUPPORTED" else "—") for u in reply)
         lines.append("| " + example["metadata"]["trace_id"].rsplit("_", 1)[1] + " t=" + str(int(example["metadata"]["time_s"]))
                      + " | " + ", ".join("d" + str(n) for n in example["metadata"]["document_order"]) + " | " + labels + " |")
-    lines += ["", "### 复核清单", ""] + ["- [ ] " + item for item in CHECKLIST]
-    lines += ["", "复核结论（通过 / 修改 / 退回）：", "", "问题记录：", "", "---", ""]
+    lines += ["", "### Review checklist", ""] + ["- [ ] " + item for item in CHECKLIST]
+    lines += ["", "Review outcome (accept / revise / reject): ", "", "Issues: ", "", "---", ""]
     return lines
 
 
@@ -156,19 +156,19 @@ def main():
     if args.flagged:
         chosen = sorted((g for g in golds if any(REVIEW_NOTE.search(n) for n in annotations[g["sample_id"]].get("notes", []))),
                         key=lambda g: (reasons.get(g["sample_id"], "~"), g["sample_id"]))
-        title = "# 待复核题目（" + str(len(chosen)) + " 题，train 和 dev）"
-        intro = ("由 `sample_review.py --flagged` 生成：起草备注中要求复核的全部题目"
-                 "（匹配 review、flag for、borderline、open point、caveat 等措辞），按复核原因分组排列。")
+        title = "# Questions requiring review (" + str(len(chosen)) + " questions, train and dev)"
+        intro = ("Generated by `sample_review.py --flagged`: all questions whose annotation notes request review"
+                 " (matching review, flag for, borderline, open point, or caveat), grouped by review reason.")
     else:
         chosen = choose(golds, samples, args.count, args.split, args.seed)
-        title = "# SFT 抽样复核表（" + args.split + "，" + str(len(chosen)) + " 题）"
-        intro = ("由 `sample_review.py --split " + args.split + " --count " + str(args.count) + " --seed " + str(args.seed)
-                 + "` 生成。前几题按特殊情况（presupposition、by_omission、unreachable）各抽一题，其余按数据集 × 题型轮流抽取。")
-    lines = [title, "", intro, "", "| # | sample_id | 数据集 / 题型 | 划分 | 特殊情况 | 复核原因 |", "|---|---|---|---|---|---|"]
+        title = "# SFT sample review (" + args.split + ", " + str(len(chosen)) + " questions)"
+        intro = ("Generated by `sample_review.py --split " + args.split + " --count " + str(args.count) + " --seed " + str(args.seed)
+                 + "`; one question per special case (presupposition, by_omission, unreachable), then round-robin by dataset and type.")
+    lines = [title, "", intro, "", "| # | sample_id | Dataset / type | Split | special cases | Reasons for review |", "|---|---|---|---|---|---|"]
     for number, gold in enumerate(chosen, start=1):
         sample = samples[gold["sample_id"]]
         lines.append("| " + str(number) + " | `" + gold["sample_id"] + "` | " + sample["dataset"] + " / " + sample["type"]
-                     + " | " + sample["project_split"] + " | " + ("、".join(flags(gold)) or "—")
+                     + " | " + sample["project_split"] + " | " + (", ".join(flags(gold)) or "—")
                      + " | " + reasons.get(gold["sample_id"], "—") + " |")
     lines += ["", "---", ""]
     for number, gold in enumerate(chosen, start=1):

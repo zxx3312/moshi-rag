@@ -343,7 +343,7 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("--name", required=True)
     p.add_argument("--dataset", choices=["eval-revised-v1", "debug"], default="eval-revised-v1")
-    p.add_argument("--ref", default="origin/b-data-eval")
+    p.add_argument("--ref", default="ea390574eadd301354d5de46f0d28d328cca5bad")
     p.add_argument("--shards", type=int, default=30)
     p.add_argument("--adapter", type=Path, default=REPO / "a_work/results/lora/qwen3_4b_v1/best")
     p = sub.add_parser("verify")

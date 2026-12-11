@@ -1,7 +1,7 @@
 """Build judge-SFT gold records from annotations and validate them (standard library only).
 
 Same annotation format and evidence IDs as b_work/step3/build_gold.py, plus the support-set representation
-needed to schedule the schema v1.3 `by_presupposition` rule (a_work/unit_schema.md 5.6):
+needed to schedule the schema v1.3 `by_presupposition` rule (docs/experiment_spec.md, answer-unit contract):
 
 - presupposition_sets: support sets, in the same [title, index] form, that support the unit only
   when the question's premise is taken as given. Such a unit is SUPPORTED by_presupposition when one of

@@ -11,6 +11,10 @@ answers. Oracle runs use a separate gold input.
 | --- | --- |
 | `turntaking/` | Schemas, decomposition, judges, policies, generation, and replay |
 | `run_replay.py`, `run_demo.py` | Trace replay and a fictional offline example |
+| `main_experiments.py`, `run_main_experiments.py` | Frozen input preparation, policy runs, and result collection |
+| `eval_main_smoke.py` | Main-experiment smoke gate |
+| `run_parameter_case.py`, `judge_lr_sweep.py` | Development threshold and learning-rate sweeps |
+| `export_speech.py`, `replay_speech.py`, `export_timeline.py` | Offline speech export and measured-duration timeline replay |
 | `eval_judge.py`, `eval_sft.py`, `train_lora_judge.py` | Support-judge evaluation and training |
 | `eval_with_b.py`, `compare_wait_all.py` | Reference scoring and timing comparisons |
 | `make_question_audio.py`, `run_asr.py` | Optional Piper question audio and Whisper transcription |

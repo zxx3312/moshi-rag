@@ -25,7 +25,7 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     prepare = commands.add_parser('prepare', help='Export only B debug trace/gold and freeze B scorer version')
-    prepare.add_argument('--ref', default='origin/b-data-eval')
+    prepare.add_argument('--ref', default='ea390574eadd301354d5de46f0d28d328cca5bad')
     prepare.add_argument('--output', type=Path, default=DEFAULT_INPUTS)
     run = commands.add_parser('run', help='Run GPT-OSS-120B on timed debug evidence and apply B scorer')
     run.add_argument('--inputs', type=Path, default=DEFAULT_INPUTS)

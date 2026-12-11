@@ -110,11 +110,11 @@ async def run_turn(args, settings, llm, search, output, question, asr=None, hist
             audio_journal.write(json.dumps(event, ensure_ascii=False) + "\n")
             audio_journal.flush()
             if event["type"] == "playback_started":
-                label = f"开始播放 {event['time_s']:.2f}秒" if language == "zh" else f"Playback start {event['time_s']:.2f}s"
+                label = f"Playback start {event['time_s']:.2f}s" if language == "zh" else f"Playback start {event['time_s']:.2f}s"
                 if state['accept_output']:
                     print(f"[{label} | {event['sentence_index']}/{event['sentence_count']}] {event['text']}", flush=True)
             elif event["type"] == "audio_error":
-                print(("语音失败：" if language == "zh" else "Speech failed: ") + event["error"], file=sys.stderr)
+                print(("Speech failed: " if language == "zh" else "Speech failed: ") + event["error"], file=sys.stderr)
 
         device = getattr(args, 'output_device', None)
         device = int(device) if isinstance(device, str) and device.isdecimal() else device
@@ -137,13 +137,13 @@ async def run_turn(args, settings, llm, search, output, question, asr=None, hist
                 elif event["type"] == "failure":
                     print("Operation failed: " + event["error"], file=sys.stderr)
                 elif args.show_sources and event["type"] == "search_started":
-                    label = "搜索" if language == "zh" else "Search"
+                    label = "Search" if language == "zh" else "Search"
                     print(f"[{label}] {event['query']} | subject={event.get('subject', '')}", flush=True)
                 elif args.show_sources and event["type"] == "search_finished":
-                    label = "返回页面" if language == "zh" else "Returned pages"
+                    label = "Returned pages" if language == "zh" else "Returned pages"
                     print(f"[{label}] " + "; ".join(p['title'] for p in event.get('returned_pages', [])), flush=True)
                 elif event["type"] == "context_resolved":
-                    print(("[本轮问题] " if language == "zh" else "[Resolved question] ") + event["standalone_question"], flush=True)
+                    print(("[Resolved question] " if language == "zh" else "[Resolved question] ") + event["standalone_question"], flush=True)
 
             result = await Cascade(llm, search, settings).run(question, on_event, language=language, started_at=started_at, history=history)
             await speech.finish(worker)
@@ -168,7 +168,7 @@ async def run_turn(args, settings, llm, search, output, question, asr=None, hist
                   speech_status="disabled" if args.tts == "none" else "ok" if all(r["status"] == "ok" for r in speech.records) else "error")
     (output / "run.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     state['result'] = result
-    print(("运行记录：" if language == "zh" else "Run saved: ") + str(output.resolve()))
+    print(("Run saved: " if language == "zh" else "Run saved: ") + str(output.resolve()))
     return result
 
 
@@ -180,14 +180,14 @@ async def conversation_loop(args, settings, llm, search_factory, output, *, read
     memory = Conversation(max_turns=args.history_turns)
     turn_number = attempt = 0
     if read_text is None:
-        read_text = lambda: input("你 / You > ")
+        read_text = lambda: input("You > ")
     if args.listen and speech_input is None:
         speech_input = make_speech_input(args)
-    print("连续对话已开始 / Conversation started. /exit 退出, /reset 清空上下文, /history 查看历史。", flush=True)
+    print("Conversation started. /exit: quit, /reset: clear context, /history: show history.", flush=True)
     if args.listen:
         prepare = getattr(speech_input, 'prepare', None)
         if prepare is not None:
-            print("正在加载本地语音模型 / Loading local speech model...", flush=True)
+            print("Loading local speech model...", flush=True)
             await asyncio.to_thread(prepare)
         info = await asyncio.to_thread(speech_input.info)
         if info.get('backend') == 'faster-whisper':
@@ -195,8 +195,8 @@ async def conversation_loop(args, settings, llm, search_factory, output, *, read
             if not info.get('input_devices'):
                 raise AudioError("No microphone input device is available")
         else:
-            print("识别器 / Recognizers: " + ", ".join(r["language"] for r in info.get("recognizers", [])), flush=True)
-        print("回答结束后继续收音；说‘退出对话’或 goodbye 结束，‘切换英文’/switch to Chinese 切换识别语言。", flush=True)
+            print("Recognizers: " + ", ".join(r["language"] for r in info.get("recognizers", [])), flush=True)
+        print("Listening resumes after each answer. Say 'goodbye' to quit, 'switch to English' or 'switch to Chinese' to change recognition language.", flush=True)
     with (output / "session.jsonl").open("x", encoding="utf-8") as session_log:
         def log(kind, **data):
             session_log.write(json.dumps({"type": kind, **data}, ensure_ascii=False) + "\n")
@@ -207,19 +207,19 @@ async def conversation_loop(args, settings, llm, search_factory, output, *, read
                 asr = None
                 if args.listen:
                     attempt += 1
-                    print("[麦克风 / Listening] 请说话，说完停顿即可。", flush=True)
+                    print("[Listening] Speak, then pause when finished.", flush=True)
                     asr = await asyncio.to_thread(speech_input.listen, output / "input" / f"attempt-{attempt:04d}")
                     log("recognition", result=asr)
                     if asr.get("status") != "recognized":
                         reason = {
-                            'too_long': '问题过长，请分成较短的问题 / Question too long; please ask a shorter question.',
-                            'input_overflow': '采集丢帧，请检查音频设备后重说 / Audio input overflow; check your device and try again.',
-                            'low_confidence': '识别不确定，请重说 / Uncertain recognition; please repeat.',
-                        }.get(asr.get('status'), '未识别到清晰语音，请重说 / No clear speech; please try again.')
+                            'too_long': 'Question too long; please ask a shorter question.',
+                            'input_overflow': 'Audio input overflow; check your device and try again.',
+                            'low_confidence': 'Uncertain recognition; please repeat.',
+                        }.get(asr.get('status'), 'No clear speech; please try again.')
                         print(reason, flush=True)
                         continue
                     question = asr["text"]
-                    print("[识别 / Heard] " + question, flush=True)
+                    print("[Heard] " + question, flush=True)
                 else:
                     # Keep terminal input on the main thread so Ctrl+C does not leave a blocked input worker.
                     try:
@@ -237,7 +237,7 @@ async def conversation_loop(args, settings, llm, search_factory, output, *, read
                         break
                     if kind == "reset":
                         memory.reset()
-                        print("上下文已清空 / History cleared.", flush=True)
+                        print("History cleared.", flush=True)
                     elif kind == "history":
                         for turn in memory.context():
                             print(f"[{turn['turn_id']}] {turn['question']}\n  {turn['assistant_response']}", flush=True)
@@ -245,7 +245,7 @@ async def conversation_loop(args, settings, llm, search_factory, output, *, read
                         args.language = value
                         if speech_input is not None:
                             speech_input.language = value
-                        print("语言 / Language: " + value, flush=True)
+                        print("Language: " + value, flush=True)
                     elif kind == "help":
                         print("/exit  /reset  /history  /language zh|en|auto", flush=True)
                     continue
@@ -263,7 +263,7 @@ async def conversation_loop(args, settings, llm, search_factory, output, *, read
                 close_input()
             (output / "history.json").write_text(json.dumps(memory.context(), ensure_ascii=False, indent=2), encoding="utf-8")
             log("session_finished", turns=turn_number)
-    print("对话结束 / Conversation ended. " + str(output.resolve()), flush=True)
+    print("Conversation ended. " + str(output.resolve()), flush=True)
     return 0
 
 
@@ -282,7 +282,7 @@ async def main(args):
             raise ValueError("--prepare-asr requires --asr-backend faster-whisper")
         listener = make_speech_input(args)
         try:
-            print("下载/加载语音模型 / Downloading/loading speech model...", flush=True)
+            print("Downloading/loading speech model...", flush=True)
             print(json.dumps(await asyncio.to_thread(listener.prepare, download=True), ensure_ascii=False, indent=2))
         finally:
             listener.close()

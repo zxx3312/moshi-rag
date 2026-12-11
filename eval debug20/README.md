@@ -45,13 +45,13 @@ snapshot judgments separately from these debug runs.
 
 ## Run from the repository root
 
-The standard library is sufficient. The existing API configuration is read from
+Use Python 3.12; the standard library is sufficient. The existing API configuration is read from
 `cascadesystem/.env`. No additional key file or package installation is needed.
 
 On a fresh checkout, prepare the debug inputs once:
 
 ```powershell
-python ".\eval debug20\run.py" prepare --ref origin/b-data-eval
+python ".\eval debug20\run.py" prepare --ref ea390574eadd301354d5de46f0d28d328cca5bad
 ```
 
 Preparation freezes the resolved Git commit and exports only these debug files:

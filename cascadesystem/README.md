@@ -352,6 +352,11 @@ separately. Logs and recordings remain local and are ignored by Git.
 python -m unittest discover -s cascadesystem/tests -v
 ```
 
+Use Python 3.12 for this suite. On Linux, the original cancellation test that
+enables built-in playback fails because that backend requires Windows. This
+platform limitation also occurs in the original imported source.
+
+
 ## 3. Files and responsibilities
 
 | File | Contents and purpose |

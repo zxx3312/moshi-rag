@@ -48,7 +48,7 @@ EVENT_KEYS = {'evidence_id', 'scheduled_time_s', 'visible_time_s', 'source', 'te
 def authorize(final_run):
     if not final_run:
         raise ValueError('Reserved evaluation requires explicit --final-run. '
-                         'CLAUDE.md permits F1 only when this is the final run; use Debug20 for development.')
+                         'Use this entry only for final evaluation; use Debug20 for development.')
 
 
 def parse_rows(raw):

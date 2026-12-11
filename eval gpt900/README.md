@@ -13,8 +13,8 @@ Prediction calls the actual API; the implementation tests do not.
 
 ## Explicit final-run acknowledgment
 
-The revised 900 traces are reserved evaluation data. `CLAUDE.md` permits F1 after
-the user explicitly declares the final run. **Execute the following commands only
+The revised 900 traces are reserved evaluation data. They require an explicit
+final-evaluation declaration after the configuration is frozen. **Execute the following commands only
 when declaring this the final evaluation of the frozen current configuration.**
 `--final-run` is the explicit acknowledgment for this entry. Without it, prepare,
 prediction and scoring reject before input/credential/checkpoint access or writes.

@@ -103,9 +103,9 @@ Create `configs/samples.jsonl` (the `configs/audio/` folder is gitignored):
 - `answer` (string or list of aliases) is optional and enables the informative-content heuristic.
 - Existing datasets in the `moshi.run_inference` format: `python experiments/async_retrieval_latency/scripts/make_manifest.py DIR configs/samples.jsonl`.
 
-## Environment (one-time; not done yet)
+## Environment
 
-The login node has no torch / moshi environment. The repo uses `asyncio.TaskGroup`, so it needs
+Model execution uses `asyncio.TaskGroup`, so its environment needs
 **Python ≥ 3.11** (3.12 recommended). For example:
 
 ```bash

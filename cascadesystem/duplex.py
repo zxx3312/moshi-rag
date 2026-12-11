@@ -52,7 +52,7 @@ async def interruptible_session(args, settings, llm_factory, search_factory, out
                 turn=turn_number, status=result['status'], question=metadata['question'])
 
         try:
-            print('打断模式：请戴耳机，麦克风持续收音 / Barge-in: use a headset; microphone stays active.', flush=True)
+            print('Barge-in: use a headset; microphone stays active.', flush=True)
             await source.start()
             event_task = asyncio.create_task(source.next_event())
             while True:
@@ -70,7 +70,7 @@ async def interruptible_session(args, settings, llm_factory, search_factory, out
                     if kind == 'error':
                         raise AudioError(event['error'])
                     if kind == 'ready':
-                        print('[麦克风 / Listening] 可以提问，回答中也可直接补充。', flush=True)
+                        print('[Listening] Ask a question or add information during the answer.', flush=True)
                     elif kind == 'speech_started':
                         pending.add(event['segment_id'])
                         ready_at = None
@@ -78,21 +78,21 @@ async def interruptible_session(args, settings, llm_factory, search_factory, out
                             active = not running.done()
                             await settle_turn(interrupt=True)
                             if active:
-                                print('[已打断 / Interrupted] 请继续说。', flush=True)
+                                print('[Interrupted] Please continue.', flush=True)
                     elif kind == 'transcript':
                         sid, result = event['segment_id'], event['result']
                         pending.discard(sid)
                         if sid <= ignored_through:
                             continue
                         if result.get('status') != 'recognized':
-                            print('[请重说 / Please repeat] ' + result.get('status', 'unknown'), flush=True)
+                            print('[Please repeat] ' + result.get('status', 'unknown'), flush=True)
                             # Keep earlier accepted fragments, but never start an answer from a truncated request.
                             fragments.clear()
                             ready_at = None
                             ignored_through = sid
                             continue
                         text = result['text'].strip()
-                        print('[识别 / Heard] ' + text, flush=True)
+                        print('[Heard] ' + text, flush=True)
                         command = session_command(text)
                         if command:
                             action, value = command
@@ -104,9 +104,9 @@ async def interruptible_session(args, settings, llm_factory, search_factory, out
                                 break
                             if action == 'reset':
                                 memory.reset()
-                                print('上下文已清空 / History cleared.', flush=True)
+                                print('History cleared.', flush=True)
                             elif action == 'pause':
-                                print('已停下，补充后继续说 / Paused; continue when ready.', flush=True)
+                                print('Paused; continue when ready.', flush=True)
                             elif action == 'language':
                                 args.language = value
                                 if recognizer is not None:
@@ -115,7 +115,7 @@ async def interruptible_session(args, settings, llm_factory, search_factory, out
                                 for turn in memory.context():
                                     print(f"[{turn['turn_id']}] {turn['question']}\n  {turn['assistant_response']}", flush=True)
                             elif action == 'help':
-                                print('退出对话 / goodbye; 清空上下文; 等一下 / stop; 切换英文 / switch to Chinese', flush=True)
+                                print('goodbye: quit; /reset: clear context; stop: pause; switch to English / switch to Chinese', flush=True)
                         else:
                             fragments[sid] = result
                             if not pending:
@@ -129,7 +129,7 @@ async def interruptible_session(args, settings, llm_factory, search_factory, out
                     ordered = [fragments[sid] for sid in sorted(fragments)]
                     question = '\n'.join(r['text'] for r in ordered)
                     if len(question) > 4000:
-                        print('问题过长，请分开提问 / Combined question is too long.', flush=True)
+                        print('Combined question is too long; please ask separately.', flush=True)
                         fragments.clear()
                         ready_at = None
                         continue
@@ -156,5 +156,5 @@ async def interruptible_session(args, settings, llm_factory, search_factory, out
                 finally:
                     (output / 'history.json').write_text(json.dumps(memory.context(), ensure_ascii=False, indent=2), encoding='utf-8')
                     log('session_finished', turns=turn_number)
-    print('对话结束 / Conversation ended. ' + str(output.resolve()), flush=True)
+    print('Conversation ended. ' + str(output.resolve()), flush=True)
     return 0
