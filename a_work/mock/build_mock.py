@@ -4,7 +4,7 @@
 
 Sources: the 12 SimpleQA pilot questions (one reference at 8 s) and the 18 two-evidence
 questions used in the MoshiRAG control experiment (3 s, 8 s). Gold units follow
-a_work/unit_schema.md; they are A's own annotation, not B's.
+docs/experiment_spec.md; they are A's own annotation, not B's.
 """
 import json
 from pathlib import Path
@@ -20,7 +20,7 @@ def u(uid, desc, necessary, answer, support, deps=(), by_omission=False):
     unit = {"unit_id": uid, "description": desc, "necessary": necessary, "expected_answer": answer,
             "depends_on": list(deps), "support_sets": [list(support)]}
     if by_omission:
-        unit["by_omission"] = True  # unit_schema.md 5.5
+        unit["by_omission"] = True  # experiment_spec.md: by_omission
     return unit
 
 
