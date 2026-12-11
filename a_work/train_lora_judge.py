@@ -63,6 +63,21 @@ def batches(items: list, size: int, pad_id: int, rng: Optional[random.Random] = 
         yield ids, labels, mask
 
 
+def learning_rate_scale(step: int, total_steps: int) -> float:
+    """Keep the original warmup/decay schedule independent of validation frequency."""
+    return min(1.0, (step + 1) / max(1, total_steps // 20)) * max(0.0, 1 - step / max(1, total_steps))
+
+
+def evaluation_due(step: int, every: int, epoch_end: bool, previous: int) -> bool:
+    return step != previous and (epoch_end or (every > 0 and step % every == 0))
+
+
+def write_log(path: Path, value: dict):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--base", default="Qwen/Qwen3-4B")
@@ -78,7 +93,17 @@ def main():
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--max-train", type=int, default=None, help="Smoke test: only the first N examples.")
     ap.add_argument("--max-dev", type=int, default=None)
+    ap.add_argument("--eval-every-steps", type=int, default=0,
+                    help="Validate every N optimizer updates, and always at each epoch end; 0 keeps epoch-only evaluation.")
+    ap.add_argument("--save-eval-checkpoints", action="store_true", help="Retain every evaluated adapter in checkpoints/.")
+    ap.add_argument("--eval-at-start", action="store_true", help="Record untrained-adapter dev loss without selecting it.")
     args = ap.parse_args()
+    if any(v <= 0 for v in (args.epochs, args.batch_size, args.grad_accum, args.rank, args.max_len)):
+        ap.error("epochs, batch size, accumulation, rank and max length must be positive")
+    if not math.isfinite(args.lr) or args.lr <= 0 or args.eval_every_steps < 0:
+        ap.error("learning rate must be finite/positive and evaluation interval nonnegative")
+    if args.out.exists() and any(args.out.iterdir()):
+        ap.error("output must be new or empty; existing training artifacts are never overwritten")
 
     import torch
     from peft import LoraConfig, get_peft_model
@@ -98,6 +123,8 @@ def main():
 
     train, train_dropped = prepare(args.train, args.max_train)
     dev, dev_dropped = prepare(args.dev, args.max_dev)
+    if not train or not dev:
+        raise ValueError("Training and validation must each retain at least one example")
     print(f"train {len(train)} (dropped {train_dropped} over {args.max_len} tokens), dev {len(dev)} (dropped {dev_dropped})",
           flush=True)
 
@@ -114,7 +141,7 @@ def main():
     steps_per_epoch = math.ceil(math.ceil(len(train) / args.batch_size) / args.grad_accum)
     total_steps = steps_per_epoch * args.epochs
     scheduler = torch.optim.lr_scheduler.LambdaLR(
-        optimizer, lambda s: min(1.0, (s + 1) / max(1, total_steps // 20)) * max(0.0, 1 - s / max(1, total_steps)))
+        optimizer, lambda s: learning_rate_scale(s, total_steps))
 
     def forward(ids, labels, mask):
         with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -132,9 +159,47 @@ def main():
         return total / max(1, n)
 
     rng = random.Random(args.seed)
-    log, best = [], float("inf")
+    log, evaluations, best = [], [], float("inf")
+    global_step, last_evaluation = 0, -1
+    config = {"args": {k: str(v) for k, v in vars(args).items()}, "train_examples": len(train),
+              "train_dropped": train_dropped, "dev_examples": len(dev), "dev_dropped": dev_dropped,
+              "steps_per_epoch": steps_per_epoch, "total_steps": total_steps,
+              "state": "running", "log": log, "evaluations": evaluations, "epoch_checkpoints": {},
+              "checkpoint_selection": "minimum_dev_loss_over_trained_checkpoints"}
     model.train()
     start = time.time()
+    if args.eval_at_start:
+        config["initial_dev_loss"] = dev_loss()
+    write_log(args.out / "train_log.json", config)
+
+    def evaluate(epoch, batch_index, batch_count, train_loss):
+        nonlocal best, last_evaluation
+        current = dev_loss()
+        if not math.isfinite(current):
+            raise ValueError("Non-finite validation loss")
+        entry = {"epoch": epoch, "epoch_fraction": epoch - 1 + batch_index / batch_count,
+                 "global_step": global_step, "train_loss_running": train_loss, "dev_loss": current,
+                 "next_learning_rate": optimizer.param_groups[0]["lr"],
+                 "elapsed_s": round(time.time() - start, 1),
+                 "gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1)}
+        if args.save_eval_checkpoints:
+            checkpoint = args.out / "checkpoints" / f"step_{global_step:06d}"
+            model.save_pretrained(checkpoint)
+            write_log(checkpoint / "checkpoint_meta.json", entry)
+            entry["checkpoint"] = str(checkpoint)
+            if batch_index == batch_count:
+                config["epoch_checkpoints"][str(epoch)] = str(checkpoint)
+        if current < best:
+            best = current
+            model.save_pretrained(args.out / "best")
+            write_log(args.out / "best" / "checkpoint_meta.json", entry)
+            config.update(best_step=global_step, best_epoch_fraction=entry["epoch_fraction"], best_dev_loss=best)
+        evaluations.append(entry)
+        last_evaluation = global_step
+        print(json.dumps({"validation": entry}), flush=True)
+        write_log(args.out / "train_log.json", config)
+        return current
+
     for epoch in range(1, args.epochs + 1):
         optimizer.zero_grad()
         running, count = 0.0, 0
@@ -149,21 +214,21 @@ def main():
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad()
+                global_step += 1
+                if evaluation_due(global_step, args.eval_every_steps, i == len(all_batches), last_evaluation):
+                    current = evaluate(epoch, i, len(all_batches), running / count)
             if i % 50 == 0:
                 print(f"epoch {epoch} batch {i}/{len(all_batches)} loss {running / count:.4f} "
                       f"elapsed {time.time() - start:.0f}s", flush=True)
-        current = dev_loss()
         entry = {"epoch": epoch, "train_loss": running / max(1, count), "dev_loss": current,
+                 "global_step": global_step,
                  "elapsed_s": round(time.time() - start, 1),
                  "gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1)}
         log.append(entry)
         print(json.dumps(entry), flush=True)
-        if current < best:
-            best = current
-            model.save_pretrained(args.out / "best")
-    config = {"args": {k: str(v) for k, v in vars(args).items()}, "train_examples": len(train),
-              "train_dropped": train_dropped, "dev_examples": len(dev), "dev_dropped": dev_dropped, "log": log}
-    (args.out / "train_log.json").write_text(json.dumps(config, indent=1), encoding="utf-8")
+        write_log(args.out / "train_log.json", config)
+    config["state"] = "completed"
+    write_log(args.out / "train_log.json", config)
 
 
 if __name__ == "__main__":
