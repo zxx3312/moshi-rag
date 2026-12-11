@@ -69,7 +69,7 @@ Two explicit study rules relax ordinary prerequisite checking:
   entailment guarantee.
 
 These assumptions are recorded separately. The later optional
-`--strict-candidate-paths` implementation lives on the refinement branch;
+`--strict-candidate-paths` implementation is available in the replay CLI;
 its results must not be substituted into earlier frozen runs.
 
 The deterministic controller applies this order:
@@ -122,6 +122,26 @@ are model-generated. Development agreement and checkpoint-selection results
 are not held-out answer accuracy. The separately reviewed SFT workflow on
 `b-trainset-a-tokenizer` is a new data version, not the reported adapter's
 training set.
+
+### Learning-rate development sweep
+
+`a_work/judge_lr_sweep.py` compares learning rates 2e-4, 1e-4, and 5e-5
+using the existing SFT train/dev split. The base model, LoRA configuration,
+seed 42, and three-epoch training budget remain fixed.
+Validation runs every 50 optimizer updates and at epoch ends.
+All evaluated checkpoints are retained; minimum development loss selects
+the trained checkpoint. Early stopping is disabled.
+
+The runner freezes inputs, code, and the historical adapter. Full cases
+require a successful GPU smoke check for the same frozen bundle.
+Each selected adapter is evaluated on 486 development snapshots.
+The 2e-4 case also evaluates its epoch-1 checkpoint and the historical adapter.
+`slurm/judge_lr_sweep.slurm` launches the frozen runner.
+
+These are development diagnostics. Target-citation agreement does not
+establish semantic support against every valid evidence path.
+The workflow does not use held-out evaluation data or automatically replace
+the adapter used in the reported main experiments.
 
 ## Data and time
 
