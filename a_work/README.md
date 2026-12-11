@@ -58,6 +58,10 @@ second. `--tts piper:/path/to/voice.onnx --save-audio` enables waveform output.
 `--asr /path/to/asr.jsonl` uses previously transcribed question audio.
 Whisper operates on complete recordings, not streaming partial recognition.
 
+Policy thresholds are configurable with `--time-only-at-s`, `--fixed-progress-at-s`, and `--evidence-progress-after-s`; defaults are 3, 1, and 3 seconds. Values are saved in `run_config.json`.
+
+`run_parameter_case.py` defines seven development configurations. `slurm/parameter_sweep.slurm` runs them from a frozen snapshot. `--strict-candidate-paths` remains available in the replay CLI.
+
 ## Replay a recorded run
 
 ```bash
