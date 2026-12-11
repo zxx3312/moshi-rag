@@ -264,7 +264,7 @@ def normalize_reply(raw: Mapping, units: Iterable[Unit], visible: Iterable[str],
 
 
 def is_conclusion(unit: Unit) -> bool:
-    """Bridge hops depend on one unit; conclusions combine two or more (unit_schema.md 3.3, 3.4)."""
+    """Bridge hops depend on one unit; conclusions combine two or more (docs/experiment_spec.md, Answer units)."""
     return len(unit.depends_on) >= 2
 
 
