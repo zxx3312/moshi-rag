@@ -1,4 +1,4 @@
-"""Split a question into controller-side answer units (a_work/unit_schema.md, sec. 3).
+"""Split a question into controller-side answer units (docs/experiment_spec.md, Answer units).
 
 The decomposer sees only the question: no evidence, no gold answers. Few-shot examples
 are fictional so that no evaluation question leaks into the prompt.
