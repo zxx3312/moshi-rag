@@ -34,6 +34,8 @@ accuracy.
 
 ## Expanded partial-answer study
 
+The `partial_v3` run used commit `280d875d3be224434387aa8b5a63af2550476e5f` on an RTX A6000 and completed all 90 runs. The earlier `full_v1` and `full_v2` runs used H100 GPUs. These results compare behavior; latency is not compared across GPU types.
+
 Job 11729084 used `configs/multipart_debug.json`: 16 selected development
 questions plus the two earlier examples, for 18 questions and five conditions
 (90 runs). Supporting sentences were minimally rewritten to stand alone;
