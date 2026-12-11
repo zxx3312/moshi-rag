@@ -75,6 +75,28 @@ python3 a_work/run_replay.py \
 Model names and prompts must match the recorded calls. Missing calls should
 fail a reported replay; allowing tape misses is only a debugging facility.
 
+## Speech export
+
+Use a Python environment with Piper and a local ONNX voice.
+
+- `export_speech.py --logs LOG --voice VOICE --out NEW_DIR` synthesizes
+  saved policy output into sentence WAVs, transcripts, metadata, and
+  a combined response WAV. Its default 0.25-second gaps are listening
+  previews, not online latency measurements.
+- `replay_speech.py --trace TRACE --tape TAPE --voice VOICE --out NEW_DIR`
+  replays Wait-All and concurrent Evidence-Aware using recorded model
+  calls and measured speech durations. Missing recorded requests fail.
+  It uses no gold input or live model endpoint.
+- `export_timeline.py --replay REPLAY_DIR --trace TRACE --out NEW_DIR`
+  places saved utterances at their scheduled times, preserving silence
+  from question end. It rejects duration mismatches, overlapping speech,
+  and evidence used before arrival.
+
+Run these scripts from `a_work/`. Output directories must be new.
+The corresponding batch launchers are `slurm/export_speech.slurm` and
+`slurm/speech_timeline.slurm`. Timelines remain simulated, and claim
+positions remain estimated.
+
 ## Training and cluster execution
 
 ```bash

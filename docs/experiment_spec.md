@@ -218,6 +218,33 @@ Bounds obtained by treating unresolved cases as all passing or all failing
 are sensitivity bounds, not confidence intervals. UCR does not enumerate
 every incidental statement in an audio waveform.
 
+## Development listening protocol
+
+The prepared November 22 pilot uses 20 debug questions under three
+retrieval schedules: 60 pairs and 120 audio files. It compares Wait-All
+with concurrent Evidence-Aware using Piper speech and recorded model
+costs. It is separate from the held-out evaluation and does not test
+live ASR, retrieval, interruption handling, or MoshiRAG.
+
+The original questionnaire and participant instructions remain in
+`a_work/results/human_eval/tts_timeline_debug_20261122_v1/participants.zip`.
+Organizer mappings remain separate from participant materials.
+
+Each listener completes one of three 20-question lists without repeating
+a question. Method labels and playback order are counterbalanced.
+Playback uses normal speed and preserves all silence.
+Listeners rate clarity, waiting acceptability, information timeliness,
+coherence, conciseness, and perceived trust on 1-5 scales.
+They also report overall preference, earlier useful information,
+early partial information, replay counts, and technical problems.
+Ties, inability to judge, and missing responses must be retained.
+Perceived trust is not factual accuracy.
+
+Report dimensions separately and account for repeated questions and
+listeners in any statistical analysis. These materials document a
+prepared pilot; they do not establish completed independent ratings
+or a demonstrated preference result.
+
 ## Reproducibility and findings
 
 | Artifact | Source |
