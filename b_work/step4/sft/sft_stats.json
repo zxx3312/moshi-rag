@@ -1,0 +1,51 @@
+{
+  "data_version": "sft-v0",
+  "a_ref": "origin/a-prompt-judge",
+  "a_commit": "806e41013f17f2fe59ce27c1d989dfc9cf9c49e9",
+  "seed": 42,
+  "orders": 3,
+  "max_unchanged": 2,
+  "max_per_question": 10,
+  "few_shot_examples": true,
+  "cross_check_disagreements": [],
+  "train": {
+    "questions": 243,
+    "examples": 1991,
+    "examples_by_question_type": {
+      "bridge_comparison": 300,
+      "bridge": 991,
+      "comparison": 700
+    },
+    "unit_labels": {
+      "SUPPORTED": 3212,
+      "UNRESOLVED": 2385
+    },
+    "by_omission": 28,
+    "by_presupposition": 62,
+    "all_unresolved_examples": 401,
+    "chars_median_max": [
+      8236,
+      45022
+    ]
+  },
+  "dev": {
+    "questions": 57,
+    "examples": 486,
+    "examples_by_question_type": {
+      "bridge": 246,
+      "bridge_comparison": 70,
+      "comparison": 170
+    },
+    "unit_labels": {
+      "UNRESOLVED": 574,
+      "SUPPORTED": 778
+    },
+    "by_omission": 10,
+    "by_presupposition": 6,
+    "all_unresolved_examples": 98,
+    "chars_median_max": [
+      8559,
+      15752
+    ]
+  }
+}
